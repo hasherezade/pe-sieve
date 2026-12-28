@@ -186,6 +186,9 @@ namespace pesieve {
 			T_RTLP_PROCESS_REFLECTION_REFLECTION_INFORMATION info = { 0 };
 			NTSTATUS ret = _RtlCreateProcessReflection(args->orig_hndl, RTL_CLONE_PROCESS_FLAGS_INHERIT_HANDLES, NULL, NULL, NULL, &info);
 			if (ret == S_OK) {
+				if (info.ReflectionThreadHandle) {
+					CloseHandle(info.ReflectionThreadHandle); // not used
+				}
 				args->is_ok = true;
 				args->returned_hndl = info.ReflectionProcessHandle;
 				args->returned_pid = static_cast<DWORD>(reinterpret_cast<uintptr_t>(info.ReflectionClientId.UniqueProcess));
