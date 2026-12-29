@@ -307,22 +307,22 @@ pesieve::util::ProcessRefl* pesieve::util::make_process_reflection(HANDLE orig_h
 	if (!orig_hndl) {
 		return nullptr;
 	}
-	HANDLE clone = NULL;
 #ifdef USE_PROCESS_SNAPSHOT
 	if (load_PssCaptureFreeSnapshot()) {
 		HPSS snapshot = make_process_snapshot(orig_hndl);
-		clone = make_process_reflection2(snapshot);
-		
-		if (clone) {
-			return new ProcessRefl(clone, snapshot);
+		if (snapshot) {
+			HANDLE clone = make_process_reflection2(snapshot);
+			if (clone) {
+				return new ProcessRefl(clone, snapshot);
+			}
+			release_process_snapshot(snapshot);
 		}
-		release_process_snapshot(snapshot);
+		return nullptr;
 	}
 #endif
 #ifdef USE_RTL_PROCESS_REFLECTION
 	if (load_RtlCreateProcessReflection()) {
-		clone = make_process_reflection1(orig_hndl);
-
+		HANDLE clone = make_process_reflection1(orig_hndl);
 		if (clone) {
 			return new ProcessRefl(clone);
 		}
@@ -352,8 +352,15 @@ bool pesieve::util::ProcessRefl::releaseReflectedHndl()
 	std::cout << "Releasing Clone, PID = " << std::dec << clone_pid << "\n";
 #endif
 	BOOL is_ok = TerminateProcess(hReflHndl, 0);
-	CloseHandle(hReflHndl);
-	hReflHndl = NULL;
+	if (snapshot) {
+		hReflHndl = NULL;
+		release_process_snapshot(snapshot);
+		snapshot = NULL;
+	}
+	else {
+		CloseHandle(hReflHndl);
+		hReflHndl = NULL;
+	}
 
 #ifdef _DEBUG
 	std::cout << "Released process reflection\n";
