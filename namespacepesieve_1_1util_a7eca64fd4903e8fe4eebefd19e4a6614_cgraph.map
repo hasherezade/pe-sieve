@@ -1,0 +1,8 @@
+<map id="pesieve::util::print_in_color" name="pesieve::util::print_in_color">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,126,70"/>
+<area shape="rect" id="Node000002" href="$namespacepesieve_1_1util.html#a82da7cc24acb689091ab6d677877d389" title=" " alt="" coords="174,29,287,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,47,158,47,158,52,126,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="201,29,199,19,204,11,215,5,230,3,247,5,257,11,254,16,245,10,230,8,216,10,208,14,205,20,206,28"/>
+<area shape="rect" id="Node000003" href="$namespacepesieve.html#ac299ba917fb6598dc9de71516cf71c84" title="The string with the basic information about the scanner." alt="" coords="335,37,428,62"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="287,47,319,47,319,52,287,52"/>
+</map>
