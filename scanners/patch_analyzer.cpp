@@ -195,17 +195,32 @@ size_t pesieve::PatchAnalyzer::_analyzeHook(PatchList::Patch &patch, BYTE* patch
 
 size_t pesieve::PatchAnalyzer::_analyzeRelocated(PatchList::Patch &patch, BYTE* patch_ptr)
 {
-	if (this->relocs.find(patch.startRva) == this->relocs.end()) {
+	const size_t fieldSize = (this->moduleData.is64bit()) ? sizeof(ULONGLONG) : sizeof(DWORD);
+
+	// Find the relocated field containing the patch.
+	// The patch may start in the middle of the field, if the lower bytes of both addresses are the same.
+	std::set<DWORD>::const_iterator itr = this->relocs.upper_bound(patch.startRva);
+	if (itr == this->relocs.begin()) {
+		return 0;
+	}
+	--itr;
+	const size_t diff = patch.startRva - (*itr);
+	if (diff >= fieldSize || *itr < sectionRVA) {
+		return 0;
+	}
+	if (lastHookEnd && *itr <= lastHookEnd) {
+		// The field was overwritten by a hook, or directly follows it:
+		// those are the remains of the overwritten instructions, usually filled with INT3 or NOPs
 		return 0;
 	}
 	// This patch is a relocated field
-	const size_t fieldSize = (this->moduleData.is64bit()) ? sizeof(ULONGLONG) : sizeof(DWORD);
+	patch_ptr -= diff;
 	if (!peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, fieldSize)) {
 		return 0;
 	}
 	ULONGLONG field = (this->moduleData.is64bit()) ? *((ULONGLONG*)patch_ptr) : *((DWORD*)patch_ptr);
 	patch.setHookTarget(field, true, pesieve::HOOK_ADDR_REPLACEMENT);
-	return fieldSize;
+	return fieldSize - diff;
 }
 
 size_t pesieve::PatchAnalyzer::analyzeOther(PatchList::Patch& patch)
@@ -258,6 +273,9 @@ size_t pesieve::PatchAnalyzer::analyzeHook(PatchList::Patch &patch)
 			// subtract the added position:
 			size--;
 		}
+	}
+	if (size > 0) {
+		lastHookEnd = patch.startRva + MASK_TO_DWORD(size);
 	}
 	return size;
 }

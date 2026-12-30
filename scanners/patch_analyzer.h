@@ -20,7 +20,8 @@ namespace pesieve {
 		} t_hook_opcode;
 
 		PatchAnalyzer(ModuleData &_moduleData, DWORD _sectionRVA, PBYTE patched_code, size_t code_size)
-			: moduleData(_moduleData), sectionRVA(_sectionRVA), patchedCode(patched_code), codeSize(code_size)
+			: moduleData(_moduleData), sectionRVA(_sectionRVA), patchedCode(patched_code), codeSize(code_size),
+			lastHookEnd(0)
 		{
 			isModule64bit = moduleData.is64bit();
 			moduleData.loadRelocatedFields(relocs);
@@ -54,6 +55,7 @@ namespace pesieve {
 		size_t codeSize;
 
 		std::set<DWORD> relocs;
+		DWORD lastHookEnd; // RVA where the last found inline hook ends
 	};
 
 }; //namespace pesieve
