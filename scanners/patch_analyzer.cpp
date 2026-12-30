@@ -5,8 +5,12 @@ using namespace pesieve;
 template <typename DELTA_T>
 ULONGLONG pesieve::PatchAnalyzer::getJmpDestAddr(ULONGLONG currVA, int instrLen, DELTA_T lVal)
 {
-	int delta = instrLen + int(lVal);
-	ULONGLONG addr = currVA + delta;
+	// the displacement is signed, relative to the end of the instruction
+	const LONGLONG delta = static_cast<LONGLONG>(instrLen) + static_cast<LONGLONG>(static_cast<int>(lVal));
+	const ULONGLONG addr = currVA + delta;
+	if (!isModule64bit) {
+		return addr & 0xFFFFFFFF; // in 32-bit code the address wraps around
+	}
 	return addr;
 }
 
@@ -126,7 +130,12 @@ size_t pesieve::PatchAnalyzer::parsePushRet(PatchList::Patch &patch, BYTE* patch
 	}
 	instr_size++;
 	DWORD *lval = reinterpret_cast<DWORD*>((ULONG_PTR) patch_ptr + 1);
-	patch.setHookTarget(*lval);
+	ULONGLONG addr = *lval;
+	if (isModule64bit) {
+		// in 64-bit code the pushed value is sign-extended
+		addr = static_cast<ULONGLONG>(static_cast<LONGLONG>(static_cast<int>(*lval)));
+	}
+	patch.setHookTarget(addr);
 	return instr_size;
 }
 
