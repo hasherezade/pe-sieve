@@ -51,6 +51,7 @@ int main(int argc, char *argv[])
 
 	t_params args = { 0 };
 	args.results_filter = SHOW_SUSPICIOUS;
+	args.imprec_mode = PE_IMPREC_AUTO;
 
 	PEsieveParams uParams(PESIEVE_VERSION_STR);
 	if (argc < 2) {

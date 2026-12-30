@@ -77,9 +77,9 @@ std::string pesieve::translate_imprec_mode(const pesieve::t_imprec_mode imprec_m
 {
 	switch (imprec_mode) {
 	case pesieve::PE_IMPREC_NONE:
-		return "none: do not recover imports (default)";
+		return "none: do not recover imports";
 	case pesieve::PE_IMPREC_AUTO:
-		return "try to autodetect the most suitable mode";
+		return "try to autodetect the most suitable mode (default)";
 	case pesieve::PE_IMPREC_UNERASE:
 		return "unerase the erased parts of the partialy damaged ImportTable";
 	case pesieve::PE_IMPREC_REBUILD0:
