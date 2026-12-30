@@ -65,16 +65,21 @@ size_t pesieve::PatchAnalyzer::parseMovJmp(PatchList::Patch &patch, BYTE* patch_
 	}
 
 	BYTE* jmp_ptr = patch_ptr + mov_instr_len; // next instruction
+	bool is_mov_ext = false; // is the register extended
 	if (is64Modifier(*patch_ptr)) {
+		is_mov_ext = (*patch_ptr & 1) ? true : false;
 		patch_ptr++;
 		jmp_ptr++;
 		mov_instr_len++; // add length of modifier
 	}
 	
 	DWORD reg_id0 = patch_ptr[0] - 0xB8;
+	if (is_mov_ext) reg_id0 += 8; // R8-R15
 
 	// before call/jmp there can be also the modifier...
+	bool is_jmp_ext = false; // is the register extended
 	if (is64Modifier(*jmp_ptr)) {
+		is_jmp_ext = (*jmp_ptr & 1) ? true : false;
 		jmp_ptr++;
 		mov_instr_len++; // add length of modifier
 	}
@@ -82,11 +87,11 @@ size_t pesieve::PatchAnalyzer::parseMovJmp(PatchList::Patch &patch, BYTE* patch_
 		return 0;
 	}
 	DWORD reg_id1 = 0;
-	if (jmp_ptr[0] == 0xFF && jmp_ptr[1] >= 0xE0 && jmp_ptr[1] <= 0xEF ) { // jmp reg
+	if (jmp_ptr[0] == 0xFF && jmp_ptr[1] >= 0xE0 && jmp_ptr[1] <= 0xE7 ) { // jmp reg
 		//jmp reg
 		reg_id1 = jmp_ptr[1] - 0xE0;
-	} else if (jmp_ptr[0] == 0xFF && jmp_ptr[1] >= 0xD0 && jmp_ptr[1] <= 0xDF ) { // call reg
-		//jmp reg
+	} else if (jmp_ptr[0] == 0xFF && jmp_ptr[1] >= 0xD0 && jmp_ptr[1] <= 0xD7 ) { // call reg
+		//call reg
 		reg_id1 = jmp_ptr[1] - 0xD0;
 	} else {
 #ifdef _DEBUG
@@ -94,7 +99,8 @@ size_t pesieve::PatchAnalyzer::parseMovJmp(PatchList::Patch &patch, BYTE* patch_
 #endif
 		return 0;
 	}
-	//TODO: take into account also modifiers
+	if (is_jmp_ext) reg_id1 += 8; // R8-R15
+
 	if (reg_id1 != reg_id0) {
 #ifdef _DEBUG
 		std::cerr << "MOV->JMP : reg mismatch" << std::endl;
