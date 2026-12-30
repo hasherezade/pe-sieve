@@ -159,6 +159,7 @@ size_t pesieve::CodeScanner::collectPatches(DWORD section_rva, PBYTE orig_code, 
 	if (currPatch != nullptr) {
 		//this happens if the patch lasts till the end of code, so, its end is the end of code
 		currPatch->setEnd(section_rva + (DWORD) code_size);
+		analyzer.analyzeOther(*currPatch);
 		currPatch = nullptr;
 	}
 	return patchesList.size();

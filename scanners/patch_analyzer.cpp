@@ -260,7 +260,7 @@ size_t pesieve::PatchAnalyzer::analyzeHook(PatchList::Patch &patch)
 	if (size) {
 		return size;
 	}
-	const size_t kMinSize = 3;
+	const size_t kMinSize = 2; // the shortest hook: a short jump
 	if (!peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, kMinSize)) {
 		return 0;
 	}
