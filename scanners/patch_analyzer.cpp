@@ -17,7 +17,7 @@ size_t pesieve::PatchAnalyzer::parseShortJmp(PatchList::Patch &patch, BYTE* patc
 		return 0;
 	}
 	BYTE *lval = reinterpret_cast<BYTE*>((ULONG_PTR)patch_ptr + 1);
-	ULONGLONG addr = getJmpDestAddr<BYTE>(patch_va, instr_size, (*lval));
+	ULONGLONG addr = getJmpDestAddr<signed char>(patch_va, instr_size, static_cast<signed char>(*lval));
 
 	patch.setHookTarget(addr);
 	return instr_size;
