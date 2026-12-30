@@ -196,10 +196,21 @@ namespace pesieve {
 			return ret;
 		}
 
+		// Each timeout of RtlCreateProcessReflection leaks the handles opened by the terminated thread.
+		// They cannot be recovered, so limit the number of timeouts during the lifetime of the scanner's process.
+		const LONG MAX_REFLECTION_TIMEOUTS = 5;
+		static volatile LONG g_ReflectionTimeouts = 0;
+
 		HANDLE make_process_reflection1(HANDLE orig_hndl)
 		{
 			const DWORD max_wait = 1000;
 			if (!load_RtlCreateProcessReflection()) {
+				return NULL;
+			}
+			if (g_ReflectionTimeouts >= MAX_REFLECTION_TIMEOUTS) {
+#ifdef _DEBUG
+				std::cerr << "[!] [" << GetProcessId(orig_hndl) << "] Skipping reflection: too many timeouts!\n";
+#endif
 				return NULL;
 			}
 
@@ -219,6 +230,7 @@ namespace pesieve {
 #ifdef _DEBUG
 				std::cerr << "[!] [" << GetProcessId(orig_hndl) << "] Cannot create reflection: timeout passed!\n";
 #endif
+				InterlockedIncrement(&g_ReflectionTimeouts);
 				TerminateThread(hThead, 0);
 				CloseHandle(hThead);
 				return NULL;
