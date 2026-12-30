@@ -169,7 +169,8 @@ public:
 		this->addParam(new BoolParam(PARAM_SYMBOLS, false));
 		this->setInfo(PARAM_SYMBOLS,
 			"Autodownload symbols for scanned modules.",
-			std::string(INFO_SPACER) + "Requires a symbol server to be set in the environment variable: _NT_SYMBOL_PATH."
+			std::string(INFO_SPACER) + "Requires a symbol server to be set in the environment variable: _NT_SYMBOL_PATH,\n"
+			+ INFO_SPACER + "and dbghelp.dll, symsrv.dll from the Windows SDK in the directory of PE-sieve."
 		);
 		//PARAM_IAT
 		enumParam = new EnumParam(PARAM_IAT, "iat_scan_mode", false);

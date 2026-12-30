@@ -1,6 +1,8 @@
 #pragma once
 
 #include <windows.h>
+// NOTE: dbghelp.dll is intentionally not tied to System32 in the manifest.
+// The system version does not download symbols: it has to be replaced by the one from the Windows SDK (along with symsrv.dll).
 #include <dbghelp.h>
 #pragma comment(lib, "dbghelp.lib")
 
