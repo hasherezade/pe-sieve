@@ -155,6 +155,7 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a6129a18c4f9cd277f6287487b1eabaed" id="r_a6129a18c4f9cd277f6287487b1eabaed"><td class="memItemLeft">PBYTE&#160;</td><td class="memItemRight"><a class="el" href="#a6129a18c4f9cd277f6287487b1eabaed">patchedCode</a></td></tr>
 <tr class="memitem:ab9e470a2c5b4de696cfdabaa8346284e" id="r_ab9e470a2c5b4de696cfdabaa8346284e"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ab9e470a2c5b4de696cfdabaa8346284e">codeSize</a></td></tr>
 <tr class="memitem:a449f7bb45cab966c6cad9032275cbb5e" id="r_a449f7bb45cab966c6cad9032275cbb5e"><td class="memItemLeft">std::set&lt; DWORD &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a449f7bb45cab966c6cad9032275cbb5e">relocs</a></td></tr>
+<tr class="memitem:a98c0f3b30053ff068bac3c2212b996f5" id="r_a98c0f3b30053ff068bac3c2212b996f5"><td class="memItemLeft">DWORD&#160;</td><td class="memItemRight"><a class="el" href="#a98c0f3b30053ff068bac3c2212b996f5">lastHookEnd</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A postprocessor of the detected code patches. Detects if the patch is a hook, and if so, tries to indentify the address where it leads to. </p>
@@ -349,7 +350,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00151">151</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00173">173</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -413,7 +414,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00181">181</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00203">203</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -442,7 +443,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00223">223</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00260">260</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -499,7 +500,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00196">196</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00233">233</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 
 </div>
 </div>
@@ -564,7 +565,7 @@ template&lt;typename DELTA_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00133">133</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00155">155</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 
 </div>
 </div>
@@ -591,7 +592,7 @@ template&lt;typename DELTA_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00142">142</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00164">164</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 
 </div>
 </div>
@@ -627,7 +628,7 @@ template&lt;typename DELTA_T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00026">26</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00030">30</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -675,7 +676,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00039">39</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00043">43</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -723,7 +724,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00056">56</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00067">67</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -766,7 +767,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00117">117</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00134">134</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -812,7 +813,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00013">13</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8cpp_source.html#l00017">17</a> of file <a class="el" href="patch__analyzer_8cpp_source.html">patch_analyzer.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -849,7 +850,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00054">54</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00055">55</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
 
 </div>
 </div>
@@ -873,7 +874,31 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00049">49</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00050">50</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+
+</div>
+</div>
+<a id="a98c0f3b30053ff068bac3c2212b996f5" name="a98c0f3b30053ff068bac3c2212b996f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98c0f3b30053ff068bac3c2212b996f5">&#9670;&#160;</a></span>lastHookEnd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DWORD pesieve::PatchAnalyzer::lastHookEnd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00058">58</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
 
 </div>
 </div>
@@ -897,7 +922,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00051">51</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00052">52</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
 
 </div>
 </div>
@@ -921,7 +946,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00053">53</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00054">54</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
 
 </div>
 </div>
@@ -945,7 +970,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00056">56</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00057">57</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
 
 </div>
 </div>
@@ -969,7 +994,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00052">52</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="patch__analyzer_8h_source.html#l00053">53</a> of file <a class="el" href="patch__analyzer_8h_source.html">patch_analyzer.h</a>.</p>
 
 </div>
 </div>
