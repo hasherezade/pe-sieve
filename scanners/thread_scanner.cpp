@@ -671,11 +671,13 @@ bool pesieve::ThreadScanner::scanRemoteThreadCtx(HANDLE hThread, ThreadScanRepor
 	if (!pesieve::is_thread_running(hThread)) {
 		return false;
 	}
-	if (!is_ok || !analyzeCallStackInfo(my_report)) {
-		// could not fetch the thread context and information
+	if (!is_ok) {
+		// could not fetch the thread context
 		return false;
 	}
-	
+	// the callstack may be empty: in such case, proceed with checking the context only
+	analyzeCallStackInfo(my_report);
+
 	my_report.stack_ptr = cDetails.rsp;
 	bool is_unnamed = !isAddrInNamedModule(cDetails.rip);
 	if (is_unnamed) {
