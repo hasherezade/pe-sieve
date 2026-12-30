@@ -168,7 +168,8 @@ public:
 		//PARAM_SYMBOLS
 		this->addParam(new BoolParam(PARAM_SYMBOLS, false));
 		this->setInfo(PARAM_SYMBOLS,
-			"Autodownload symbols for scanned modules."
+			"Autodownload symbols for scanned modules.",
+			std::string(INFO_SPACER) + "Requires a symbol server to be set in the environment variable: _NT_SYMBOL_PATH."
 		);
 		//PARAM_IAT
 		enumParam = new EnumParam(PARAM_IAT, "iat_scan_mode", false);
