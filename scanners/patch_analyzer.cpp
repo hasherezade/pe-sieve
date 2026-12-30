@@ -100,6 +100,8 @@ size_t pesieve::PatchAnalyzer::parseMovJmp(PatchList::Patch &patch, BYTE* patch_
 	} else if (jmp_ptr[0] == 0xFF && jmp_ptr[1] >= 0xD0 && jmp_ptr[1] <= 0xD7 ) { // call reg
 		//call reg
 		reg_id1 = jmp_ptr[1] - 0xD0;
+	} else if (jmp_ptr[0] >= 0x50 && jmp_ptr[0] <= 0x57 && jmp_ptr[1] == 0xC3) { // push reg; ret
+		reg_id1 = jmp_ptr[0] - 0x50;
 	} else {
 #ifdef _DEBUG
 		std::cerr << "It is not MOV->JMP" << std::hex << (DWORD)jmp_ptr[0] << std::endl;
@@ -136,6 +138,19 @@ size_t pesieve::PatchAnalyzer::parsePushRet(PatchList::Patch &patch, BYTE* patch
 	size_t instr_size = 5;
 	if (!peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, instr_size + 1)) {
 		return 0;
+	}
+	const BYTE mov_hi[] = { 0xC7, 0x44, 0x24, 0x04 }; // mov dword ptr [rsp+4], imm32
+	const size_t full_size = instr_size + sizeof(mov_hi) + sizeof(DWORD) + 1;
+	if (isModule64bit
+		&& peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, full_size)
+		&& ::memcmp(patch_ptr + instr_size, mov_hi, sizeof(mov_hi)) == 0
+		&& patch_ptr[full_size - 1] == 0xC3)
+	{
+		// the 64-bit address is stored on the stack in two parts
+		const DWORD lo = *reinterpret_cast<DWORD*>((ULONG_PTR) patch_ptr + 1);
+		const DWORD hi = *reinterpret_cast<DWORD*>((ULONG_PTR) patch_ptr + instr_size + sizeof(mov_hi));
+		patch.setHookTarget((static_cast<ULONGLONG>(hi) << 32) | lo);
+		return full_size;
 	}
 	BYTE* ret_ptr = reinterpret_cast<BYTE*>((ULONG_PTR) patch_ptr + instr_size); // next instruction
 	if (ret_ptr[0] != 0xC3) {
@@ -192,6 +207,14 @@ size_t pesieve::PatchAnalyzer::_analyzeHook(PatchList::Patch &patch, BYTE* patch
 			is_long = true;
 		}
 		op = patch_ptr[1];
+		if (op == OP_JMP_VIA_ADDR_B1
+			&& peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, 3)
+			&& patch_ptr[2] == OP_JMP_VIA_ADDR_B2)
+		{
+			// the modifier does not change the meaning of this jump
+			const size_t size = parseJmpViaAddr(patch, patch_ptr + 1, patch_va + 1);
+			return size ? (size + 1) : 0;
+		}
 	}
 
 	if (op >= 0xB8 && op <= 0xBF) { // is mov
