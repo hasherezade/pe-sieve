@@ -92,6 +92,13 @@ public:
 			}
 
 			const bool isSrv = (_strnicmp(token.c_str(), "srv*", 4) == 0);
+			if (!allowDownload && !isSrv &&
+				(_strnicmp(token.c_str(), "symsrv*", 7) == 0 || token.find("://") != std::string::npos))
+			{
+				// other ways of defining a symbol server: skip
+				start = end + 1;
+				continue;
+			}
 			if (isSrv) {
 				if (allowDownload) {
 					if (!result.empty()) {
@@ -180,7 +187,12 @@ public:
 			options &= ~SYMOPT_DEFERRED_LOADS;
 		}
 
-		const std::string path = BuildSymbolPath(enableAutoDownload);
+		std::string path = BuildSymbolPath(enableAutoDownload);
+		if (path.empty()) {
+			// If the path is not set, DbgHelp reads the unfiltered one from the environment variables.
+			// Use the current directory, that is the default if those variables are not set.
+			path = ".";
+		}
 
 		if (!DbgHelpWrapper::InitializeProcess(process, path, options)) {
 			return false;
