@@ -39,7 +39,9 @@ size_t pesieve::PatchAnalyzer::parseJmp(PatchList::Patch &patch, BYTE* patch_ptr
 size_t pesieve::PatchAnalyzer::parseJmpViaAddr(PatchList::Patch &patch, BYTE* patch_ptr, ULONGLONG patch_va)
 {
 	const size_t instr_size = 6;
-	
+	if (!peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, instr_size)) {
+		return 0;
+	}
 	DWORD *lval = reinterpret_cast<DWORD*>((ULONG_PTR)patch_ptr + 2);
 	if (!isModule64bit) { //32bit
 		patch.setHookTarget(*lval, false);
