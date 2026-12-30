@@ -19,3 +19,26 @@ bool pesieve::util::is_cstr_equal(char const *a, char const *b, const size_t max
 	}
 	return true;
 }
+
+std::string pesieve::util::escape_json_string(const std::string& value)
+{
+	static const char hex[] = "0123456789abcdef";
+	std::string escaped;
+	escaped.reserve(value.size());
+	for (unsigned char ch : value) {
+		switch (ch) {
+		case '"': escaped += "\\\""; break;
+		case '\\': escaped += "\\\\"; break;
+		default:
+			if (ch < 0x20) {
+				escaped += "\\u00";
+				escaped += hex[ch >> 4];
+				escaped += hex[ch & 0x0f];
+			}
+			else {
+				escaped += static_cast<char>(ch);
+			}
+		}
+	}
+	return escaped;
+}

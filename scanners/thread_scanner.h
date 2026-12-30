@@ -255,7 +255,7 @@ namespace pesieve {
 						if (sItr != this->addrToSymbol.end()) {
 							const std::string &sym = sItr->second;
 							if (!sym.empty()) {
-								outs << ";" << sym;
+								outs << ";" << util::escape_json_string(sym);
 							}
 						}
 						outs << "\"";
@@ -308,7 +308,7 @@ namespace pesieve {
 				if (!this->lastFunction.empty() && (this->lastFunction != this->lastSyscall)) {
 					outs << ",\n";
 					OUT_PADDED(outs, level, "\"last_func\" : ");
-					outs << "\"" << this->lastFunction << "\"";
+					outs << "\"" << util::escape_json_string(this->lastFunction) << "\"";
 				}
 			}
 			outs << "\n";
