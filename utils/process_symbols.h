@@ -55,9 +55,9 @@ public:
 			SYMOPT_AUTO_PUBLICS |
 			SYMOPT_INCLUDE_32BIT_MODULES |
 			SYMOPT_NO_PROMPTS;
-//#ifdef _DEBUG
+#ifdef _DEBUG
 		symOptions |= SYMOPT_DEBUG;
-//#endif
+#endif
 		return symOptions;
 	}
 
