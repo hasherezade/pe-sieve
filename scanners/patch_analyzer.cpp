@@ -51,6 +51,13 @@ size_t pesieve::PatchAnalyzer::parseJmpViaAddr(PatchList::Patch &patch, BYTE* pa
 		patch.setHookTarget(*lval, false);
 	}
 	else { //64bit
+		const size_t full_size = instr_size + sizeof(ULONGLONG);
+		if (*lval == 0 && peconv::validate_ptr(this->patchedCode, this->codeSize, patch_ptr, full_size)) {
+			// the target is stored directly after the instruction, as a part of the hook
+			ULONGLONG *target = reinterpret_cast<ULONGLONG*>((ULONG_PTR)patch_ptr + instr_size);
+			patch.setHookTarget(*target);
+			return full_size;
+		}
 		ULONGLONG addr = getJmpDestAddr<DWORD>(patch_va, instr_size, (*lval));
 		patch.setHookTarget(addr, false);
 	}
