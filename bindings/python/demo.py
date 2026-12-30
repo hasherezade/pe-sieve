@@ -24,6 +24,7 @@ params.dump_mode = pesieve.t_dump_mode.PE_DUMP_AUTO
 params.json_output = True
 params.make_reflection = False
 params.use_cache = False
+params.download_symbols = False
 params.json_lvl = pesieve.t_json_level.JSON_BASIC
 params.results_filter = pesieve.t_results_filter.SHOW_SUSPICIOUS
 params.output_dir = os.fsencode(os.getcwd())

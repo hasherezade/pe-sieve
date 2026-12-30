@@ -4,8 +4,8 @@
 import ctypes
 import os
 
-PESIEVE_MIN_VER = 0x040102 # minimal version of the PE-sieve DLL to work with this wrapper
-PESIEVE_MAX_VER = 0x040102 # maximal version of the PE-sieve DLL to work with this wrapper
+PESIEVE_MIN_VER = 0x040200 # minimal version of the PE-sieve DLL to work with this wrapper
+PESIEVE_MAX_VER = 0x040200 # maximal version of the PE-sieve DLL to work with this wrapper
 
 ERROR_SCAN_FAILURE = -1
 MAX_PATH =  260
@@ -126,6 +126,7 @@ class t_params(ctypes.Structure):
 		('json_output', ctypes.c_bool),
 		('make_reflection', ctypes.c_bool),
 		('use_cache', ctypes.c_bool),
+		('download_symbols', ctypes.c_bool),
 		('json_lvl', t_json_level),
 		('results_filter', t_results_filter),
 		('output_dir', ctypes.c_char * (MAX_PATH + 1)),
