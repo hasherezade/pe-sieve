@@ -274,177 +274,178 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="comment">//PARAM_SYMBOLS</span></div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        this-&gt;addParam(<span class="keyword">new</span> BoolParam(<a class="code hl_define" href="params_8h.html#a3018ba74a24692a02f24711c16436091">PARAM_SYMBOLS</a>, <span class="keyword">false</span>));</div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a3018ba74a24692a02f24711c16436091">PARAM_SYMBOLS</a>,</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            <span class="stringliteral">&quot;Autodownload symbols for scanned modules.&quot;</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        );</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="comment">//PARAM_IAT</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, <span class="stringliteral">&quot;iat_scan_mode&quot;</span>, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        <span class="keywordflow">if</span> (enumParam) {</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            this-&gt;addParam(enumParam);</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, <span class="stringliteral">&quot;Scan for IAT hooks.&quot;</span>);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#a7c5f7e9e508b6cfcd5ffd9ab223246d7ac836f111d94a32e550f2ad43cab65924">PE_IATS_MODES_COUNT</a>; i++) {</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>                <a class="code hl_class" href="classpesieve_1_1t__iat__scan__mode.html">t_iat_scan_mode</a> mode = (<a class="code hl_class" href="classpesieve_1_1t__iat__scan__mode.html">t_iat_scan_mode</a>)(i);</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#a25051f18fcbda226158853368aee27d4">translate_iat_scan_mode</a>(mode));</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>            }</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        }</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="comment">//PARAM_DOTNET_POLICY</span></div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, <span class="stringliteral">&quot;dotnet_policy&quot;</span>, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keywordflow">if</span> (enumParam) {</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>            this-&gt;addParam(enumParam);</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, <span class="stringliteral">&quot;Set the policy for scanning managed processes (.NET).&quot;</span>);</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#aaa6670735c0e7113cc4fb68bba2d6dc9aa1c282e794aabda8e27c182bf27a447f">PE_DNET_COUNT</a>; i++) {</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                <a class="code hl_class" href="classpesieve_1_1t__dotnet__policy.html">t_dotnet_policy</a> mode = (<a class="code hl_class" href="classpesieve_1_1t__dotnet__policy.html">t_dotnet_policy</a>)(i);</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#aeef8ac56d3ae7dedd562414047d374b9">translate_dotnet_policy</a>(mode));</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            }</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        }</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="comment">//PARAM_DATA</span></div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, <span class="stringliteral">&quot;data_scan_mode&quot;</span>, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">if</span> (enumParam) {</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            this-&gt;addParam(enumParam);</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, <span class="stringliteral">&quot;Set if non-executable pages should be scanned.&quot;</span>);</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#a5fb3e4cedace302eae50005b7435b9eda9e5ba8161a67ff34b8a7e155f18a8ae9">PE_DATA_COUNT</a>; i++) {</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                <a class="code hl_class" href="classpesieve_1_1t__data__scan__mode.html">t_data_scan_mode</a> mode = (<a class="code hl_class" href="classpesieve_1_1t__data__scan__mode.html">t_data_scan_mode</a>)(i);</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#a2b89e0adbc82ef6a1531c6fd40133efb">translate_data_mode</a>(mode));</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            }</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        }</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="comment">//PARAM_DUMP_MODE</span></div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, <span class="stringliteral">&quot;dump_mode&quot;</span>, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keywordflow">if</span> (enumParam) {</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>            this-&gt;addParam(enumParam);</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, <span class="stringliteral">&quot;Set in which mode the detected PE files should be dumped.&quot;</span>);</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#a6089a4d880e10b44866807331526fda1ae44355568dd50d13e05b5a04f3a06894">PE_DUMP_MODES_COUNT</a>; i++) {</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>                peconv::t_pe_dump_mode mode = (peconv::t_pe_dump_mode)(i);</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#aa786572017841ec3f1130d9ef075f5d3">dump_mode_to_id</a>(mode), <a class="code hl_function" href="namespacepesieve.html#a7d3250596f391d7bf3ae3f5fc1609736">translate_dump_mode</a>(mode));</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>            }</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        }</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="comment">//PARAM_DIR</span></div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        this-&gt;addParam(<span class="keyword">new</span> StringParam(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, <span class="keyword">false</span>));</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, <span class="stringliteral">&quot;Set a root directory for the output (default: current directory).&quot;</span>);</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        <span class="comment">//optional: group parameters</span></div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        std::string str_group = <span class="stringliteral">&quot;5. output options&quot;</span>;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, str_group);</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a6804cc1095f8754ae6208d5b2038e091">PARAM_JSON</a>, str_group);</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ab3e835797af31266079b132329210e47">PARAM_JSON_LVL</a>, str_group);</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a4f5e2a99af728a41c943daab1a7d3d7e">PARAM_OUT_FILTER</a>, str_group);</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a19dd8c0ad3ad870dc654eb38136ed1ac">PARAM_RESULTS_FILTER</a>, str_group);</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        str_group = <span class="stringliteral">&quot;1. scanner settings&quot;</span>;</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a9178d30e44e733010cb0b40cc555ab6f">PARAM_QUIET</a>, str_group);</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#aef61cade7236c5b6028ede7566b9c6f7">PARAM_REFLECTION</a>, str_group);</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a3018ba74a24692a02f24711c16436091">PARAM_SYMBOLS</a>, str_group);</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        str_group = <span class="stringliteral">&quot;3. scan options&quot;</span>;</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, str_group);</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, str_group);</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ab0f6b67eee6cff9eb986ef337fe06687">PARAM_SHELLCODE</a>, str_group);</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a63a2870d97605469c41c07fd39df324a">PARAM_OBFUSCATED</a>, str_group);</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ab030ee19e6d72ee52450b1d54d432d30">PARAM_THREADS</a>, str_group);</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a1ba4c622dde5456b1309bf4d184beec8">PARAM_PATTERN</a>, str_group);</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        str_group = <span class="stringliteral">&quot;4. dump options&quot;</span>;</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a301cc4eb997084f0e07749aa70a849e9">PARAM_MINIDUMP</a>, str_group);</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a3cddf0bb756495bed035e2d8798c2ce0">PARAM_IMP_REC</a>, str_group);</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, str_group);</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a7838066f2a0530ea559505c9b222d6c5">PARAM_REBASE</a>, str_group);</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        str_group = <span class="stringliteral">&quot;2. scan exclusions&quot;</span>;</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, str_group);</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a8699833020bc8c1dfadfffd346b7e982">PARAM_MODULES_IGNORE</a>, str_group);</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            <span class="stringliteral">&quot;Autodownload symbols for scanned modules.&quot;</span>,</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            std::string(INFO_SPACER) + <span class="stringliteral">&quot;Requires a symbol server to be set in the environment variable: _NT_SYMBOL_PATH.&quot;</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        );</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="comment">//PARAM_IAT</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, <span class="stringliteral">&quot;iat_scan_mode&quot;</span>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        <span class="keywordflow">if</span> (enumParam) {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            this-&gt;addParam(enumParam);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, <span class="stringliteral">&quot;Scan for IAT hooks.&quot;</span>);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#a7c5f7e9e508b6cfcd5ffd9ab223246d7ac836f111d94a32e550f2ad43cab65924">PE_IATS_MODES_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>                <a class="code hl_class" href="classpesieve_1_1t__iat__scan__mode.html">t_iat_scan_mode</a> mode = (<a class="code hl_class" href="classpesieve_1_1t__iat__scan__mode.html">t_iat_scan_mode</a>)(i);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#a25051f18fcbda226158853368aee27d4">translate_iat_scan_mode</a>(mode));</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        }</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        <span class="comment">//PARAM_DOTNET_POLICY</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, <span class="stringliteral">&quot;dotnet_policy&quot;</span>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">if</span> (enumParam) {</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            this-&gt;addParam(enumParam);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, <span class="stringliteral">&quot;Set the policy for scanning managed processes (.NET).&quot;</span>);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#aaa6670735c0e7113cc4fb68bba2d6dc9aa1c282e794aabda8e27c182bf27a447f">PE_DNET_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <a class="code hl_class" href="classpesieve_1_1t__dotnet__policy.html">t_dotnet_policy</a> mode = (<a class="code hl_class" href="classpesieve_1_1t__dotnet__policy.html">t_dotnet_policy</a>)(i);</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#aeef8ac56d3ae7dedd562414047d374b9">translate_dotnet_policy</a>(mode));</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <span class="comment">//PARAM_DATA</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, <span class="stringliteral">&quot;data_scan_mode&quot;</span>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordflow">if</span> (enumParam) {</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            this-&gt;addParam(enumParam);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, <span class="stringliteral">&quot;Set if non-executable pages should be scanned.&quot;</span>);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#a5fb3e4cedace302eae50005b7435b9eda9e5ba8161a67ff34b8a7e155f18a8ae9">PE_DATA_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                <a class="code hl_class" href="classpesieve_1_1t__data__scan__mode.html">t_data_scan_mode</a> mode = (<a class="code hl_class" href="classpesieve_1_1t__data__scan__mode.html">t_data_scan_mode</a>)(i);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#a2b89e0adbc82ef6a1531c6fd40133efb">translate_data_mode</a>(mode));</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="comment">//PARAM_DUMP_MODE</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        enumParam = <span class="keyword">new</span> EnumParam(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, <span class="stringliteral">&quot;dump_mode&quot;</span>, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        <span class="keywordflow">if</span> (enumParam) {</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            this-&gt;addParam(enumParam);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, <span class="stringliteral">&quot;Set in which mode the detected PE files should be dumped.&quot;</span>);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; <a class="code hl_enumvalue" href="pe__sieve__types_8h.html#a6089a4d880e10b44866807331526fda1ae44355568dd50d13e05b5a04f3a06894">PE_DUMP_MODES_COUNT</a>; i++) {</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                peconv::t_pe_dump_mode mode = (peconv::t_pe_dump_mode)(i);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                enumParam-&gt;addEnumValue(mode, <a class="code hl_function" href="namespacepesieve.html#aa786572017841ec3f1130d9ef075f5d3">dump_mode_to_id</a>(mode), <a class="code hl_function" href="namespacepesieve.html#a7d3250596f391d7bf3ae3f5fc1609736">translate_dump_mode</a>(mode));</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            }</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        }</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="comment">//PARAM_DIR</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        this-&gt;addParam(<span class="keyword">new</span> StringParam(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, <span class="keyword">false</span>));</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        this-&gt;setInfo(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, <span class="stringliteral">&quot;Set a root directory for the output (default: current directory).&quot;</span>);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="comment">//optional: group parameters</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        std::string str_group = <span class="stringliteral">&quot;5. output options&quot;</span>;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, str_group);</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a6804cc1095f8754ae6208d5b2038e091">PARAM_JSON</a>, str_group);</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ab3e835797af31266079b132329210e47">PARAM_JSON_LVL</a>, str_group);</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a4f5e2a99af728a41c943daab1a7d3d7e">PARAM_OUT_FILTER</a>, str_group);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a19dd8c0ad3ad870dc654eb38136ed1ac">PARAM_RESULTS_FILTER</a>, str_group);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        str_group = <span class="stringliteral">&quot;1. scanner settings&quot;</span>;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a9178d30e44e733010cb0b40cc555ab6f">PARAM_QUIET</a>, str_group);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#aef61cade7236c5b6028ede7566b9c6f7">PARAM_REFLECTION</a>, str_group);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a3018ba74a24692a02f24711c16436091">PARAM_SYMBOLS</a>, str_group);</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        str_group = <span class="stringliteral">&quot;3. scan options&quot;</span>;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, str_group);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, str_group);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ab0f6b67eee6cff9eb986ef337fe06687">PARAM_SHELLCODE</a>, str_group);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a63a2870d97605469c41c07fd39df324a">PARAM_OBFUSCATED</a>, str_group);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ab030ee19e6d72ee52450b1d54d432d30">PARAM_THREADS</a>, str_group);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a1ba4c622dde5456b1309bf4d184beec8">PARAM_PATTERN</a>, str_group);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        str_group = <span class="stringliteral">&quot;4. dump options&quot;</span>;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a301cc4eb997084f0e07749aa70a849e9">PARAM_MINIDUMP</a>, str_group);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a3cddf0bb756495bed035e2d8798c2ce0">PARAM_IMP_REC</a>, str_group);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, str_group);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a7838066f2a0530ea559505c9b222d6c5">PARAM_REBASE</a>, str_group);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        str_group = <span class="stringliteral">&quot;2. scan exclusions&quot;</span>;</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        this-&gt;addGroup(<span class="keyword">new</span> ParamGroup(str_group));</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, str_group);</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        this-&gt;addParamToGroup(<a class="code hl_define" href="params_8h.html#a8699833020bc8c1dfadfffd346b7e982">PARAM_MODULES_IGNORE</a>, str_group);</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    }</div>
 </div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
-<div class="foldopen" id="foldopen00258" data-start="{" data-end="}">
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">  258</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">fillStringParam</a>(<span class="keyword">const</span> std::string &amp;paramId, <a class="code hl_class" href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">PARAM_STRING</a> &amp;strparam)</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    {</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        StringParam* myStr = <span class="keyword">dynamic_cast&lt;</span>StringParam*<span class="keyword">&gt;</span>(this-&gt;getParam(paramId));</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        <span class="keywordflow">if</span> (!myStr || !myStr-&gt;isSet()) {</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        }</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        std::string val = myStr-&gt;valToString();</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> len = val.length();</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <span class="keywordflow">if</span> (!len) {</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        }</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <a class="code hl_function" href="params_8h.html#aacaafdd14dacc8a889b91f87d1cff43e">alloc_strparam</a>(strparam, len);</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        <span class="keywordtype">bool</span> is_copied = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">if</span> (strparam.buffer) {</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>            is_copied = copyCStr&lt;StringParam&gt;(paramId, strparam.buffer, strparam.length);</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        }</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keywordflow">return</span> is_copied;</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    }</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="foldopen" id="foldopen00259" data-start="{" data-end="}">
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno"><a class="line" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">  259</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">fillStringParam</a>(<span class="keyword">const</span> std::string &amp;paramId, <a class="code hl_class" href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">PARAM_STRING</a> &amp;strparam)</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    {</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        StringParam* myStr = <span class="keyword">dynamic_cast&lt;</span>StringParam*<span class="keyword">&gt;</span>(this-&gt;getParam(paramId));</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <span class="keywordflow">if</span> (!myStr || !myStr-&gt;isSet()) {</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        }</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        std::string val = myStr-&gt;valToString();</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> len = val.length();</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordflow">if</span> (!len) {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        }</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        <a class="code hl_function" href="params_8h.html#aacaafdd14dacc8a889b91f87d1cff43e">alloc_strparam</a>(strparam, len);</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordtype">bool</span> is_copied = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <span class="keywordflow">if</span> (strparam.buffer) {</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>            is_copied = copyCStr&lt;StringParam&gt;(paramId, strparam.buffer, strparam.length);</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        }</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordflow">return</span> is_copied;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    }</div>
 </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
-<div class="foldopen" id="foldopen00277" data-start="{" data-end="}">
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno"><a class="line" href="class_p_esieve_params.html#aa3e674be50ae8239e41fccfea510f400">  277</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_p_esieve_params.html#aa3e674be50ae8239e41fccfea510f400">fillStruct</a>(<a class="code hl_class" href="classpesieve_1_1t__params.html">t_params</a> &amp;ps)</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    {</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        copyVal&lt;IntParam&gt;(<a class="code hl_define" href="params_8h.html#a6ccc7bfb62a188514754fa3ac7c59ffc">PARAM_PID</a>, ps.pid);</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a3cddf0bb756495bed035e2d8798c2ce0">PARAM_IMP_REC</a>, ps.imprec_mode);</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a4f5e2a99af728a41c943daab1a7d3d7e">PARAM_OUT_FILTER</a>, ps.out_filter);</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a19dd8c0ad3ad870dc654eb38136ed1ac">PARAM_RESULTS_FILTER</a>, ps.results_filter);</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <a class="code hl_function" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">fillStringParam</a>(<a class="code hl_define" href="params_8h.html#a8699833020bc8c1dfadfffd346b7e982">PARAM_MODULES_IGNORE</a>, ps.modules_ignored);</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a7838066f2a0530ea559505c9b222d6c5">PARAM_REBASE</a>, ps.rebase);</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a9178d30e44e733010cb0b40cc555ab6f">PARAM_QUIET</a>, ps.quiet);</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a6804cc1095f8754ae6208d5b2038e091">PARAM_JSON</a>, ps.json_output);</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#ab3e835797af31266079b132329210e47">PARAM_JSON_LVL</a>, ps.json_lvl);</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a301cc4eb997084f0e07749aa70a849e9">PARAM_MINIDUMP</a>, ps.minidump);</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#ab0f6b67eee6cff9eb986ef337fe06687">PARAM_SHELLCODE</a>, ps.shellcode);</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a63a2870d97605469c41c07fd39df324a">PARAM_OBFUSCATED</a>, ps.obfuscated);</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#ab030ee19e6d72ee52450b1d54d432d30">PARAM_THREADS</a>, ps.threads);</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#aef61cade7236c5b6028ede7566b9c6f7">PARAM_REFLECTION</a>, ps.make_reflection);</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, ps.iat);</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, ps.dotnet_policy);</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, ps.data);</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, ps.dump_mode);</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        copyCStr&lt;StringParam&gt;(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, ps.output_dir, _countof(ps.output_dir));</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        <a class="code hl_function" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">fillStringParam</a>(<a class="code hl_define" href="params_8h.html#a1ba4c622dde5456b1309bf4d184beec8">PARAM_PATTERN</a>, ps.pattern_file);</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a3018ba74a24692a02f24711c16436091">PARAM_SYMBOLS</a>, ps.download_symbols);</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    }</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="foldopen" id="foldopen00278" data-start="{" data-end="}">
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="class_p_esieve_params.html#aa3e674be50ae8239e41fccfea510f400">  278</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_p_esieve_params.html#aa3e674be50ae8239e41fccfea510f400">fillStruct</a>(<a class="code hl_class" href="classpesieve_1_1t__params.html">t_params</a> &amp;ps)</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    {</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        copyVal&lt;IntParam&gt;(<a class="code hl_define" href="params_8h.html#a6ccc7bfb62a188514754fa3ac7c59ffc">PARAM_PID</a>, ps.pid);</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a3cddf0bb756495bed035e2d8798c2ce0">PARAM_IMP_REC</a>, ps.imprec_mode);</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a4f5e2a99af728a41c943daab1a7d3d7e">PARAM_OUT_FILTER</a>, ps.out_filter);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a19dd8c0ad3ad870dc654eb38136ed1ac">PARAM_RESULTS_FILTER</a>, ps.results_filter);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <a class="code hl_function" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">fillStringParam</a>(<a class="code hl_define" href="params_8h.html#a8699833020bc8c1dfadfffd346b7e982">PARAM_MODULES_IGNORE</a>, ps.modules_ignored);</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a7838066f2a0530ea559505c9b222d6c5">PARAM_REBASE</a>, ps.rebase);</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a9178d30e44e733010cb0b40cc555ab6f">PARAM_QUIET</a>, ps.quiet);</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a6804cc1095f8754ae6208d5b2038e091">PARAM_JSON</a>, ps.json_output);</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#ab3e835797af31266079b132329210e47">PARAM_JSON_LVL</a>, ps.json_lvl);</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a301cc4eb997084f0e07749aa70a849e9">PARAM_MINIDUMP</a>, ps.minidump);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#ab0f6b67eee6cff9eb986ef337fe06687">PARAM_SHELLCODE</a>, ps.shellcode);</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a63a2870d97605469c41c07fd39df324a">PARAM_OBFUSCATED</a>, ps.obfuscated);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#ab030ee19e6d72ee52450b1d54d432d30">PARAM_THREADS</a>, ps.threads);</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#aef61cade7236c5b6028ede7566b9c6f7">PARAM_REFLECTION</a>, ps.make_reflection);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a1323e561616c7cf5436075c8fae44e50">PARAM_IAT</a>, ps.iat);</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a822eebf4a808878d1a4d131bd4bff1c5">PARAM_DOTNET_POLICY</a>, ps.dotnet_policy);</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#a8575c70f65fbb541d0e6462d2a030ad0">PARAM_DATA</a>, ps.data);</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        copyVal&lt;EnumParam&gt;(<a class="code hl_define" href="params_8h.html#ae686e67459d263670f93fd281ba9dbc6">PARAM_DUMP_MODE</a>, ps.dump_mode);</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        copyCStr&lt;StringParam&gt;(<a class="code hl_define" href="params_8h.html#abedf0d1234efb6ee784a777526dd1d2c">PARAM_DIR</a>, ps.output_dir, _countof(ps.output_dir));</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <a class="code hl_function" href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">fillStringParam</a>(<a class="code hl_define" href="params_8h.html#a1ba4c622dde5456b1309bf4d184beec8">PARAM_PATTERN</a>, ps.pattern_file);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        copyVal&lt;BoolParam&gt;(<a class="code hl_define" href="params_8h.html#a3018ba74a24692a02f24711c16436091">PARAM_SYMBOLS</a>, ps.download_symbols);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    }</div>
 </div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
-<div class="foldopen" id="foldopen00308" data-start="{" data-end="}">
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="class_p_esieve_params.html#a329838ce31e84c366fa8df6451decf00">  308</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_p_esieve_params.html#a329838ce31e84c366fa8df6451decf00">printBanner</a>()</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    {</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        <span class="keywordtype">char</span> logo[] = <span class="stringliteral">&quot;\</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="stringliteral">.______    _______           _______. __   ___________    ____  _______ \n\</span></div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="stringliteral">|   _  \\  |   ____|         /       ||  | |   ____\\   \\  /   / |   ____|\n\</span></div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="stringliteral">|  |_)  | |  |__    ______ |   (----`|  | |  |__   \\   \\/   /  |  |__   \n\</span></div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="stringliteral">|   ___/  |   __|  |______| \\   \\    |  | |   __|   \\      /   |   __|  \n\</span></div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="stringliteral">|  |      |  |____      .----)   |   |  | |  |____   \\    /    |  |____ \n\</span></div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="stringliteral">| _|      |_______|     |_______/    |__| |_______|   \\__/     |_______|\n&quot;</span>;</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        <span class="keywordtype">char</span> logo2[] = <span class="stringliteral">&quot;\</span></div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="stringliteral">  _        _______       _______      __   _______     __       _______ \n&quot;</span>;</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        <span class="keywordtype">char</span> logo3[] = <span class="stringliteral">&quot;\</span></div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="stringliteral">________________________________________________________________________\n&quot;</span>;</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        paramkit::print_in_color(DARK_GREEN, logo);</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        paramkit::print_in_color(DARK_RED, logo2);</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        paramkit::print_in_color(DARK_RED, logo3);</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        std::cout &lt;&lt; <a class="code hl_function" href="namespacepesieve.html#ac299ba917fb6598dc9de71516cf71c84">pesieve::info</a>();</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    }</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="foldopen" id="foldopen00309" data-start="{" data-end="}">
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno"><a class="line" href="class_p_esieve_params.html#a329838ce31e84c366fa8df6451decf00">  309</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_p_esieve_params.html#a329838ce31e84c366fa8df6451decf00">printBanner</a>()</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    {</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        <span class="keywordtype">char</span> logo[] = <span class="stringliteral">&quot;\</span></div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="stringliteral">.______    _______           _______. __   ___________    ____  _______ \n\</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="stringliteral">|   _  \\  |   ____|         /       ||  | |   ____\\   \\  /   / |   ____|\n\</span></div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="stringliteral">|  |_)  | |  |__    ______ |   (----`|  | |  |__   \\   \\/   /  |  |__   \n\</span></div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="stringliteral">|   ___/  |   __|  |______| \\   \\    |  | |   __|   \\      /   |   __|  \n\</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="stringliteral">|  |      |  |____      .----)   |   |  | |  |____   \\    /    |  |____ \n\</span></div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="stringliteral">| _|      |_______|     |_______/    |__| |_______|   \\__/     |_______|\n&quot;</span>;</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        <span class="keywordtype">char</span> logo2[] = <span class="stringliteral">&quot;\</span></div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span><span class="stringliteral">  _        _______       _______      __   _______     __       _______ \n&quot;</span>;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        <span class="keywordtype">char</span> logo3[] = <span class="stringliteral">&quot;\</span></div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span><span class="stringliteral">________________________________________________________________________\n&quot;</span>;</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        paramkit::print_in_color(DARK_GREEN, logo);</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>        paramkit::print_in_color(DARK_RED, logo2);</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        paramkit::print_in_color(DARK_RED, logo3);</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        std::cout &lt;&lt; <a class="code hl_function" href="namespacepesieve.html#ac299ba917fb6598dc9de71516cf71c84">pesieve::info</a>();</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    }</div>
 </div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>};</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>};</div>
 </div>
-<div class="ttc" id="aclass_p_esieve_params_html_a329838ce31e84c366fa8df6451decf00"><div class="ttname"><a href="class_p_esieve_params.html#a329838ce31e84c366fa8df6451decf00">PEsieveParams::printBanner</a></div><div class="ttdeci">void printBanner()</div><div class="ttdef"><b>Definition</b> <a href="#l00308">params.h:308</a></div></div>
+<div class="ttc" id="aclass_p_esieve_params_html_a329838ce31e84c366fa8df6451decf00"><div class="ttname"><a href="class_p_esieve_params.html#a329838ce31e84c366fa8df6451decf00">PEsieveParams::printBanner</a></div><div class="ttdeci">void printBanner()</div><div class="ttdef"><b>Definition</b> <a href="#l00309">params.h:309</a></div></div>
 <div class="ttc" id="aclass_p_esieve_params_html_a8bfd0082eab50ce4b744b92e4b956b22"><div class="ttname"><a href="class_p_esieve_params.html#a8bfd0082eab50ce4b744b92e4b956b22">PEsieveParams::PEsieveParams</a></div><div class="ttdeci">PEsieveParams(const std::string &amp;version)</div><div class="ttdef"><b>Definition</b> <a href="#l00062">params.h:62</a></div></div>
-<div class="ttc" id="aclass_p_esieve_params_html_aa3e674be50ae8239e41fccfea510f400"><div class="ttname"><a href="class_p_esieve_params.html#aa3e674be50ae8239e41fccfea510f400">PEsieveParams::fillStruct</a></div><div class="ttdeci">void fillStruct(t_params &amp;ps)</div><div class="ttdef"><b>Definition</b> <a href="#l00277">params.h:277</a></div></div>
-<div class="ttc" id="aclass_p_esieve_params_html_ad1661e0f27b81c5e647fe886393dc516"><div class="ttname"><a href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">PEsieveParams::fillStringParam</a></div><div class="ttdeci">bool fillStringParam(const std::string &amp;paramId, PARAM_STRING &amp;strparam)</div><div class="ttdef"><b>Definition</b> <a href="#l00258">params.h:258</a></div></div>
+<div class="ttc" id="aclass_p_esieve_params_html_aa3e674be50ae8239e41fccfea510f400"><div class="ttname"><a href="class_p_esieve_params.html#aa3e674be50ae8239e41fccfea510f400">PEsieveParams::fillStruct</a></div><div class="ttdeci">void fillStruct(t_params &amp;ps)</div><div class="ttdef"><b>Definition</b> <a href="#l00278">params.h:278</a></div></div>
+<div class="ttc" id="aclass_p_esieve_params_html_ad1661e0f27b81c5e647fe886393dc516"><div class="ttname"><a href="class_p_esieve_params.html#ad1661e0f27b81c5e647fe886393dc516">PEsieveParams::fillStringParam</a></div><div class="ttdeci">bool fillStringParam(const std::string &amp;paramId, PARAM_STRING &amp;strparam)</div><div class="ttdef"><b>Definition</b> <a href="#l00259">params.h:259</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1_p_a_r_a_m___s_t_r_i_n_g_html"><div class="ttname"><a href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">pesieve.PARAM_STRING</a></div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00104">pesieve.py:104</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__data__scan__mode_html"><div class="ttname"><a href="classpesieve_1_1t__data__scan__mode.html">pesieve.t_data_scan_mode</a></div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00074">pesieve.py:74</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__dotnet__policy_html"><div class="ttname"><a href="classpesieve_1_1t__dotnet__policy.html">pesieve.t_dotnet_policy</a></div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00066">pesieve.py:66</a></div></div>

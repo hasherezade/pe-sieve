@@ -263,6 +263,7 @@ Functions</h2></td></tr>
 <tr class="memitem:aed4eb6ec69c30d271b4f4b6c4244f03e" id="r_aed4eb6ec69c30d271b4f4b6c4244f03e"><td class="memItemLeft"><a class="el" href="#aa85f1f0a0e6bca89adf99decf129714c">BOOL</a>&#160;</td><td class="memItemRight"><a class="el" href="#aed4eb6ec69c30d271b4f4b6c4244f03e">wow64_revert_fs_redirection</a> (IN PVOID OldValue)</td></tr>
 <tr class="memitem:adafdd61439fc2750cec84fb15d59ecf8" id="r_adafdd61439fc2750cec84fb15d59ecf8"><td class="memItemLeft"><a class="el" href="#aa85f1f0a0e6bca89adf99decf129714c">BOOL</a>&#160;</td><td class="memItemRight"><a class="el" href="#adafdd61439fc2750cec84fb15d59ecf8">wow64_get_thread_context</a> (IN HANDLE hThread, IN OUT PWOW64_CONTEXT lpContext)</td></tr>
 <tr class="memitem:a39356c7ae484d7b1dae7548ff4e50609" id="r_a39356c7ae484d7b1dae7548ff4e50609"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a39356c7ae484d7b1dae7548ff4e50609">to_lowercase</a> (std::string)</td></tr>
+<tr class="memitem:ab8c4097c212a693980f05d07799a0283" id="r_ab8c4097c212a693980f05d07799a0283"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ab8c4097c212a693980f05d07799a0283">escape_json_string</a> (const std::string &amp;value)</td></tr>
 <tr class="memitem:a6211673ea221530eb4472658fdab12a6" id="r_a6211673ea221530eb4472658fdab12a6"><td class="memItemLeft"><a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6211673ea221530eb4472658fdab12a6">is_cstr_equal</a> (char const *a, char const *b, const size_t max_len)</td></tr>
 <tr class="memitem:ac99548a60414e711aa8bace85438cd15" id="r_ac99548a60414e711aa8bace85438cd15"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac99548a60414e711aa8bace85438cd15">extract_syscalls</a> (BYTE *pe_buf, size_t pe_size, std::map&lt; <a class="el" href="#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a>, std::string &gt; &amp;syscallToName, size_t startID=0)</td></tr>
 <tr class="memitem:a9a0b78302afec18f94651ab7426d847a" id="r_a9a0b78302afec18f94651ab7426d847a"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a9a0b78302afec18f94651ab7426d847a">extract_from_dll</a> (IN const std::string &amp;path, size_t startSyscallID, OUT std::map&lt; <a class="el" href="#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a>, std::string &gt; &amp;syscallToName)</td></tr>
@@ -1110,6 +1111,25 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="426,38,419,28,423,18,437,12,459,10,484,13,496,20,494,24,482,18,459,15,438,17,427,22,425,28,430,35"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="ab8c4097c212a693980f05d07799a0283" name="ab8c4097c212a693980f05d07799a0283"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8c4097c212a693980f05d07799a0283">&#9670;&#160;</a></span>escape_json_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string pesieve::util::escape_json_string </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="strings__util_8cpp_source.html#l00023">23</a> of file <a class="el" href="strings__util_8cpp_source.html">strings_util.cpp</a>.</p>
 
 </div>
 </div>

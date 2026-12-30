@@ -127,8 +127,34 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
 </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="namespacepesieve_1_1util.html#ab8c4097c212a693980f05d07799a0283">   23</a></span>std::string <a class="code hl_function" href="namespacepesieve_1_1util.html#ab8c4097c212a693980f05d07799a0283">pesieve::util::escape_json_string</a>(<span class="keyword">const</span> std::string&amp; value)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> hex[] = <span class="stringliteral">&quot;0123456789abcdef&quot;</span>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    std::string escaped;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    escaped.reserve(value.size());</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> ch : value) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordflow">switch</span> (ch) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">case</span> <span class="charliteral">&#39;&quot;&#39;</span>: escaped += <span class="stringliteral">&quot;\\\&quot;&quot;</span>; <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordflow">case</span> <span class="charliteral">&#39;\\&#39;</span>: escaped += <span class="stringliteral">&quot;\\\\&quot;</span>; <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            <span class="keywordflow">if</span> (ch &lt; 0x20) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>                escaped += <span class="stringliteral">&quot;\\u00&quot;</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                escaped += hex[ch &gt;&gt; 4];</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                escaped += hex[ch &amp; 0x0f];</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                escaped += <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(ch);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> escaped;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
 <div class="ttc" id="anamespacepesieve_1_1util_html_a39356c7ae484d7b1dae7548ff4e50609"><div class="ttname"><a href="namespacepesieve_1_1util.html#a39356c7ae484d7b1dae7548ff4e50609">pesieve::util::to_lowercase</a></div><div class="ttdeci">std::string to_lowercase(std::string)</div><div class="ttdef"><b>Definition</b> <a href="#l00006">strings_util.cpp:6</a></div></div>
 <div class="ttc" id="anamespacepesieve_1_1util_html_a6211673ea221530eb4472658fdab12a6"><div class="ttname"><a href="namespacepesieve_1_1util.html#a6211673ea221530eb4472658fdab12a6">pesieve::util::is_cstr_equal</a></div><div class="ttdeci">bool is_cstr_equal(char const *a, char const *b, const size_t max_len)</div><div class="ttdef"><b>Definition</b> <a href="#l00012">strings_util.cpp:12</a></div></div>
+<div class="ttc" id="anamespacepesieve_1_1util_html_ab8c4097c212a693980f05d07799a0283"><div class="ttname"><a href="namespacepesieve_1_1util.html#ab8c4097c212a693980f05d07799a0283">pesieve::util::escape_json_string</a></div><div class="ttdeci">std::string escape_json_string(const std::string &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="#l00023">strings_util.cpp:23</a></div></div>
 <div class="ttc" id="astrings__util_8h_html"><div class="ttname"><a href="strings__util_8h.html">strings_util.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

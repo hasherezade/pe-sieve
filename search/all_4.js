@@ -25,7 +25,7 @@ var searchData=
   ['dos_5fhdr_22',['dos_hdr',['../classpesieve_1_1_artefact_scanner_1_1_artefacts_mapping.html#ae3f50215455e56b7c5edd7e6bdebd729',1,'pesieve::ArtefactScanner::ArtefactsMapping']]],
   ['doshdrmodified_23',['dosHdrModified',['../classpesieve_1_1_headers_scan_report.html#a512279afadee34e4a1602ee041a0df57',1,'pesieve::HeadersScanReport']]],
   ['dotnet_5fpolicy_24',['dotnet_policy',['../structparams.html#a5628d934885bfc49c0ae2fd7983595ff',1,'params::dotnet_policy'],['../namespacedemo.html#a0ff69f1715e1c697798d9395707799be',1,'demo.dotnet_policy']]],
-  ['download_5fsymbols_25',['download_symbols',['../structparams.html#a95f3db7ef846c0c3b0077a3f6d7d85ab',1,'params']]],
+  ['download_5fsymbols_25',['download_symbols',['../structparams.html#a95f3db7ef846c0c3b0077a3f6d7d85ab',1,'params::download_symbols'],['../namespacedemo.html#ae89d369456ab482c83921a48cadd0a63',1,'demo.download_symbols']]],
   ['droppebase_26',['dropPeBase',['../classpesieve_1_1_pe_artefacts.html#a87c67e9f227167cc9cec40210d94523c',1,'pesieve::PeArtefacts']]],
   ['dump_5fmode_27',['dump_mode',['../structparams.html#a105bfcba452a64a5f9c14599e8f3a9b5',1,'params::dump_mode'],['../namespacedemo.html#a9996097b28d5325876347887ab47a663',1,'demo.dump_mode']]],
   ['dump_5fmode_5fto_5fid_28',['dump_mode_to_id',['../namespacepesieve.html#aa786572017841ec3f1130d9ef075f5d3',1,'pesieve']]],

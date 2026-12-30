@@ -108,8 +108,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> ctypes</div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> os</div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a96ecbddb71934bfb5bdf81c6e6410d1b">    7</a></span>PESIEVE_MIN_VER = 0x040102 <span class="comment"># minimal version of the PE-sieve DLL to work with this wrapper</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="namespacepesieve.html#aa49edaed56fbdafac80aaa7e7774a602">    8</a></span>PESIEVE_MAX_VER = 0x040102 <span class="comment"># maximal version of the PE-sieve DLL to work with this wrapper</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a96ecbddb71934bfb5bdf81c6e6410d1b">    7</a></span>PESIEVE_MIN_VER = 0x040200 <span class="comment"># minimal version of the PE-sieve DLL to work with this wrapper</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="namespacepesieve.html#aa49edaed56fbdafac80aaa7e7774a602">    8</a></span>PESIEVE_MAX_VER = 0x040200 <span class="comment"># maximal version of the PE-sieve DLL to work with this wrapper</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a267e690d8ed5004a62be6a7ce04f7617">   10</a></span>ERROR_SCAN_FAILURE = -1</div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a1cb84e5f71928d34d7e7169a19964a9c">   11</a></span>MAX_PATH =  260</div>
@@ -257,137 +257,138 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        (<span class="stringliteral">&#39;json_output&#39;</span>, ctypes.c_bool),</div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        (<span class="stringliteral">&#39;make_reflection&#39;</span>, ctypes.c_bool),</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        (<span class="stringliteral">&#39;use_cache&#39;</span>, ctypes.c_bool),</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        (<span class="stringliteral">&#39;json_lvl&#39;</span>, t_json_level),</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        (<span class="stringliteral">&#39;results_filter&#39;</span>, t_results_filter),</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        (<span class="stringliteral">&#39;output_dir&#39;</span>, ctypes.c_char * (MAX_PATH + 1)),</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        (<span class="stringliteral">&#39;modules_ignored&#39;</span>, PARAM_STRING),</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        (<span class="stringliteral">&#39;pattern_file&#39;</span>, PARAM_STRING)</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    ]</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        (<span class="stringliteral">&#39;download_symbols&#39;</span>, ctypes.c_bool),</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        (<span class="stringliteral">&#39;json_lvl&#39;</span>, t_json_level),</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        (<span class="stringliteral">&#39;results_filter&#39;</span>, t_results_filter),</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        (<span class="stringliteral">&#39;output_dir&#39;</span>, ctypes.c_char * (MAX_PATH + 1)),</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        (<span class="stringliteral">&#39;modules_ignored&#39;</span>, PARAM_STRING),</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        (<span class="stringliteral">&#39;pattern_file&#39;</span>, PARAM_STRING)</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    ]</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
 </div>
-<div class="foldopen" id="foldopen00136" data-start="" data-end="">
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classpesieve_1_1t__report.html">  136</a></span><span class="keyword">class </span><a class="code hl_class" href="classpesieve_1_1t__report.html">t_report</a>(ctypes.Structure):</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classpesieve_1_1t__report.html#a9691b0cc3624030ab9d804add313b905">  137</a></span>    _fields_ = [</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        (<span class="stringliteral">&#39;pid&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        (<span class="stringliteral">&#39;is_managed&#39;</span>, ctypes.c_bool),</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        (<span class="stringliteral">&#39;is_64bit&#39;</span>, ctypes.c_bool),</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        (<span class="stringliteral">&#39;is_reflection&#39;</span>, ctypes.c_bool),</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        (<span class="stringliteral">&#39;scanned&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        (<span class="stringliteral">&#39;suspicious&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        (<span class="stringliteral">&#39;replaced&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        (<span class="stringliteral">&#39;hdr_mod&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        (<span class="stringliteral">&#39;unreachable_file&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        (<span class="stringliteral">&#39;patched&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        (<span class="stringliteral">&#39;iat_hooked&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        (<span class="stringliteral">&#39;implanted&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        (<span class="stringliteral">&#39;implanted_pe&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        (<span class="stringliteral">&#39;implanted_shc&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        (<span class="stringliteral">&#39;other&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        (<span class="stringliteral">&#39;skipped&#39;</span>, ctypes.c_ulong),</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        (<span class="stringliteral">&#39;errors&#39;</span>, ctypes.c_ulong)</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    ]</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="foldopen" id="foldopen00137" data-start="" data-end="">
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classpesieve_1_1t__report.html">  137</a></span><span class="keyword">class </span><a class="code hl_class" href="classpesieve_1_1t__report.html">t_report</a>(ctypes.Structure):</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classpesieve_1_1t__report.html#a9691b0cc3624030ab9d804add313b905">  138</a></span>    _fields_ = [</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        (<span class="stringliteral">&#39;pid&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        (<span class="stringliteral">&#39;is_managed&#39;</span>, ctypes.c_bool),</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        (<span class="stringliteral">&#39;is_64bit&#39;</span>, ctypes.c_bool),</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        (<span class="stringliteral">&#39;is_reflection&#39;</span>, ctypes.c_bool),</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        (<span class="stringliteral">&#39;scanned&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        (<span class="stringliteral">&#39;suspicious&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        (<span class="stringliteral">&#39;replaced&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        (<span class="stringliteral">&#39;hdr_mod&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        (<span class="stringliteral">&#39;unreachable_file&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        (<span class="stringliteral">&#39;patched&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        (<span class="stringliteral">&#39;iat_hooked&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        (<span class="stringliteral">&#39;implanted&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        (<span class="stringliteral">&#39;implanted_pe&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        (<span class="stringliteral">&#39;implanted_shc&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        (<span class="stringliteral">&#39;other&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        (<span class="stringliteral">&#39;skipped&#39;</span>, ctypes.c_ulong),</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        (<span class="stringliteral">&#39;errors&#39;</span>, ctypes.c_ulong)</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    ]</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
 </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="namespacepesieve.html#aca0538d4001454cd1ec5d9c2df390ac8">  157</a></span>lib = <span class="keywordtype">None</span></div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a909ddb0a64bdb58430cc192a985408ab">  158</a></span>PESieve_version = <span class="keywordtype">None</span></div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="foldopen" id="foldopen00160" data-start="" data-end="">
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">  160</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>():</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">global</span> lib</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">global</span> PESieve_version</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    ptr_size = ctypes.sizeof(ctypes.c_voidp)</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">if</span> ptr_size == 4:</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        pesieve_dll = <span class="stringliteral">&quot;pe-sieve32.dll&quot;</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">else</span>:</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        pesieve_dll = <span class="stringliteral">&quot;pe-sieve64.dll&quot;</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">try</span>:</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        pesieve_path = os.path.abspath(os.getcwd()) + os.path.sep + pesieve_dll</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        lib = ctypes.cdll.LoadLibrary(pesieve_path)</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordflow">except</span> FileNotFoundError:</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="keywordflow">if</span> <span class="stringliteral">&#39;PESIEVE_DIR&#39;</span> <span class="keywordflow">in</span> os.environ:</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            pesieve_path = os.environ.get(<span class="stringliteral">&#39;PESIEVE_DIR&#39;</span>) + os.path.sep + pesieve_dll</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            lib = ctypes.cdll.LoadLibrary(pesieve_path)</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        <span class="keywordflow">else</span>:</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <span class="keywordflow">raise</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    PESieve_version = ctypes.c_uint32.in_dll(lib, <span class="stringliteral">&quot;PESieve_version&quot;</span>).value</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordflow">if</span> (PESieve_version &lt; PESIEVE_MIN_VER <span class="keywordflow">or</span> PESieve_version &gt; PESIEVE_MAX_VER):</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        dll_version_str = <a class="code hl_function" href="namespacepesieve.html#a51cd13779a67fe18611b9bfe32ab52ae">version_to_str</a>(PESieve_version)</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        exception_msg = f<span class="stringliteral">&quot;Version mismatch: the PE-sieve.dll version ({dll_version_str}) doesn&#39;t match the bindings version&quot;</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="keywordflow">raise</span> Exception(exception_msg)</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    lib.PESieve_scan.argtypes = [ctypes.POINTER(t_params)]</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    lib.PESieve_scan.restype = t_report</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    lib.PESieve_scan_ex.argtypes = [</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        ctypes.POINTER(t_params),</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        t_report_type,</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        ctypes.c_char_p,</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        ctypes.c_size_t,</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        ctypes.POINTER(ctypes.c_size_t),</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    ]</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    lib.PESieve_scan_ex.restype = t_report</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="namespacepesieve.html#aca0538d4001454cd1ec5d9c2df390ac8">  158</a></span>lib = <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a909ddb0a64bdb58430cc192a985408ab">  159</a></span>PESieve_version = <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="foldopen" id="foldopen00161" data-start="" data-end="">
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">  161</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>():</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">global</span> lib</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keyword">global</span> PESieve_version</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    ptr_size = ctypes.sizeof(ctypes.c_voidp)</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordflow">if</span> ptr_size == 4:</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        pesieve_dll = <span class="stringliteral">&quot;pe-sieve32.dll&quot;</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">else</span>:</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        pesieve_dll = <span class="stringliteral">&quot;pe-sieve64.dll&quot;</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        pesieve_path = os.path.abspath(os.getcwd()) + os.path.sep + pesieve_dll</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        lib = ctypes.cdll.LoadLibrary(pesieve_path)</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keywordflow">except</span> FileNotFoundError:</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="keywordflow">if</span> <span class="stringliteral">&#39;PESIEVE_DIR&#39;</span> <span class="keywordflow">in</span> os.environ:</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            pesieve_path = os.environ.get(<span class="stringliteral">&#39;PESIEVE_DIR&#39;</span>) + os.path.sep + pesieve_dll</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            lib = ctypes.cdll.LoadLibrary(pesieve_path)</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <span class="keywordflow">else</span>:</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            <span class="keywordflow">raise</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    PESieve_version = ctypes.c_uint32.in_dll(lib, <span class="stringliteral">&quot;PESieve_version&quot;</span>).value</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">if</span> (PESieve_version &lt; PESIEVE_MIN_VER <span class="keywordflow">or</span> PESieve_version &gt; PESIEVE_MAX_VER):</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        dll_version_str = <a class="code hl_function" href="namespacepesieve.html#a51cd13779a67fe18611b9bfe32ab52ae">version_to_str</a>(PESieve_version)</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        exception_msg = f<span class="stringliteral">&quot;Version mismatch: the PE-sieve.dll version ({dll_version_str}) doesn&#39;t match the bindings version&quot;</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">raise</span> Exception(exception_msg)</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    lib.PESieve_scan.argtypes = [ctypes.POINTER(t_params)]</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    lib.PESieve_scan.restype = t_report</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    lib.PESieve_scan_ex.argtypes = [</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        ctypes.POINTER(t_params),</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        t_report_type,</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        ctypes.c_char_p,</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        ctypes.c_size_t,</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        ctypes.POINTER(ctypes.c_size_t),</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    ]</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    lib.PESieve_scan_ex.restype = t_report</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
 </div>
-<div class="foldopen" id="foldopen00197" data-start="" data-end="">
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a098155f63e66b8a90c8166dd08b3cd03">  197</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a098155f63e66b8a90c8166dd08b3cd03">PESieve_help</a>():</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> lib:</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>()</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    lib.PESieve_help()</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="foldopen" id="foldopen00198" data-start="" data-end="">
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a098155f63e66b8a90c8166dd08b3cd03">  198</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a098155f63e66b8a90c8166dd08b3cd03">PESieve_help</a>():</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> lib:</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>()</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    lib.PESieve_help()</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
 </div>
-<div class="foldopen" id="foldopen00202" data-start="" data-end="">
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="namespacepesieve.html#aaf3332943dd372baf4abeb09bfd9df53">  202</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#aaf3332943dd372baf4abeb09bfd9df53">PESieve_scan</a>(params: t_params) -&gt; t_report:</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> lib:</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        <a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>()</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(params, t_params):</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">raise</span> TypeError(<span class="stringliteral">&quot;params must be t_params&quot;</span>)</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">return</span> lib.PESieve_scan(ctypes.byref(params))</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="foldopen" id="foldopen00203" data-start="" data-end="">
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="namespacepesieve.html#aaf3332943dd372baf4abeb09bfd9df53">  203</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#aaf3332943dd372baf4abeb09bfd9df53">PESieve_scan</a>(params: t_params) -&gt; t_report:</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> lib:</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>()</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(params, t_params):</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keywordflow">raise</span> TypeError(<span class="stringliteral">&quot;params must be t_params&quot;</span>)</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordflow">return</span> lib.PESieve_scan(ctypes.byref(params))</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
 </div>
-<div class="foldopen" id="foldopen00210" data-start="" data-end="">
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">  210</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params: t_params, rtype: t_report_type, buf_size: int) -&gt; tuple[t_report, str, int]:</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> lib:</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>()</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(params, t_params):</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordflow">raise</span> TypeError(<span class="stringliteral">&quot;params must be t_params&quot;</span>)</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordflow">if</span> buf_size &lt; 0:</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;buf_size must be &gt;= 0&quot;</span>)</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    out_size = ctypes.c_size_t(0)</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordflow">if</span> buf_size &gt; 0:</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        json_buf = ctypes.create_string_buffer(buf_size)</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        report = lib.PESieve_scan_ex(</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            ctypes.byref(params),</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            rtype,</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            ctypes.cast(json_buf, ctypes.c_char_p),</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            ctypes.c_size_t(buf_size),</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            ctypes.byref(out_size)</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        )</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        json_str = json_buf.value.decode(<span class="stringliteral">&quot;utf-8&quot;</span>, errors=<span class="stringliteral">&quot;replace&quot;</span>)</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keywordflow">else</span>:</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        report = lib.PESieve_scan_ex(</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            ctypes.byref(params),</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            rtype,</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>            <span class="keywordtype">None</span>,</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            ctypes.c_size_t(0),</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            ctypes.byref(out_size)</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        )</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        json_str = <span class="stringliteral">&quot;&quot;</span></div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordflow">return</span> (report, json_str, out_size.value)</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
+<div class="foldopen" id="foldopen00211" data-start="" data-end="">
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">  211</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params: t_params, rtype: t_report_type, buf_size: int) -&gt; tuple[t_report, str, int]:</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> lib:</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        <a class="code hl_function" href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">init</a>()</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> isinstance(params, t_params):</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="keywordflow">raise</span> TypeError(<span class="stringliteral">&quot;params must be t_params&quot;</span>)</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordflow">if</span> buf_size &lt; 0:</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;buf_size must be &gt;= 0&quot;</span>)</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    out_size = ctypes.c_size_t(0)</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordflow">if</span> buf_size &gt; 0:</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        json_buf = ctypes.create_string_buffer(buf_size)</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        report = lib.PESieve_scan_ex(</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            ctypes.byref(params),</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            rtype,</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            ctypes.cast(json_buf, ctypes.c_char_p),</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            ctypes.c_size_t(buf_size),</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>            ctypes.byref(out_size)</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        )</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        json_str = json_buf.value.decode(<span class="stringliteral">&quot;utf-8&quot;</span>, errors=<span class="stringliteral">&quot;replace&quot;</span>)</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">else</span>:</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        report = lib.PESieve_scan_ex(</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            ctypes.byref(params),</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>            rtype,</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            <span class="keywordtype">None</span>,</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            ctypes.c_size_t(0),</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            ctypes.byref(out_size)</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        )</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        json_str = <span class="stringliteral">&quot;&quot;</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordflow">return</span> (report, json_str, out_size.value)</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
 </div>
-<div class="foldopen" id="foldopen00242" data-start="" data-end="">
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a88c6ef4bb35684fa39f095f5fd9a5097">  242</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a88c6ef4bb35684fa39f095f5fd9a5097">PESieve_scan_ex_auto</a>(params: t_params, rtype: t_report_type):</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    report, json_str, needed = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params, rtype, 0)</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordflow">if</span> needed == 0:</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        <span class="keywordflow">return</span> report, <span class="stringliteral">&quot;&quot;</span></div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    report, json_str, needed2 = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params, rtype, needed)</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordflow">return</span> report, json_str</div>
+<div class="foldopen" id="foldopen00243" data-start="" data-end="">
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="namespacepesieve.html#a88c6ef4bb35684fa39f095f5fd9a5097">  243</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacepesieve.html#a88c6ef4bb35684fa39f095f5fd9a5097">PESieve_scan_ex_auto</a>(params: t_params, rtype: t_report_type):</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    report, json_str, needed = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params, rtype, 0)</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordflow">if</span> needed == 0:</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordflow">return</span> report, <span class="stringliteral">&quot;&quot;</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    report, json_str, needed2 = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params, rtype, needed)</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordflow">return</span> report, json_str</div>
 </div>
 <div class="ttc" id="aclasspesieve_1_1_p_a_r_a_m___s_t_r_i_n_g_html"><div class="ttname"><a href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">pesieve.PARAM_STRING</a></div><div class="ttdef"><b>Definition</b> <a href="#l00104">pesieve.py:104</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__data__scan__mode_html"><div class="ttname"><a href="classpesieve_1_1t__data__scan__mode.html">pesieve.t_data_scan_mode</a></div><div class="ttdef"><b>Definition</b> <a href="#l00074">pesieve.py:74</a></div></div>
@@ -400,15 +401,15 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="aclasspesieve_1_1t__output__filter_html"><div class="ttname"><a href="classpesieve_1_1t__output__filter.html">pesieve.t_output_filter</a></div><div class="ttdef"><b>Definition</b> <a href="#l00022">pesieve.py:22</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__params_html"><div class="ttname"><a href="classpesieve_1_1t__params.html">pesieve.t_params</a></div><div class="ttdef"><b>Definition</b> <a href="#l00110">pesieve.py:110</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__report__type_html"><div class="ttname"><a href="classpesieve_1_1t__report__type.html">pesieve.t_report_type</a></div><div class="ttdef"><b>Definition</b> <a href="#l00098">pesieve.py:98</a></div></div>
-<div class="ttc" id="aclasspesieve_1_1t__report_html"><div class="ttname"><a href="classpesieve_1_1t__report.html">pesieve.t_report</a></div><div class="ttdef"><b>Definition</b> <a href="#l00136">pesieve.py:136</a></div></div>
+<div class="ttc" id="aclasspesieve_1_1t__report_html"><div class="ttname"><a href="classpesieve_1_1t__report.html">pesieve.t_report</a></div><div class="ttdef"><b>Definition</b> <a href="#l00137">pesieve.py:137</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__results__filter_html"><div class="ttname"><a href="classpesieve_1_1t__results__filter.html">pesieve.t_results_filter</a></div><div class="ttdef"><b>Definition</b> <a href="#l00089">pesieve.py:89</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__shellc__mode_html"><div class="ttname"><a href="classpesieve_1_1t__shellc__mode.html">pesieve.t_shellc_mode</a></div><div class="ttdef"><b>Definition</b> <a href="#l00028">pesieve.py:28</a></div></div>
-<div class="ttc" id="anamespacepesieve_html_a098155f63e66b8a90c8166dd08b3cd03"><div class="ttname"><a href="namespacepesieve.html#a098155f63e66b8a90c8166dd08b3cd03">pesieve.PESieve_help</a></div><div class="ttdeci">PESieve_help()</div><div class="ttdef"><b>Definition</b> <a href="#l00197">pesieve.py:197</a></div></div>
-<div class="ttc" id="anamespacepesieve_html_a4be4055f3361d4800e16bc2e2e38cda6"><div class="ttname"><a href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">pesieve.init</a></div><div class="ttdeci">init()</div><div class="ttdef"><b>Definition</b> <a href="#l00160">pesieve.py:160</a></div></div>
+<div class="ttc" id="anamespacepesieve_html_a098155f63e66b8a90c8166dd08b3cd03"><div class="ttname"><a href="namespacepesieve.html#a098155f63e66b8a90c8166dd08b3cd03">pesieve.PESieve_help</a></div><div class="ttdeci">PESieve_help()</div><div class="ttdef"><b>Definition</b> <a href="#l00198">pesieve.py:198</a></div></div>
+<div class="ttc" id="anamespacepesieve_html_a4be4055f3361d4800e16bc2e2e38cda6"><div class="ttname"><a href="namespacepesieve.html#a4be4055f3361d4800e16bc2e2e38cda6">pesieve.init</a></div><div class="ttdeci">init()</div><div class="ttdef"><b>Definition</b> <a href="#l00161">pesieve.py:161</a></div></div>
 <div class="ttc" id="anamespacepesieve_html_a51cd13779a67fe18611b9bfe32ab52ae"><div class="ttname"><a href="namespacepesieve.html#a51cd13779a67fe18611b9bfe32ab52ae">pesieve.version_to_str</a></div><div class="ttdeci">version_to_str(version_val)</div><div class="ttdef"><b>Definition</b> <a href="#l00013">pesieve.py:13</a></div></div>
-<div class="ttc" id="anamespacepesieve_html_a873e440b1e95f39a0f32e7c871677951"><div class="ttname"><a href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">pesieve.PESieve_scan_ex</a></div><div class="ttdeci">tuple[t_report, str, int] PESieve_scan_ex(t_params params, t_report_type rtype, int buf_size)</div><div class="ttdef"><b>Definition</b> <a href="#l00210">pesieve.py:210</a></div></div>
-<div class="ttc" id="anamespacepesieve_html_a88c6ef4bb35684fa39f095f5fd9a5097"><div class="ttname"><a href="namespacepesieve.html#a88c6ef4bb35684fa39f095f5fd9a5097">pesieve.PESieve_scan_ex_auto</a></div><div class="ttdeci">PESieve_scan_ex_auto(t_params params, t_report_type rtype)</div><div class="ttdef"><b>Definition</b> <a href="#l00242">pesieve.py:242</a></div></div>
-<div class="ttc" id="anamespacepesieve_html_aaf3332943dd372baf4abeb09bfd9df53"><div class="ttname"><a href="namespacepesieve.html#aaf3332943dd372baf4abeb09bfd9df53">pesieve.PESieve_scan</a></div><div class="ttdeci">t_report PESieve_scan(t_params params)</div><div class="ttdef"><b>Definition</b> <a href="#l00202">pesieve.py:202</a></div></div>
+<div class="ttc" id="anamespacepesieve_html_a873e440b1e95f39a0f32e7c871677951"><div class="ttname"><a href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">pesieve.PESieve_scan_ex</a></div><div class="ttdeci">tuple[t_report, str, int] PESieve_scan_ex(t_params params, t_report_type rtype, int buf_size)</div><div class="ttdef"><b>Definition</b> <a href="#l00211">pesieve.py:211</a></div></div>
+<div class="ttc" id="anamespacepesieve_html_a88c6ef4bb35684fa39f095f5fd9a5097"><div class="ttname"><a href="namespacepesieve.html#a88c6ef4bb35684fa39f095f5fd9a5097">pesieve.PESieve_scan_ex_auto</a></div><div class="ttdeci">PESieve_scan_ex_auto(t_params params, t_report_type rtype)</div><div class="ttdef"><b>Definition</b> <a href="#l00243">pesieve.py:243</a></div></div>
+<div class="ttc" id="anamespacepesieve_html_aaf3332943dd372baf4abeb09bfd9df53"><div class="ttname"><a href="namespacepesieve.html#aaf3332943dd372baf4abeb09bfd9df53">pesieve.PESieve_scan</a></div><div class="ttdeci">t_report PESieve_scan(t_params params)</div><div class="ttdef"><b>Definition</b> <a href="#l00203">pesieve.py:203</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
