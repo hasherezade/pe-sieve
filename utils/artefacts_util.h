@@ -3,6 +3,7 @@
 #include <sig_finder.h>
 #include "pe_sieve_types.h"
 #include <vector>
+#include <set>
 #include "custom_mutex.h"
 #define PATTERN_NOT_FOUND (-1)
 
@@ -65,6 +66,7 @@ namespace pesieve {
 
 	protected:
 		bool _isReady() { return (mainMatcher.isEnd()) ? false : true; }
+		std::set<DWORD> hardcodedPatterns;
 		sig_finder::Node mainMatcher;
 		pesieve::util::Mutex mainMatcherMutex;
 	};

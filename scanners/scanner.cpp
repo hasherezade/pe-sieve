@@ -27,6 +27,8 @@
 using namespace pesieve;
 using namespace pesieve::util;
 
+pesieve::PatternMatcher g_Matcher;
+
 namespace pesieve {
 
 	bool validate_param_str(PARAM_STRING& strparam)
@@ -241,6 +243,24 @@ ProcessScanReport* pesieve::ProcessScanner::scanRemote()
 	const bool is_64bit = pesieve::util::is_process_64bit(this->processHandle);
 
 	std::unique_ptr<ProcessScanReport> pReport(new ProcessScanReport(this->args.pid, is_64bit, this->isReflection, &this->args));
+
+	PatternMatcher* matcher = &g_Matcher;
+	if (args.pattern_file.length) {
+		pReport->customMatcher.reset(new PatternMatcher());
+		matcher = pReport->customMatcher.get();
+		if (!validate_param_str(args.pattern_file)) {
+			throw std::runtime_error("Invalid pattern file parameter");
+		}
+		const std::string path(args.pattern_file.buffer, args.pattern_file.length);
+		const size_t loaded = matcher->loadPatternFile(path.c_str());
+		if (!args.quiet) {
+			if (loaded) std::cout << "[+] Pattern file loaded: " << path << ", Signs: " << loaded << std::endl;
+			else std::cerr << "[-] Failed to load pattern file: " << path << std::endl;
+		}
+	}
+	if (is_by_patterns(args.shellcode)) {
+		matcher->initShellcodePatterns();
+	}
 
 	char image_buf[MAX_PATH] = { 0 };
 	GetProcessImageFileNameA(this->processHandle, image_buf, MAX_PATH);

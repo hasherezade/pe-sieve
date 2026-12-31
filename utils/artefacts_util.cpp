@@ -20,10 +20,9 @@ BYTE* pesieve::util::find_pattern(BYTE* buffer, size_t buf_size, BYTE* pattern_b
 
 namespace pesieve {
 
-	std::set<DWORD> HardcodedPatterns;
 	pesieve::util::Mutex g_HardcodedPatternsMutex;
 
-	size_t init_32_patterns(Node* rootN)
+	size_t init_32_patterns(Node* rootN, std::set<DWORD>* builtins = nullptr)
 	{
 		util::MutexLocker guard(g_HardcodedPatternsMutex);
 		if (!rootN) return 0;
@@ -35,14 +34,14 @@ namespace pesieve {
 			std::string name = "prolog32_" + std::to_string((ULONGLONG)i);
 			Signature sign(name, pattern.ptr, pattern.size);
 			if (rootN->addPattern(sign)) {
-				HardcodedPatterns.insert(sign.checksum());
+				if (builtins) builtins->insert(sign.checksum());
 				added++;
 			}
 		}
 		return added;
 	}
 
-	size_t init_64_patterns(Node* rootN)
+	size_t init_64_patterns(Node* rootN, std::set<DWORD>* builtins = nullptr)
 	{
 		util::MutexLocker guard(g_HardcodedPatternsMutex);
 		if (!rootN) return 0;
@@ -54,7 +53,7 @@ namespace pesieve {
 			std::string name = "prolog64_" + std::to_string((ULONGLONG)i);
 			Signature sign(name, pattern.ptr, pattern.size);
 			if (rootN->addPattern(sign)) {
-				HardcodedPatterns.insert(sign.checksum());
+				if (builtins) builtins->insert(sign.checksum());
 				added++;
 			}
 		}
@@ -151,10 +150,7 @@ bool pesieve::PatternMatcher::isReady()
 size_t pesieve::PatternMatcher::loadPatternFile(const char* filename)
 {
 	util::MutexLocker guard(mainMatcherMutex);
-	static bool isLoaded = false;
-	if (isLoaded) return 0; // allow to load file only once
-
-	isLoaded = true;
+	if (!filename || !*filename) return 0;
 	std::vector<Signature*> signatures;
 	Signature::loadFromFile(filename, signatures);
 	const size_t added = mainMatcher.addPatterns(signatures);
@@ -169,12 +165,9 @@ size_t pesieve::PatternMatcher::loadPatternFile(const char* filename)
 bool pesieve::PatternMatcher::initShellcodePatterns()
 {
 	util::MutexLocker guard(mainMatcherMutex);
-	static bool isLoaded = false;
-	if (isLoaded) return false; // allow to load only once
-
-	isLoaded = true;
-	init_32_patterns(&mainMatcher);
-	init_64_patterns(&mainMatcher);
+	if (!hardcodedPatterns.empty()) return false;
+	init_32_patterns(&mainMatcher, &hardcodedPatterns);
+	init_64_patterns(&mainMatcher, &hardcodedPatterns);
 	return true;
 }
 
@@ -193,13 +186,13 @@ size_t pesieve::PatternMatcher::findAllPatterns(BYTE* loadedData, size_t loadedS
 
 size_t pesieve::PatternMatcher::filterCustom(std::vector<sig_finder::Match>& allMatches, std::vector<sig_finder::Match>& customPatternMatches)
 {
-	util::MutexLocker guard(g_HardcodedPatternsMutex);
+	util::MutexLocker guard(mainMatcherMutex);
 	size_t customCount = 0;
 	for (auto itr = allMatches.begin(); itr != allMatches.end(); ++itr) {
 		sig_finder::Match m = *itr;
 		if (m.sign) {
 			const DWORD checks = m.sign->checksum();
-			if (HardcodedPatterns.find(checks) != HardcodedPatterns.end()) {
+			if (hardcodedPatterns.find(checks) != hardcodedPatterns.end()) {
 				continue;
 			}
 			customPatternMatches.push_back(m);

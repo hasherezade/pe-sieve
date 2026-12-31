@@ -87,10 +87,11 @@ bool pesieve::WorkingSetScanner::checkAreaContent(IN MemPageData& memPage, OUT W
 
 	size_t custom_matched_count = 0;
 
-	if (use_patterns(args) && g_Matcher.isReady()) {
+	PatternMatcher& matcher = processReport.customMatcher ? *processReport.customMatcher : g_Matcher;
+	if (use_patterns(args) && matcher.isReady()) {
 		std::vector<sig_finder::Match> allMatched;
-		my_report->all_matched_count = g_Matcher.findAllPatterns(memPage.getLoadedData(noPadding), memPage.getLoadedSize(noPadding), allMatched);
-		custom_matched_count = g_Matcher.filterCustom(allMatched, my_report->custom_matched);
+		my_report->all_matched_count = matcher.findAllPatterns(memPage.getLoadedData(noPadding), memPage.getLoadedSize(noPadding), allMatched);
+		custom_matched_count = matcher.filterCustom(allMatched, my_report->custom_matched);
 		if (my_report->all_matched_count) {
 			my_report->match_area_start = memPage.getStartOffset(noPadding);
 			codeP = true;

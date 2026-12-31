@@ -6,6 +6,8 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <memory>
+#include "../utils/artefacts_util.h"
 
 #include <peconv.h>
 #include "pe_sieve_types.h"
@@ -93,6 +95,9 @@ namespace pesieve {
 		DWORD getPid() { return pid; }
 		bool isManagedProcess() { return this->isManaged; }
 
+		// Match::sign points into this tree, including while tags are written.
+		// Scans without a custom file use the shared built-in matcher.
+		std::unique_ptr<PatternMatcher> customMatcher;
 		std::string mainImagePath;
 		std::vector<ModuleScanReport*> moduleReports; //TODO: make it protected
 		peconv::ExportsMapper *exportsMap;
