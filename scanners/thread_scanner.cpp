@@ -349,17 +349,18 @@ size_t enum_callstack(IN ProcessSymbolsManager* symbols, const pesieve::ctx_deta
 	frame.AddrFrame.Mode = AddrModeFlat;
 
 	DWORD64 prevPc = 0;
-	size_t frameCount = 0;
+	DWORD64 prevSp = 0;
 
-	while (symbols->RunStackWalk64(MachineType, hThread, &frame, ctx, NULL, SymFunctionTableAccess64, SymGetModuleBase64, NULL)) {
+	while (fetched < max_frames && symbols->RunStackWalk64(MachineType, hThread, &frame, ctx, NULL, SymFunctionTableAccess64, SymGetModuleBase64, NULL)) {
 
 		DWORD64 next_return = frame.AddrPC.Offset;
 		if (next_return == 0) break;
 
-		if (next_return == prevPc) break;
+		// Recursive calls may return to the same PC at different depths.
+		if (next_return == prevPc && frame.AddrStack.Offset == prevSp) break;
 
 		prevPc = next_return;
-		if (++frameCount > max_frames) break;
+		prevSp = frame.AddrStack.Offset;
 
 		callStack.push_back(next_return);
 		fetched++;
@@ -491,7 +492,6 @@ std::string pesieve::ThreadScanner::resolveLowLevelFuncName(IN const ULONGLONG a
 	size_t _displacement = 0;
 	std::string expName;
 	for (size_t disp = 0; disp < MAX_DISP; disp++) {
-		_displacement = disp;
 		const ULONGLONG va = addr - disp;
 
 		const std::set<peconv::ExportedFunc>* exp_set = exportsMap->find_exports_by_va(va);
@@ -507,6 +507,7 @@ std::string pesieve::ThreadScanner::resolveLowLevelFuncName(IN const ULONGLONG a
 				continue;
 			}
 			expName = exp.nameToString();
+			_displacement = disp;
 			// give preference to the functions naming syscalls:
 			if (SyscallTable::isSyscallFunc(expName)) {
 				if (displacement) {

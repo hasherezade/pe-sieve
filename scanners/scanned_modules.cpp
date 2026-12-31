@@ -52,8 +52,6 @@ bool pesieve::ModulesInfo::appendToModulesList(ModuleScanReport *report)
 
 ScannedModule* pesieve::ModulesInfo::findModuleContaining(ULONGLONG address, size_t size) const
 {
-	const ULONGLONG field_end = address + size;
-
 	// the first element that is greater than the start address
 	std::map<ULONGLONG, ScannedModule*>::const_iterator firstGreater = modulesMap.upper_bound(address);
 
@@ -62,7 +60,10 @@ ScannedModule* pesieve::ModulesInfo::findModuleContaining(ULONGLONG address, siz
 		ScannedModule *module = itr->second;
 		if (!module) continue; //this should never happen
 
-		if (address >= module->getStart() && field_end <= module->getEnd()) {
+		// upper_bound guarantees start <= address. A point lookup must
+		// still be inside the module, even when the requested size is zero.
+		const ULONGLONG offset = address - module->getStart();
+		if (offset < module->getSize() && size <= module->getSize() - offset) {
 			// Address found in module:
 			return module;
 		}
