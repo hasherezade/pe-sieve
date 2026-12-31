@@ -42,9 +42,12 @@ class BindingTests(unittest.TestCase):
                 scan.assert_called_once_with(self.params, self.rtype, 3)
 
     def test_no_truncation_or_implicit_rescan(self):
-        with patch.object(p, "PESieve_scan_ex", return_value=(p.t_report(), "{", 3)) as scan:
-            with self.assertRaisesRegex(BufferError, "3 bytes"):
+        report = p.t_report()
+        with patch.object(p, "PESieve_scan_ex", return_value=(report, "{", 3)) as scan:
+            with self.assertRaisesRegex(BufferError, "3 bytes") as ctx:
                 p.PESieve_scan_ex_auto(self.params, self.rtype, buf_size=2)
+            self.assertIs(ctx.exception.report, report)
+            self.assertEqual((ctx.exception.partial_json, ctx.exception.needed), ("{", 3))
             scan.assert_called_once_with(self.params, self.rtype, 2)
 
     def test_bad_capacity_does_not_scan(self):

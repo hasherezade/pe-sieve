@@ -251,12 +251,18 @@ def PESieve_scan_ex_auto(params: t_params, rtype: t_report_type, *, buf_size: in
     """Scan once. Raise BufferError if the report including its NUL exceeds buf_size.
 
     A second DLL call would scan again and could repeat dump side effects.
+    The exception keeps the results of the finished scan: report, partial_json, needed.
     Use PESieve_scan_ex for explicit size queries or partial output.
     """
     if buf_size <= 0:
         raise ValueError("buf_size must be positive")
     report, json_str, needed = PESieve_scan_ex(params, rtype, buf_size)
     if needed > buf_size:
-        raise BufferError(f"PE-sieve report needs {needed} bytes, got {buf_size}. "
+        err = BufferError(f"PE-sieve report needs {needed} bytes, got {buf_size}. "
                           "The scan already ran. Increase buf_size for a new scan.")
+        # do not lose the results of the finished scan:
+        err.report = report
+        err.partial_json = json_str
+        err.needed = needed
+        raise err
     return report, json_str
