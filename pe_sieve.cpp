@@ -114,6 +114,23 @@ namespace pesieve {
 		throw std::runtime_error("Could not open the process. Error: " + std::to_string(last_err));
 	}
 
+	// Printed also in the quiet mode: otherwise the loss of the results would be unnoticed.
+	void report_save_error(DWORD pid, const ResultsDumper& dumper)
+	{
+		const DWORD error = dumper.getSaveError();
+		if (error == ERROR_SUCCESS) return;
+
+		std::stringstream ss;
+		ss << "[ERROR] [" << std::dec << pid << "] Could not save all the results: ";
+		if (error == ERROR_DISK_FULL || error == ERROR_HANDLE_DISK_FULL) {
+			ss << "no space left on the disk!\n";
+		}
+		else {
+			ss << "error " << error << "\n";
+		}
+		util::print_in_color(ERROR_COLOR, ss.str(), true);
+	}
+
 	pesieve::ProcessDumpReport* make_dump(IN HANDLE hProcess, IN bool isRefl, IN const pesieve::t_params &args, IN ProcessScanReport &process_report)
 	{
 		if (!hProcess) {
@@ -153,6 +170,7 @@ namespace pesieve {
 				std::string original_path = process_report.mainImagePath;
 				std::string file_name = peconv::get_file_name(original_path);
 				std::string dump_file = dumper.makeOutPath(file_name + ".dmp");
+				SetLastError(ERROR_SUCCESS);
 				if (make_minidump(process_report.getPid(), dump_file)) {
 					if (!dumpReport) {
 						dumpReport = new ProcessDumpReport(process_report.getPid());
@@ -162,8 +180,11 @@ namespace pesieve {
 						std::cout << "[+] Minidump saved to: " << dumpReport->minidumpPath << std::endl;
 					}
 				}
-				else if (!args.quiet) {
-					std::cout << "[-] Creating minidump failed! " << std::endl;
+				else {
+					dumper.setSaveError(GetLastError() & 0xFFFF); // may be returned as HRESULT
+					if (!args.quiet) {
+						std::cout << "[-] Creating minidump failed! " << std::endl;
+					}
 				}
 			}
 		}
@@ -173,6 +194,7 @@ namespace pesieve {
 				std::cout << "[+] Report dumped to: " << dumper.getOutputDir() << std::endl;
 			}
 		}
+		report_save_error(process_report.getPid(), dumper);
 		return dumpReport;
 	}
 

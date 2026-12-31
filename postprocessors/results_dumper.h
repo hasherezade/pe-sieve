@@ -39,6 +39,20 @@ namespace pesieve {
 			return this->dumpDir;
 		}
 
+		// the first error that occured on saving any of the files (ERROR_SUCCESS if none)
+		DWORD getSaveError() const
+		{
+			return this->saveError;
+		}
+
+		// remember that saving a file has failed
+		void setSaveError(DWORD error)
+		{
+			if (this->saveError == ERROR_SUCCESS) {
+				this->saveError = error ? error : ERROR_WRITE_FAULT;
+			}
+		}
+
 		std::string makeOutPath(const std::string &fname, const std::string& defaultExtension = "");
 
 	protected:
@@ -73,6 +87,8 @@ namespace pesieve {
 
 		std::string makeDirName(const DWORD process_id);
 
+		bool saveReport(const std::string& path, const std::string& content);
+
 		void makeAndJoinDirectories(std::stringstream& name_stream);
 
 		bool fillModuleCopy(IN ModuleScanReport* mod, IN OUT PeBuffer& module_buf);
@@ -80,6 +96,7 @@ namespace pesieve {
 		std::string dumpDir; // dump directory
 		std::string baseDir; // base directory
 		bool quiet;
+		DWORD saveError = ERROR_SUCCESS;
 	};
 
 }; //namespace pesieve

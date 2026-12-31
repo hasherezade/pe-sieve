@@ -113,6 +113,18 @@ namespace pesieve {
 }; //namespace pesieve
 
 
+bool pesieve::ResultsDumper::saveReport(const std::string& path, const std::string& content)
+{
+	SetLastError(ERROR_SUCCESS);
+	std::ofstream report(path);
+	if (report.is_open()) {
+		report << content << std::endl; // flushes the data
+		if (!report.fail()) return true;
+	}
+	setSaveError(GetLastError());
+	return false;
+}
+
 bool pesieve::ResultsDumper::dumpJsonReport(pesieve::ProcessScanReport &process_report, const t_results_filter &filter, const pesieve::t_json_level &jdetails)
 {
 	std::stringstream stream;
@@ -131,18 +143,8 @@ bool pesieve::ResultsDumper::dumpJsonReport(pesieve::ProcessScanReport &process_
 	//ensure that the directory is created:
 	this->dumpDir = pesieve::ResultsDumper::makeDirName(process_report.getPid());
 
-	std::ofstream json_report;
 	std::string report_path = makeOutPath("scan_report.json");
-	json_report.open(report_path);
-	if (json_report.is_open() == false) {
-		return false;
-	}
-	json_report << report_all << std::endl;
-	if (json_report.is_open()) {
-		json_report.close();
-		return true;
-	}
-	return false;
+	return saveReport(report_path, report_all);
 }
 
 bool pesieve::ResultsDumper::dumpJsonReport(ProcessDumpReport &process_report)
@@ -160,18 +162,8 @@ bool pesieve::ResultsDumper::dumpJsonReport(ProcessDumpReport &process_report)
 	//ensure that the directory is created:
 	this->dumpDir = pesieve::ResultsDumper::makeDirName(process_report.getPid());
 
-	std::ofstream json_report;
 	std::string report_path = makeOutPath("dump_report.json");
-	json_report.open(report_path);
-	if (json_report.is_open() == false) {
-		return false;
-	}
-	json_report << report_all << std::endl;
-	if (json_report.is_open()) {
-		json_report.close();
-		return true;
-	}
-	return false;
+	return saveReport(report_path, report_all);
 }
 
 bool pesieve::ResultsDumper::dumpJsonReport(ErrorReport& error_report, const t_results_filter& filter)
@@ -187,18 +179,8 @@ bool pesieve::ResultsDumper::dumpJsonReport(ErrorReport& error_report, const t_r
 	//ensure that the directory is created:
 	this->dumpDir = pesieve::ResultsDumper::makeDirName(error_report.pid);
 
-	std::ofstream json_report;
 	std::string report_path = makeOutPath("error_report.json");
-	json_report.open(report_path);
-	if (json_report.is_open() == false) {
-		return false;
-	}
-	json_report << err_content << std::endl;
-	if (json_report.is_open()) {
-		json_report.close();
-		return true;
-	}
-	return false;
+	return saveReport(report_path, err_content);
 }
 
 pesieve::ProcessDumpReport* pesieve::ResultsDumper::dumpDetectedModules(
@@ -378,7 +360,11 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 
 		modDumpReport->is_shellcode = dump_shellcode;
 		modDumpReport->dumpFileName = makeModuleDumpPath(module_buf.getModuleBase(), module_name, payload_ext);
+		SetLastError(ERROR_SUCCESS);
 		modDumpReport->isDumped = module_buf.dumpToFile(modDumpReport->dumpFileName);
+		if (!modDumpReport->isDumped && module_buf.isFilled()) {
+			setSaveError(GetLastError());
+		}
 		curr_dump_mode = peconv::PE_DUMP_VIRTUAL;
 		modDumpReport->mode_info = get_dump_mode_name(curr_dump_mode);
 	}
