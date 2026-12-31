@@ -33,22 +33,13 @@ params.modules_ignored = pesieve.PARAM_STRING(length=len(ignored), buffer=ignore
 params.pattern_file = pesieve.PARAM_STRING(length=0, buffer=None)
 
 # run the function
-(report, json, out_size) = pesieve.PESieve_scan_ex(
+report, json = pesieve.PESieve_scan_ex_auto(
     params,
-    pesieve.t_report_type.REPORT_ALL,
-    0
+    pesieve.t_report_type.REPORT_ALL
 )
-
-if out_size:
-    (report, json, out_size) = pesieve.PESieve_scan_ex(
-        params,
-        pesieve.t_report_type.REPORT_ALL,
-        out_size
-    )
 
 # print the report
 print("PID: %d" % report.pid)
 print("Scanned: %d" % report.scanned)
 print("suspicious: %d" % report.suspicious)
 print("JSON: %s" % json)
-print("out_size: %d" % out_size)

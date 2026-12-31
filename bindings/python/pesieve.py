@@ -7,7 +7,7 @@ import os
 PESIEVE_MIN_VER = 0x040200 # minimal version of the PE-sieve DLL to work with this wrapper
 PESIEVE_MAX_VER = 0x040200 # maximal version of the PE-sieve DLL to work with this wrapper
 
-ERROR_SCAN_FAILURE = -1
+ERROR_SCAN_FAILURE = 0xFFFFFFFF  # DWORD in t_report
 MAX_PATH =  260
 
 def version_to_str(version_val):
@@ -169,31 +169,38 @@ def init():
 
 	try:
 		pesieve_path = os.path.abspath(os.getcwd()) + os.path.sep + pesieve_dll
-		lib = ctypes.cdll.LoadLibrary(pesieve_path)
+		candidate = ctypes.cdll.LoadLibrary(pesieve_path)
 	except FileNotFoundError:
 		if 'PESIEVE_DIR' in os.environ:
 			pesieve_path = os.environ.get('PESIEVE_DIR') + os.path.sep + pesieve_dll
-			lib = ctypes.cdll.LoadLibrary(pesieve_path)
+			candidate = ctypes.cdll.LoadLibrary(pesieve_path)
 		else:
 			raise
 
-	PESieve_version = ctypes.c_uint32.in_dll(lib, "PESieve_version").value
-	if (PESieve_version < PESIEVE_MIN_VER or PESieve_version > PESIEVE_MAX_VER):
-		dll_version_str = version_to_str(PESieve_version)
+	version = ctypes.c_uint32.in_dll(candidate, "PESieve_version").value
+	if (version < PESIEVE_MIN_VER or version > PESIEVE_MAX_VER):
+		dll_version_str = version_to_str(version)
 		exception_msg = f"Version mismatch: the PE-sieve.dll version ({dll_version_str}) doesn't match the bindings version"
-		raise Exception(exception_msg)
+		raise RuntimeError(exception_msg)
 
-	lib.PESieve_scan.argtypes = [ctypes.POINTER(t_params)]
-	lib.PESieve_scan.restype = t_report
+	candidate.PESieve_scan.argtypes = [ctypes.POINTER(t_params)]
+	candidate.PESieve_scan.restype = t_report
 
-	lib.PESieve_scan_ex.argtypes = [
+	candidate.PESieve_scan_ex.argtypes = [
 		ctypes.POINTER(t_params),
 		t_report_type,
 		ctypes.c_char_p,
 		ctypes.c_size_t,
 		ctypes.POINTER(ctypes.c_size_t),
 	]
-	lib.PESieve_scan_ex.restype = t_report
+	candidate.PESieve_scan_ex.restype = t_report
+
+	candidate.PESieve_help.argtypes = []
+	candidate.PESieve_help.restype = None
+
+	# Publish only a validated DLL with complete ctypes prototypes.
+	PESieve_version = version
+	lib = candidate
 
 def PESieve_help():
 	if not lib:
@@ -240,9 +247,16 @@ def PESieve_scan_ex(params: t_params, rtype: t_report_type, buf_size: int) -> tu
 
     return (report, json_str, out_size.value)
 
-def PESieve_scan_ex_auto(params: t_params, rtype: t_report_type):
-    report, json_str, needed = PESieve_scan_ex(params, rtype, 0)
-    if needed == 0:
-        return report, ""
-    report, json_str, needed2 = PESieve_scan_ex(params, rtype, needed)
+def PESieve_scan_ex_auto(params: t_params, rtype: t_report_type, *, buf_size: int = 4 * 1024 * 1024):
+    """Scan once. Raise BufferError if the report including its NUL exceeds buf_size.
+
+    A second DLL call would scan again and could repeat dump side effects.
+    Use PESieve_scan_ex for explicit size queries or partial output.
+    """
+    if buf_size <= 0:
+        raise ValueError("buf_size must be positive")
+    report, json_str, needed = PESieve_scan_ex(params, rtype, buf_size)
+    if needed > buf_size:
+        raise BufferError(f"PE-sieve report needs {needed} bytes, got {buf_size}. "
+                          "The scan already ran. Increase buf_size for a new scan.")
     return report, json_str
