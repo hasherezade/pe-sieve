@@ -24,7 +24,9 @@ using namespace pesieve::util;
 
 void print_report(const pesieve::ReportEx& report, const t_params args)
 {
-	if (!report.scan_report) return;
+	if (!report.scan_report && !(args.json_output && report.error_report && (args.results_filter & SHOW_ERRORS))) {
+		return;
+	}
 
 	std::string report_str;
 	if (args.json_output) {

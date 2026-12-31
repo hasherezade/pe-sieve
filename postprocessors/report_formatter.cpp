@@ -117,7 +117,7 @@ std::string pesieve::report_to_json(const pesieve::ReportEx& report, const t_rep
 		stream << "}\n";
 		return stream.str();
 	}
-	const bool has_dumps = (report.dump_report && report.dump_report->countDumped() > 0) ? true : false;
+	const bool has_dumps = report.dump_report && report.dump_report->isFilled();
 	stream << "{\n";
 	if (report.scan_report && (rtype == REPORT_ALL || rtype == REPORT_SCANNED)) {
 		OUT_PADDED(stream, level, "\"scan_report\" :\n");

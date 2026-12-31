@@ -246,9 +246,11 @@ pesieve::ReportEx* pesieve::scan_and_dump(IN const pesieve::t_params args)
 		if (!args.quiet) {
 			util::print_in_color(ERROR_COLOR, std::string("[ERROR] ") + e.what() + "\n", true);
 		}
-		ResultsDumper dumper(expand_path(args.output_dir), args.quiet);
-		if (dumper.dumpJsonReport(*report->error_report, args.results_filter) && !args.quiet) {
-			std::cout << "[+] Report dumped to: " << dumper.getOutputDir() << std::endl;
+		if (args.out_filter != OUT_NO_DIR) {
+			ResultsDumper dumper(expand_path(args.output_dir), args.quiet);
+			if (dumper.dumpJsonReport(*report->error_report, args.results_filter) && !args.quiet) {
+				std::cout << "[+] Report dumped to: " << dumper.getOutputDir() << std::endl;
+			}
 		}
 	}
 	if (refl) {
