@@ -119,6 +119,10 @@ public:
 		return true;
 	}
 
+	// Resolve and invoke MiniDumpWriteDump under the same lock as symbol lookups.
+	static bool CanWriteFullDump();
+	static bool WriteFullDump(HANDLE process, DWORD pid, HANDLE file);
+
 	static DWORD GetLastErrorForProcess(HANDLE hProcess)
 	{
 		std::lock_guard<std::mutex> guard(m_Mutex);

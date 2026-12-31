@@ -1,6 +1,6 @@
 #include "process_minidump.h"
 #include "process_privilege.h"
-#include <dbghelp.h>
+#include "dbg_help_wrapper.h"
 
 namespace pesieve {
 	namespace util {
@@ -48,10 +48,23 @@ namespace pesieve {
 };
 
 
+bool DbgHelpWrapper::CanWriteFullDump()
+{
+	std::lock_guard<std::mutex> guard(m_Mutex);
+	return pesieve::util::load_MiniDumpWriteDump();
+}
+
+bool DbgHelpWrapper::WriteFullDump(HANDLE process, DWORD pid, HANDLE file)
+{
+	std::lock_guard<std::mutex> guard(m_Mutex);
+	if (!pesieve::util::load_MiniDumpWriteDump()) return false;
+	return pesieve::util::_MiniDumpWriteDump(process, pid, file, MiniDumpWithFullMemory, NULL, NULL, NULL) != FALSE;
+}
+
 bool pesieve::util::make_minidump(DWORD pid, const std::string &out_file)
 {
-	if (!load_MiniDumpWriteDump()) return false;
-
+	// Check support before CREATE_ALWAYS can truncate an existing file.
+	if (!DbgHelpWrapper::CanWriteFullDump()) return false;
 	HANDLE procHndl  = OpenProcess(PROCESS_ALL_ACCESS, 0, pid);
 	if (procHndl == NULL) {
 		DWORD last_err = GetLastError();
@@ -70,9 +83,9 @@ bool pesieve::util::make_minidump(DWORD pid, const std::string &out_file)
 		return false;
 	}
 
-	BOOL isDumped = _MiniDumpWriteDump(procHndl, pid, outFile, MiniDumpWithFullMemory, NULL, NULL, NULL);
+	const bool isDumped = DbgHelpWrapper::WriteFullDump(procHndl, pid, outFile);
 
 	CloseHandle(outFile);
 	CloseHandle(procHndl);
-	return (isDumped) ? true : false;
+	return isDumped;
 }
