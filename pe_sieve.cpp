@@ -180,21 +180,6 @@ namespace pesieve {
 }; //namespace pesieve
 
 
-namespace pesieve {
-
-	inline bool is_by_patterns(const t_shellc_mode& shellc_mode)
-	{
-		switch (shellc_mode) {
-		case  SHELLC_PATTERNS:
-		case  SHELLC_PATTERNS_OR_STATS:
-		case SHELLC_PATTERNS_AND_STATS:
-			return true;
-		}
-		return false;
-	}
-
-}; // namespace pesieve
-
 pesieve::ReportEx* pesieve::scan_and_dump(IN const pesieve::t_params args)
 {
 	ReportEx *report = new(std::nothrow) ReportEx();

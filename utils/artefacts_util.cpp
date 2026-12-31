@@ -163,7 +163,6 @@ size_t pesieve::PatternMatcher::loadPatternFile(const char* filename)
 		Signature* sign = *itr;
 		delete sign;
 	}
-	std::cout << "Added patterns: " << std::dec << added << "\n";
 	return added;
 }
 

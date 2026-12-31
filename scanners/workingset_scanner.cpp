@@ -27,6 +27,11 @@ namespace pesieve {
 		return false;
 	}
 
+	inline bool use_patterns(const t_params& args)
+	{
+		return is_by_patterns(args.shellcode) || args.pattern_file.length != 0;
+	}
+
 	inline bool match_to_tag(std::ofstream& patch_report, const char delimiter, size_t start_offset, const sig_finder::Match &match)
 	{
 		if (patch_report.is_open() && match.sign) {
@@ -76,21 +81,19 @@ bool pesieve::WorkingSetScanner::checkAreaContent(IN MemPageData& memPage, OUT W
 
 	bool isByStats = is_by_stats(this->args.shellcode);
 
-	bool code = false;
 	bool codeP = false;
 	bool codeS = false;
 	bool obfuscated = false;
 
 	size_t custom_matched_count = 0;
 
-	if (g_Matcher.isReady()) {
+	if (use_patterns(args) && g_Matcher.isReady()) {
 		std::vector<sig_finder::Match> allMatched;
 		my_report->all_matched_count = g_Matcher.findAllPatterns(memPage.getLoadedData(noPadding), memPage.getLoadedSize(noPadding), allMatched);
 		custom_matched_count = g_Matcher.filterCustom(allMatched, my_report->custom_matched);
 		if (my_report->all_matched_count) {
 			my_report->match_area_start = memPage.getStartOffset(noPadding);
 			codeP = true;
-			code = true;
 			if (this->args.shellcode == SHELLC_PATTERNS_OR_STATS) {
 				isByStats = false; // condition satisfied, no more checks required
 			}
@@ -114,7 +117,6 @@ bool pesieve::WorkingSetScanner::checkAreaContent(IN MemPageData& memPage, OUT W
 			pesieve::RuleMatchersSet codeMatcher(RuleMatcher::RULE_CODE);
 			if (codeMatcher.findMatches(my_report->stats, my_report->area_info)) {
 				codeS = true;
-				code = true;
 			}
 
 			if (!codeS && (this->args.obfuscated != OBFUSC_NONE)) {
@@ -138,11 +140,11 @@ bool pesieve::WorkingSetScanner::checkAreaContent(IN MemPageData& memPage, OUT W
 	}
 #endif
 
-	if (this->args.shellcode == SHELLC_PATTERNS_AND_STATS) {
-		code = (codeP && codeS);
-	}
-	else if (this->args.shellcode == SHELLC_PATTERNS_OR_STATS) {
-		code = (codeP || codeS);
+	// Obfuscation analysis also computes code statistics. Only use
+	// those results for a shellcode verdict if the mode requests them.
+	bool code = codeP || (is_by_stats(args.shellcode) && codeS);
+	if (args.shellcode == SHELLC_PATTERNS_AND_STATS) {
+		code = codeP && codeS;
 	}
 
 	my_report->has_shellcode = code;
@@ -213,10 +215,10 @@ WorkingSetScanReport* pesieve::WorkingSetScanner::scanExecutableArea(MemPageData
 			return my_report1;
 		}
 	}
-	if ((!g_Matcher.isReady())
-		&& (this->args.obfuscated == OBFUSC_NONE))
+	// Statistics do not require a pattern matcher.
+	if (!is_by_stats(args.shellcode) && !use_patterns(args)
+		&& args.obfuscated == OBFUSC_NONE)
 	{
-		// not a PE file, and we are not interested in patterns or obfuscated contents, so just finish it here
 		return nullptr;
 	}
 

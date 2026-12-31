@@ -1,6 +1,7 @@
 #pragma once
 #include <windows.h>
 #include <sig_finder.h>
+#include "pe_sieve_types.h"
 #include <vector>
 #include "custom_mutex.h"
 #define PATTERN_NOT_FOUND (-1)
@@ -36,6 +37,17 @@ namespace pesieve {
 		bool is_normal_inaccessible(DWORD state, DWORD mapping_type, DWORD protection);
 	}; // namespace util
 
+
+	inline bool is_by_patterns(const t_shellc_mode& shellc_mode)
+	{
+		switch (shellc_mode) {
+		case SHELLC_PATTERNS:
+		case SHELLC_PATTERNS_OR_STATS:
+		case SHELLC_PATTERNS_AND_STATS:
+			return true;
+		}
+		return false;
+	}
 
 	// matcher:
 	class PatternMatcher
