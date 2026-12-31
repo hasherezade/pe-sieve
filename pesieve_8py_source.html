@@ -394,15 +394,21 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="stringliteral">&quot;&quot;&quot;Scan once. Raise BufferError if the report including its NUL exceeds buf_size.</span></div>
 <div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="stringliteral"></span> </div>
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="stringliteral">    A second DLL call would scan again and could repeat dump side effects.</span></div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="stringliteral">    Use PESieve_scan_ex for explicit size queries or partial output.</span></div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordflow">if</span> buf_size &lt;= 0:</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;buf_size must be positive&quot;</span>)</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    report, json_str, needed = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params, rtype, buf_size)</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordflow">if</span> needed &gt; buf_size:</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        <span class="keywordflow">raise</span> BufferError(f<span class="stringliteral">&quot;PE-sieve report needs {needed} bytes, got {buf_size}. &quot;</span></div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>                          <span class="stringliteral">&quot;The scan already ran. Increase buf_size for a new scan.&quot;</span>)</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordflow">return</span> report, json_str</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="stringliteral">    The exception keeps the results of the finished scan: report, partial_json, needed.</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="stringliteral">    Use PESieve_scan_ex for explicit size queries or partial output.</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="stringliteral">    &quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keywordflow">if</span> buf_size &lt;= 0:</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">raise</span> ValueError(<span class="stringliteral">&quot;buf_size must be positive&quot;</span>)</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    report, json_str, needed = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">PESieve_scan_ex</a>(params, rtype, buf_size)</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keywordflow">if</span> needed &gt; buf_size:</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        err = BufferError(f<span class="stringliteral">&quot;PE-sieve report needs {needed} bytes, got {buf_size}. &quot;</span></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                          <span class="stringliteral">&quot;The scan already ran. Increase buf_size for a new scan.&quot;</span>)</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="comment"># do not lose the results of the finished scan:</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        err.report = report</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        err.partial_json = json_str</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        err.needed = needed</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordflow">raise</span> err</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keywordflow">return</span> report, json_str</div>
 </div>
 <div class="ttc" id="aclasspesieve_1_1_p_a_r_a_m___s_t_r_i_n_g_html"><div class="ttname"><a href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">pesieve.PARAM_STRING</a></div><div class="ttdef"><b>Definition</b> <a href="#l00104">pesieve.py:104</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__data__scan__mode_html"><div class="ttname"><a href="classpesieve_1_1t__data__scan__mode.html">pesieve.t_data_scan_mode</a></div><div class="ttdef"><b>Definition</b> <a href="#l00074">pesieve.py:74</a></div></div>

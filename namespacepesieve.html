@@ -2477,6 +2477,7 @@ Here is the call graph for this function:</div>
 <pre class="fragment">Scan once. Raise BufferError if the report including its NUL exceeds buf_size.
 
 A second DLL call would scan again and could repeat dump side effects.
+The exception keeps the results of the finished scan: report, partial_json, needed.
 Use PESieve_scan_ex for explicit size queries or partial output.
 </pre> 
 <p class="definition">Definition at line <a class="el" href="pesieve_8py_source.html#l00250">250</a> of file <a class="el" href="pesieve_8py_source.html">pesieve.py</a>.</p>
