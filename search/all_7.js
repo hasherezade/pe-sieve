@@ -70,13 +70,14 @@ var searchData=
   ['getreporttype_67',['getReportType',['../classpesieve_1_1_process_scan_report.html#aac59d32a60ad030d364e13f0d132c8d6',1,'pesieve::ProcessScanReport']]],
   ['getrva_68',['getRVA',['../classpesieve_1_1_import_table_buffer.html#a730569793768c25f659be15cc31d15e5',1,'pesieve::ImportTableBuffer']]],
   ['getrvatofuncmap_69',['getRvaToFuncMap',['../classpesieve_1_1_i_a_t_thunks_series.html#af509419ba489e089ae50e59aee440dcb',1,'pesieve::IATThunksSeries']]],
-  ['getscannedsize_70',['getScannedSize',['../classpesieve_1_1_process_scan_report.html#abcee5755b04e776e8010958c2a020144',1,'pesieve::ProcessScanReport::getScannedSize()'],['../classpesieve_1_1_modules_info.html#a236e04f935fda2030075a99bdf8d290d',1,'pesieve::ModulesInfo::getScannedSize()']]],
-  ['getscore_71',['getScore',['../classpesieve_1_1_artefact_scanner_1_1_artefacts_mapping.html#a52b2ef410b25eabdc0ce57aa85776ea7',1,'pesieve::ArtefactScanner::ArtefactsMapping']]],
-  ['getsize_72',['getSize',['../classpesieve_1_1_scanned_module.html#a85e250d1c645cccf3dbad500841a9a0b',1,'pesieve::ScannedModule']]],
-  ['getstart_73',['getStart',['../classpesieve_1_1_scanned_module.html#a13ffedd20fa028dd82fd7db6a6661fef',1,'pesieve::ScannedModule']]],
-  ['getstartoffset_74',['getStartOffset',['../classpesieve_1_1_mem_page_data.html#ab8d49149baea1828af255a53386934c6',1,'pesieve::MemPageData::getStartOffset()'],['../structpesieve_1_1util_1_1_basic_buffer.html#ad9b00fbd2200ffe7508c708434206a34',1,'pesieve::util::BasicBuffer::getStartOffset()']]],
-  ['getsum_75',['getSum',['../classpesieve_1_1stats_1_1_std_deviation_calc.html#aee38b9d143ec3da0804f3d40a528e469',1,'pesieve::stats::StdDeviationCalc']]],
-  ['getsyscallname_76',['getSyscallName',['../structpesieve_1_1_syscall_table.html#a8861442dc69bfcc4bdd042cee33d444b',1,'pesieve::SyscallTable']]],
-  ['getvalratio_77',['getValRatio',['../namespacepesieve.html#a169ec97afb0aab13e1b69e98d6e5b9dc',1,'pesieve']]],
-  ['globalroot_5fname_78',['GLOBALROOT_NAME',['../path__converter_8cpp.html#a6fb2d7449fb3dbc8a7ade1a67ad66c3d',1,'path_converter.cpp']]]
+  ['getsaveerror_70',['getSaveError',['../classpesieve_1_1_results_dumper.html#ae5e38a60110e604b3a5c1563ceb63aa3',1,'pesieve::ResultsDumper']]],
+  ['getscannedsize_71',['getScannedSize',['../classpesieve_1_1_process_scan_report.html#abcee5755b04e776e8010958c2a020144',1,'pesieve::ProcessScanReport::getScannedSize()'],['../classpesieve_1_1_modules_info.html#a236e04f935fda2030075a99bdf8d290d',1,'pesieve::ModulesInfo::getScannedSize()']]],
+  ['getscore_72',['getScore',['../classpesieve_1_1_artefact_scanner_1_1_artefacts_mapping.html#a52b2ef410b25eabdc0ce57aa85776ea7',1,'pesieve::ArtefactScanner::ArtefactsMapping']]],
+  ['getsize_73',['getSize',['../classpesieve_1_1_scanned_module.html#a85e250d1c645cccf3dbad500841a9a0b',1,'pesieve::ScannedModule']]],
+  ['getstart_74',['getStart',['../classpesieve_1_1_scanned_module.html#a13ffedd20fa028dd82fd7db6a6661fef',1,'pesieve::ScannedModule']]],
+  ['getstartoffset_75',['getStartOffset',['../classpesieve_1_1_mem_page_data.html#ab8d49149baea1828af255a53386934c6',1,'pesieve::MemPageData::getStartOffset()'],['../structpesieve_1_1util_1_1_basic_buffer.html#ad9b00fbd2200ffe7508c708434206a34',1,'pesieve::util::BasicBuffer::getStartOffset()']]],
+  ['getsum_76',['getSum',['../classpesieve_1_1stats_1_1_std_deviation_calc.html#aee38b9d143ec3da0804f3d40a528e469',1,'pesieve::stats::StdDeviationCalc']]],
+  ['getsyscallname_77',['getSyscallName',['../structpesieve_1_1_syscall_table.html#a8861442dc69bfcc4bdd042cee33d444b',1,'pesieve::SyscallTable']]],
+  ['getvalratio_78',['getValRatio',['../namespacepesieve.html#a169ec97afb0aab13e1b69e98d6e5b9dc',1,'pesieve']]],
+  ['globalroot_5fname_79',['GLOBALROOT_NAME',['../path__converter_8cpp.html#a6fb2d7449fb3dbc8a7ade1a67ad66c3d',1,'path_converter.cpp']]]
 ];

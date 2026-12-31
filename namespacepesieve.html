@@ -298,6 +298,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a4c7e67a288c6e0581c8848b5649b0223" id="r_a4c7e67a288c6e0581c8848b5649b0223"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4c7e67a288c6e0581c8848b5649b0223">check_access_denied</a> (<a class="el" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> processID)</td></tr>
 <tr class="memitem:ab939d4edad1446e418ec8fb4d33cb137" id="r_ab939d4edad1446e418ec8fb4d33cb137"><td class="memItemLeft"><a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab939d4edad1446e418ec8fb4d33cb137">is_scanner_compatible</a> (IN HANDLE hProcess)</td></tr>
 <tr class="memitem:ab1f1c03c718b6eb265187467d8d37cce" id="r_ab1f1c03c718b6eb265187467d8d37cce"><td class="memItemLeft">HANDLE&#160;</td><td class="memItemRight"><a class="el" href="#ab1f1c03c718b6eb265187467d8d37cce">open_process</a> (<a class="el" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> processID, <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a> reflection, <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a> quiet)</td></tr>
+<tr class="memitem:af59b26bb97f87410ca8e7601023aea3d" id="r_af59b26bb97f87410ca8e7601023aea3d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af59b26bb97f87410ca8e7601023aea3d">report_save_error</a> (<a class="el" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> pid, const <a class="el" href="classpesieve_1_1_results_dumper.html">ResultsDumper</a> &amp;dumper)</td></tr>
 <tr class="memitem:abbc56d07d9ca9ce478537f02e33e9c49" id="r_abbc56d07d9ca9ce478537f02e33e9c49"><td class="memItemLeft"><a class="el" href="classpesieve_1_1_process_dump_report.html">pesieve::ProcessDumpReport</a> *&#160;</td><td class="memItemRight"><a class="el" href="#abbc56d07d9ca9ce478537f02e33e9c49">make_dump</a> (IN HANDLE hProcess, IN <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a> isRefl, IN const <a class="el" href="classpesieve_1_1t__params.html">pesieve::t_params</a> &amp;args, IN <a class="el" href="classpesieve_1_1_process_scan_report.html">ProcessScanReport</a> &amp;process_report)</td></tr>
 <tr class="memitem:ac299ba917fb6598dc9de71516cf71c84" id="r_ac299ba917fb6598dc9de71516cf71c84"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ac299ba917fb6598dc9de71516cf71c84">info</a> ()</td></tr>
 <tr class="memdesc:ac299ba917fb6598dc9de71516cf71c84"><td class="mdescLeft">&#160;</td><td class="mdescRight">The string with the basic information about the scanner.  <br /></td></tr>
@@ -1459,7 +1460,7 @@ Here is the call graph for this function:</div>
 
 <p>The string with the basic information about the scanner. </p>
 
-<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00251">251</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00273">273</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
 
 </div>
 </div>
@@ -1917,131 +1918,132 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00117">117</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00134">134</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacepesieve_abbc56d07d9ca9ce478537f02e33e9c49_cgraph.png" border="0" usemap="#anamespacepesieve_abbc56d07d9ca9ce478537f02e33e9c49_cgraph" loading="lazy" alt=""/></div>
 <map name="anamespacepesieve_abbc56d07d9ca9ce478537f02e33e9c49_cgraph" id="anamespacepesieve_abbc56d07d9ca9ce478537f02e33e9c49_cgraph">
-<area shape="rect" title=" " alt="" coords="5,1597,149,1622"/>
-<area shape="poly" title=" " alt="" coords="41,1598,34,1588,38,1578,53,1572,77,1570,103,1573,117,1580,114,1584,102,1578,77,1575,54,1578,42,1582,39,1588,45,1595"/>
-<area shape="rect" href="classpesieve_1_1_process_dump_report.html#acd254aea75b8454bda044b23dcc55d6e" title=" " alt="" coords="197,1315,389,1355"/>
-<area shape="poly" title=" " alt="" coords="79,1596,91,1553,114,1494,148,1429,170,1399,195,1372,208,1361,212,1365,198,1376,174,1402,152,1432,119,1496,96,1555,84,1597"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#ad9a373207ae94158c9ae3dc5e44eaa6d" title=" " alt="" coords="212,1429,374,1470"/>
-<area shape="poly" title=" " alt="" coords="95,1594,250,1477,254,1482,98,1598"/>
-<area shape="rect" href="classpesieve_1_1_process_dump_report.html#ad0827416439dc6cc1a105a938244e236" title=" " alt="" coords="437,781,629,822"/>
-<area shape="poly" title=" " alt="" coords="80,1596,94,1560,117,1511,151,1459,172,1436,195,1415,222,1401,248,1394,298,1395,322,1396,344,1393,366,1384,387,1365,399,1346,407,1321,416,1259,416,1184,412,1102,407,1021,407,945,415,880,423,854,435,833,437,831,441,834,439,837,428,856,420,882,412,945,413,1021,417,1102,421,1183,421,1259,413,1323,404,1348,391,1369,369,1389,346,1399,322,1401,298,1401,249,1400,224,1406,198,1420,175,1440,155,1463,122,1513,99,1562,85,1598"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#af8b2acc24bd5faa544a24638f6c5e6f3" title=" " alt="" coords="212,1560,374,1601"/>
-<area shape="poly" title=" " alt="" coords="149,1597,196,1591,197,1596,150,1603"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#aae590d2a796c3e4e66785223a3cfdb48" title=" " alt="" coords="452,1691,614,1731"/>
-<area shape="poly" title=" " alt="" coords="150,1619,263,1640,390,1667,451,1683,449,1689,388,1672,262,1645,149,1624"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a0f351bac9820a18270ad66673c363509" title=" " alt="" coords="209,1988,377,2013"/>
-<area shape="poly" title=" " alt="" coords="88,1622,279,1972,275,1975,83,1624"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#af2abd1f120baa9a7afad41c1bd809906" title=" " alt="" coords="212,1725,374,1766"/>
-<area shape="poly" title=" " alt="" coords="94,1621,138,1661,198,1705,220,1716,217,1721,195,1709,135,1665,90,1625"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7" title=" " alt="" coords="470,1777,597,1818"/>
-<area shape="poly" title=" " alt="" coords="102,1621,146,1644,198,1667,251,1682,294,1688,337,1694,390,1711,415,1725,438,1741,484,1767,481,1772,436,1745,412,1729,388,1716,336,1700,293,1693,250,1687,196,1672,143,1649,99,1625"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#ad3add8b5792cc47935267d88f0ea4e32" title=" " alt="" coords="452,847,614,887"/>
-<area shape="poly" title=" " alt="" coords="365,1427,387,1409,431,1348,465,1280,491,1208,508,1135,520,1065,527,1001,530,903,535,903,532,1001,525,1066,514,1136,496,1209,470,1282,436,1351,391,1413,368,1431"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a7b36b5cf6979968d1c3d590b6875d89c" title=" " alt="" coords="439,1429,627,1470"/>
-<area shape="poly" title=" " alt="" coords="374,1447,423,1447,423,1452,374,1452"/>
-<area shape="rect" href="classpesieve_1_1_process_dump_report.html#a617a2af8b68a1a9bf0395c049a6b6a0c" title=" " alt="" coords="437,1364,629,1405"/>
-<area shape="poly" title=" " alt="" coords="369,1426,440,1407,442,1412,371,1431"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#a0530341a87284f2c065bc14ecbdef41d" title=" " alt="" coords="452,1495,614,1535"/>
-<area shape="poly" title=" " alt="" coords="371,1468,442,1487,440,1493,369,1473"/>
-<area shape="poly" title=" " alt="" coords="368,1427,387,1409,399,1388,407,1360,415,1291,414,1210,409,1122,405,1035,404,953,413,884,422,856,435,833,437,831,441,834,439,837,427,858,418,885,410,953,410,1035,415,1122,420,1210,420,1292,412,1361,404,1390,391,1413,371,1431"/>
-<area shape="rect" href="namespacepesieve.html#abec7483e4e33334bee68b5b0ca95483a" title=" " alt="" coords="708,421,857,462"/>
-<area shape="poly" title=" " alt="" coords="612,845,627,832,643,809,654,787,662,742,659,698,650,654,641,610,638,565,647,520,659,497,675,473,692,459,696,463,679,477,663,499,652,522,643,566,646,609,655,653,665,698,668,743,659,788,648,812,631,835,616,849"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a9d555de528c82c4e77f425b6e02e486c" title=" " alt="" coords="718,487,847,527"/>
-<area shape="poly" title=" " alt="" coords="613,845,627,832,650,796,658,761,657,726,651,690,645,655,644,619,653,582,675,544,703,523,706,527,679,547,657,584,649,619,651,654,656,690,662,725,663,761,654,798,631,835,616,849"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a314ac1c88e3eb95becd89ae75c92b67f" title=" " alt="" coords="956,516,1084,557"/>
-<area shape="poly" title=" " alt="" coords="613,845,627,832,646,801,653,771,653,740,648,709,644,679,644,648,653,618,676,588,694,575,721,565,789,550,867,541,940,536,941,541,867,546,790,555,722,570,697,580,679,592,658,620,649,649,649,678,653,709,658,740,659,771,651,803,631,835,616,849"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#af917a4a96569cd80a957a44ef7dd2954" title=" " alt="" coords="718,601,847,642"/>
-<area shape="poly" title=" " alt="" coords="612,844,627,832,643,810,650,788,650,744,651,699,659,676,675,653,702,635,705,639,679,657,664,679,656,700,656,744,655,789,648,812,631,835,616,848"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#a60b607aabba1a8f566349c2ad3361684" title=" " alt="" coords="702,667,863,707"/>
-<area shape="poly" title=" " alt="" coords="611,844,628,832,639,818,645,805,651,776,656,748,663,733,675,718,686,710,690,714,679,722,668,736,661,749,656,777,651,806,643,821,631,836,614,848"/>
-<area shape="rect" href="classpesieve_1_1_i_a_t_scan_report.html#a7a2690d5018a87fb8207392e72dbdbda" title=" " alt="" coords="702,732,863,773"/>
-<area shape="poly" title=" " alt="" coords="603,844,628,831,642,821,651,811,661,800,676,789,699,777,702,781,679,793,665,804,655,814,646,825,631,836,605,848"/>
-<area shape="rect" href="classpesieve_1_1_i_a_t_scan_report.html#ac35322f8d866ea55e5e1618869d9f64d" title=" " alt="" coords="939,761,1100,802"/>
-<area shape="poly" title=" " alt="" coords="614,846,677,832,923,792,924,797,678,838,615,851"/>
-<area shape="rect" href="classpesieve_1_1_code_scan_report.html#a002063de607acad28177a9030106ad1c" title=" " alt="" coords="697,847,868,887"/>
-<area shape="poly" title=" " alt="" coords="614,864,682,864,682,870,614,870"/>
-<area shape="rect" href="classpesieve_1_1_working_set_scan_report.html#a809081d28b4ad8824633d7e7b8c8ad7c" title=" " alt="" coords="679,912,886,953"/>
-<area shape="poly" title=" " alt="" coords="614,885,688,905,687,910,613,891"/>
-<area shape="rect" href="namespacepesieve.html#afb544770522131db2e3e0ff29e41b4ed" title=" " alt="" coords="679,1001,886,1026"/>
-<area shape="poly" title=" " alt="" coords="564,886,616,923,679,962,737,992,735,996,676,967,613,927,561,890"/>
-<area shape="rect" href="namespacepesieve.html#a1e399694b7982880e00ec3e08a858cc7" title=" " alt="" coords="714,1075,851,1115"/>
-<area shape="poly" title=" " alt="" coords="550,886,602,957,639,999,679,1037,721,1065,719,1069,676,1041,635,1003,598,961,546,889"/>
-<area shape="rect" href="namespacepesieve.html#ae0a26bb2df2292547d441c66b833f303" title=" " alt="" coords="713,1164,852,1205"/>
-<area shape="poly" title=" " alt="" coords="544,887,562,934,590,996,630,1064,653,1096,679,1125,718,1154,715,1158,676,1129,649,1099,625,1067,586,999,557,936,539,889"/>
-<area shape="rect" href="namespacepesieve.html#a37106144bce7fd014a5bd3dc1631af0d" title=" " alt="" coords="700,1253,865,1278"/>
-<area shape="poly" title=" " alt="" coords="540,887,553,950,578,1036,597,1083,620,1130,647,1175,679,1214,699,1231,723,1244,720,1249,696,1236,675,1218,643,1178,615,1133,592,1085,573,1038,548,951,535,888"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a379a216aa27e43ead89c38c6f7326ace" title=" " alt="" coords="718,1303,847,1343"/>
-<area shape="poly" title=" " alt="" coords="538,887,545,963,565,1071,583,1129,608,1187,639,1242,679,1289,705,1306,702,1311,676,1293,635,1245,603,1190,578,1131,560,1072,539,963,532,888"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a9d000c40c9a58e7c4bb6ac670f40085f" title=" " alt="" coords="718,1368,847,1409"/>
-<area shape="poly" title=" " alt="" coords="537,888,540,973,547,1032,558,1097,576,1166,601,1234,635,1297,679,1353,705,1371,702,1375,676,1357,631,1300,596,1236,571,1167,553,1099,541,1033,535,973,531,888"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a39400f75a56c653e647fd7cb19724d27" title=" " alt="" coords="718,1433,847,1474"/>
-<area shape="poly" title=" " alt="" coords="540,887,556,997,586,1157,605,1240,628,1315,652,1377,679,1418,705,1436,702,1441,675,1422,648,1379,622,1317,600,1241,581,1158,551,998,535,888"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a2d59396064feb956755694ddb6b4df07" title=" " alt="" coords="718,1499,847,1539"/>
-<area shape="poly" title=" " alt="" coords="541,887,601,1208,643,1387,662,1450,679,1484,706,1502,703,1507,675,1487,657,1452,638,1388,596,1209,535,888"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#a00565456b461f2e766979b3b3775996c" title=" " alt="" coords="701,1564,864,1605"/>
-<area shape="poly" title=" " alt="" coords="541,887,614,1256,656,1457,680,1550,690,1559,686,1563,675,1552,651,1458,609,1258,536,888"/>
-<area shape="rect" href="classpesieve_1_1_module_dump_report.html#af6c954c3af9be929c2b177015e6f056d" title=" " alt="" coords="689,5,876,46"/>
-<area shape="poly" title=" " alt="" coords="612,846,627,832,643,803,654,766,661,722,663,674,660,564,650,446,640,328,637,218,640,169,647,125,658,88,675,57,677,55,681,58,680,61,663,90,652,126,645,170,642,218,646,328,655,446,665,564,668,674,666,723,660,767,648,805,631,835,616,850"/>
-<area shape="rect" href="classpesieve_1_1_pe_artefacts.html#aedef6fe9ea941702c4bc9226431aa60c" title=" " alt="" coords="712,71,853,111"/>
-<area shape="poly" title=" " alt="" coords="612,846,627,832,642,805,652,772,658,732,661,687,658,587,650,479,642,370,640,270,642,225,649,185,659,150,675,123,696,105,699,109,679,126,664,152,654,186,648,226,645,270,647,370,655,478,664,587,666,687,664,732,657,773,647,807,631,835,616,850"/>
-<area shape="rect" href="classpesieve_1_1_imp_reconstructor.html#a3bcb37b3992db43c15854a5352e51835" title=" " alt="" coords="695,136,870,177"/>
-<area shape="poly" title=" " alt="" coords="613,845,627,832,641,808,650,777,658,701,657,610,650,511,643,413,642,322,651,244,661,213,675,188,681,182,685,186,679,191,666,215,656,246,647,322,649,413,655,511,662,609,664,701,655,778,646,810,631,835,616,849"/>
-<area shape="rect" href="classpesieve_1_1_imp_reconstructor.html#a0bd47882ef4d6ec060058fd7301bd98b" title=" " alt="" coords="695,201,870,242"/>
-<area shape="poly" title=" " alt="" coords="613,845,627,832,640,810,648,783,656,714,655,632,650,544,645,456,644,374,653,304,662,276,675,253,681,247,685,251,679,257,667,278,658,305,650,374,650,455,655,544,661,632,661,715,653,784,644,813,631,835,616,849"/>
-<area shape="rect" href="classpesieve_1_1_pe_reconstructor.html#aecc81860235f996140714d2bfe72bc51" title=" " alt="" coords="698,267,867,307"/>
-<area shape="poly" title=" " alt="" coords="613,845,627,832,638,813,646,789,654,728,654,655,650,577,647,498,647,425,655,364,663,339,675,319,683,310,687,314,679,322,668,341,660,365,652,426,652,498,656,577,659,655,659,728,651,790,643,815,631,835,616,849"/>
-<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a00efa67d16b3dd1f718678e84ee907a4" title=" " alt="" coords="718,332,847,373"/>
-<area shape="poly" title=" " alt="" coords="613,845,627,832,647,803,659,775,666,747,669,719,663,664,650,610,637,555,631,499,634,471,642,442,655,413,675,384,702,364,705,368,679,388,660,416,647,444,639,472,637,499,642,554,655,608,668,663,674,719,672,748,664,777,651,806,631,835,616,849"/>
-<area shape="poly" title=" " alt="" coords="738,421,736,411,743,402,759,397,783,395,808,397,823,403,821,408,807,402,782,400,760,402,746,407,741,413,743,420"/>
-<area shape="poly" title=" " alt="" coords="847,512,940,524,940,529,846,518"/>
-<area shape="poly" title=" " alt="" coords="864,760,924,767,923,772,863,765"/>
-<area shape="poly" title=" " alt="" coords="743,1002,735,992,740,982,756,976,783,974,812,977,827,984,824,989,811,982,782,979,757,982,744,986,741,992,747,999"/>
-<area shape="poly" title=" " alt="" coords="738,1075,736,1065,743,1056,759,1050,783,1048,808,1050,823,1057,821,1062,807,1056,782,1053,760,1055,746,1060,741,1066,743,1073"/>
-<area shape="poly" title=" " alt="" coords="738,1164,736,1154,743,1145,759,1139,783,1137,808,1140,823,1146,821,1151,807,1145,782,1143,760,1145,746,1149,741,1155,743,1163"/>
-<area shape="poly" title=" " alt="" coords="743,1254,735,1244,740,1234,756,1228,783,1226,812,1229,827,1236,824,1241,811,1234,782,1231,757,1234,744,1238,741,1244,747,1251"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#a80b1f13b3c6c00ab4dc325addf09d8d5" title=" " alt="" coords="936,1609,1104,1650"/>
-<area shape="poly" title=" " alt="" coords="864,1597,921,1608,920,1613,863,1602"/>
-<area shape="poly" title=" " alt="" coords="319,1557,371,1519,436,1481,450,1474,452,1479,438,1485,374,1524,322,1562"/>
-<area shape="poly" title=" " alt="" coords="369,1557,440,1537,442,1543,371,1562"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#ac2ff334eed9cf844d5a3ae8bceeb1b77" title=" " alt="" coords="439,1560,627,1601"/>
-<area shape="poly" title=" " alt="" coords="374,1578,423,1578,423,1583,374,1583"/>
-<area shape="poly" title=" " alt="" coords="360,1599,391,1617,406,1632,415,1647,424,1661,439,1676,447,1681,444,1685,435,1680,420,1665,411,1650,402,1636,387,1621,357,1604"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a0b2432a66696b4f9a82a3dafa50b56d6" title=" " alt="" coords="439,1625,627,1666"/>
-<area shape="poly" title=" " alt="" coords="371,1599,442,1618,440,1623,369,1604"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a493399a015b35b5be092366256d90aad" title=" " alt="" coords="688,1629,877,1670"/>
-<area shape="poly" title=" " alt="" coords="610,1599,693,1622,692,1627,608,1604"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="948,1745,1092,1770"/>
-<area shape="poly" title=" " alt="" coords="830,1668,977,1735,974,1740,828,1673"/>
-<area shape="poly" title=" " alt="" coords="981,1746,973,1736,977,1726,993,1720,1020,1718,1049,1721,1064,1728,1062,1733,1048,1726,1020,1723,995,1726,981,1730,978,1736,985,1743"/>
-<area shape="poly" title=" " alt="" coords="614,1708,743,1701,816,1693,887,1679,961,1654,963,1659,888,1684,817,1698,744,1707,615,1714"/>
-<area shape="poly" title=" " alt="" coords="628,1645,673,1645,673,1651,628,1650"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a79abe45c817b882898d257ae476f8339" title=" " alt="" coords="461,2144,605,2185"/>
-<area shape="poly" title=" " alt="" coords="307,2012,360,2068,398,2100,438,2129,450,2135,447,2140,436,2133,394,2104,357,2071,303,2016"/>
-<area shape="rect" href="path__converter_8cpp.html#a0f553783bc5f07b958af49d79daffd5b" title=" " alt="" coords="479,1866,587,1892"/>
-<area shape="poly" title=" " alt="" coords="309,1985,363,1944,398,1922,436,1902,463,1892,465,1897,438,1907,401,1926,366,1949,312,1989"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#aef45bac1fce06bb27d1c8bdb41d0d84c" title=" " alt="" coords="464,1940,602,1981"/>
-<area shape="poly" title=" " alt="" coords="374,1984,449,1972,450,1977,374,1990"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a030a7f8a58a027763c9207b0ff815d26" title=" " alt="" coords="448,2029,618,2054"/>
-<area shape="poly" title=" " alt="" coords="372,2011,440,2023,439,2028,371,2016"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a2d19e21063f990f24ceea5c64d452cfc" title=" " alt="" coords="473,2079,593,2119"/>
-<area shape="poly" title=" " alt="" coords="322,2011,438,2065,460,2073,458,2078,436,2069,320,2016"/>
-<area shape="poly" title=" " alt="" coords="494,1868,486,1858,490,1848,506,1842,533,1840,563,1842,578,1849,575,1854,562,1847,533,1845,508,1847,494,1852,491,1857,498,1864"/>
-<area shape="poly" title=" " alt="" coords="488,1940,486,1930,493,1921,509,1915,533,1913,559,1916,574,1922,572,1927,558,1921,533,1919,510,1921,496,1925,491,1931,493,1939"/>
-<area shape="poly" title=" " alt="" coords="494,2030,486,2020,490,2010,506,2004,533,2002,563,2005,578,2012,575,2017,562,2010,533,2007,508,2010,494,2014,491,2020,498,2027"/>
-<area shape="poly" title=" " alt="" coords="597,1788,677,1780,932,1761,932,1766,678,1786,598,1793"/>
-<area shape="rect" href="class_dbg_help_wrapper.html#a67b1bcb355a9a1c385b05936509edaec" title=" " alt="" coords="693,1909,872,1950"/>
-<area shape="poly" title=" " alt="" coords="599,1810,631,1828,647,1845,656,1863,664,1879,679,1896,684,1899,681,1904,676,1900,659,1883,651,1865,643,1848,628,1832,596,1815"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038" title=" " alt="" coords="723,1795,842,1835"/>
-<area shape="poly" title=" " alt="" coords="598,1799,708,1807,708,1813,597,1805"/>
-<area shape="rect" href="class_dbg_help_wrapper.html#a059607abe1b22deab2651ccd6c5c656d" title=" " alt="" coords="677,1860,888,1885"/>
-<area shape="poly" title=" " alt="" coords="598,1816,630,1827,678,1844,708,1853,706,1858,677,1850,628,1832,596,1821"/>
-<area shape="poly" title=" " alt="" coords="841,1798,948,1772,950,1777,842,1803"/>
+<area shape="rect" title=" " alt="" coords="5,1286,149,1312"/>
+<area shape="poly" title=" " alt="" coords="41,1287,34,1278,38,1268,53,1262,77,1260,103,1262,117,1269,114,1274,102,1267,77,1265,54,1267,42,1272,39,1277,45,1284"/>
+<area shape="rect" href="classpesieve_1_1_process_dump_report.html#acd254aea75b8454bda044b23dcc55d6e" title=" " alt="" coords="197,873,389,914"/>
+<area shape="poly" title=" " alt="" coords="76,1285,81,1223,98,1129,113,1077,134,1025,161,975,195,931,206,921,209,925,199,934,165,978,139,1027,119,1079,104,1130,87,1224,81,1286"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ad9a373207ae94158c9ae3dc5e44eaa6d" title=" " alt="" coords="212,988,374,1029"/>
+<area shape="poly" title=" " alt="" coords="85,1284,130,1214,195,1123,262,1039,266,1042,199,1126,135,1217,89,1287"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ab70a65a71b26bfc716cd82264216a210" title=" " alt="" coords="718,1435,880,1475"/>
+<area shape="poly" title=" " alt="" coords="147,1310,370,1355,648,1415,704,1428,703,1434,647,1420,369,1360,146,1315"/>
+<area shape="rect" href="classpesieve_1_1_process_dump_report.html#ad0827416439dc6cc1a105a938244e236" title=" " alt="" coords="446,699,638,739"/>
+<area shape="poly" title=" " alt="" coords="76,1285,83,1228,100,1145,116,1099,136,1053,162,1011,195,974,220,957,245,949,294,949,318,951,341,949,364,941,387,924,403,903,410,883,411,840,412,795,419,773,435,751,439,747,442,751,439,754,424,775,417,796,416,840,415,883,407,906,391,928,367,946,342,954,318,956,294,955,246,955,222,962,198,978,166,1014,141,1056,121,1101,106,1146,88,1229,82,1286"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#af8b2acc24bd5faa544a24638f6c5e6f3" title=" " alt="" coords="212,1184,374,1225"/>
+<area shape="poly" title=" " alt="" coords="107,1283,230,1229,232,1234,110,1288"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#aae590d2a796c3e4e66785223a3cfdb48" title=" " alt="" coords="462,1119,623,1159"/>
+<area shape="poly" title=" " alt="" coords="84,1284,126,1227,158,1195,195,1170,258,1147,323,1134,388,1128,446,1128,446,1133,388,1133,324,1139,259,1152,198,1175,161,1199,130,1230,88,1287"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a0f351bac9820a18270ad66673c363509" title=" " alt="" coords="209,1502,377,1528"/>
+<area shape="poly" title=" " alt="" coords="93,1310,270,1489,266,1493,89,1314"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#af2abd1f120baa9a7afad41c1bd809906" title=" " alt="" coords="212,1552,374,1593"/>
+<area shape="poly" title=" " alt="" coords="84,1311,95,1355,117,1416,151,1481,173,1512,198,1538,202,1541,198,1545,195,1542,169,1515,146,1484,112,1418,90,1356,78,1313"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7" title=" " alt="" coords="229,1853,356,1894"/>
+<area shape="poly" title=" " alt="" coords="86,1311,281,1838,276,1840,81,1313"/>
+<area shape="rect" href="namespacepesieve.html#af59b26bb97f87410ca8e7601023aea3d" title=" " alt="" coords="223,2047,363,2087"/>
+<area shape="poly" title=" " alt="" coords="82,1312,90,1401,110,1548,145,1726,170,1817,199,1905,233,1974,270,2032,265,2035,228,1977,194,1907,165,1818,140,1727,105,1549,85,1401,77,1313"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ad3add8b5792cc47935267d88f0ea4e32" title=" " alt="" coords="462,764,623,805"/>
+<area shape="poly" title=" " alt="" coords="357,985,387,967,403,954,413,941,435,909,512,815,516,818,439,913,417,944,407,958,391,972,360,990"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a7b36b5cf6979968d1c3d590b6875d89c" title=" " alt="" coords="448,1053,636,1094"/>
+<area shape="poly" title=" " alt="" coords="374,1027,448,1046,447,1051,373,1032"/>
+<area shape="rect" href="classpesieve_1_1_process_dump_report.html#a617a2af8b68a1a9bf0395c049a6b6a0c" title=" " alt="" coords="446,923,638,963"/>
+<area shape="poly" title=" " alt="" coords="373,985,447,965,448,970,374,990"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a0530341a87284f2c065bc14ecbdef41d" title=" " alt="" coords="462,988,623,1029"/>
+<area shape="poly" title=" " alt="" coords="374,1006,446,1006,446,1011,374,1011"/>
+<area shape="poly" title=" " alt="" coords="365,985,387,968,404,941,411,914,412,887,409,860,407,833,408,806,416,778,435,751,438,747,442,751,439,754,421,781,413,807,412,833,415,860,417,887,417,914,409,943,391,971,369,990"/>
+<area shape="rect" href="namespacepesieve.html#abec7483e4e33334bee68b5b0ca95483a" title=" " alt="" coords="725,601,873,642"/>
+<area shape="poly" title=" " alt="" coords="622,764,646,749,663,726,669,702,675,678,693,653,709,642,713,646,697,657,680,680,674,704,667,728,649,753,624,769"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a9d555de528c82c4e77f425b6e02e486c" title=" " alt="" coords="735,316,863,357"/>
+<area shape="poly" title=" " alt="" coords="622,767,645,749,662,725,674,701,680,678,683,654,679,608,669,561,658,514,655,466,657,442,664,418,676,393,693,368,719,348,723,353,697,372,680,396,669,419,662,443,660,466,664,513,674,560,684,607,688,655,686,679,679,703,667,728,649,753,625,772"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a314ac1c88e3eb95becd89ae75c92b67f" title=" " alt="" coords="971,223,1099,263"/>
+<area shape="poly" title=" " alt="" coords="621,768,645,749,658,728,666,700,673,630,670,547,663,457,657,368,656,286,660,250,667,219,678,192,694,172,728,149,766,139,807,139,848,146,889,159,928,176,992,212,990,216,925,181,887,164,847,151,806,144,767,144,730,154,697,176,682,195,672,220,665,251,662,287,662,368,669,457,675,547,678,631,671,701,662,730,649,753,625,772"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#af917a4a96569cd80a957a44ef7dd2954" title=" " alt="" coords="735,732,863,773"/>
+<area shape="poly" title=" " alt="" coords="623,772,719,760,720,765,624,777"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a60b607aabba1a8f566349c2ad3361684" title=" " alt="" coords="718,797,880,838"/>
+<area shape="poly" title=" " alt="" coords="624,792,703,803,702,808,623,797"/>
+<area shape="rect" href="classpesieve_1_1_i_a_t_scan_report.html#a7a2690d5018a87fb8207392e72dbdbda" title=" " alt="" coords="718,863,880,903"/>
+<area shape="poly" title=" " alt="" coords="590,803,696,847,718,855,716,860,694,852,588,808"/>
+<area shape="rect" href="classpesieve_1_1_code_scan_report.html#a002063de607acad28177a9030106ad1c" title=" " alt="" coords="714,928,884,969"/>
+<area shape="poly" title=" " alt="" coords="564,803,620,857,657,887,697,913,709,919,707,924,694,917,654,891,617,861,560,807"/>
+<area shape="rect" href="classpesieve_1_1_working_set_scan_report.html#a809081d28b4ad8824633d7e7b8c8ad7c" title=" " alt="" coords="695,993,903,1034"/>
+<area shape="poly" title=" " alt="" coords="563,803,650,909,671,947,680,963,697,978,705,984,702,988,694,982,676,966,666,950,645,913,559,807"/>
+<area shape="rect" href="namespacepesieve.html#afb544770522131db2e3e0ff29e41b4ed" title=" " alt="" coords="695,1082,903,1108"/>
+<area shape="poly" title=" " alt="" coords="566,803,608,850,650,910,665,948,670,981,677,1011,697,1044,716,1060,739,1073,736,1078,713,1065,693,1047,672,1013,665,982,659,949,645,912,604,853,562,807"/>
+<area shape="rect" href="namespacepesieve.html#a1e399694b7982880e00ec3e08a858cc7" title=" " alt="" coords="731,1156,867,1197"/>
+<area shape="poly" title=" " alt="" coords="568,803,610,849,631,878,650,910,662,941,667,969,668,1019,672,1067,681,1092,697,1119,711,1133,728,1146,725,1150,708,1137,693,1122,676,1094,667,1068,663,1019,662,969,657,942,645,912,627,881,606,853,564,807"/>
+<area shape="rect" href="namespacepesieve.html#ae0a26bb2df2292547d441c66b833f303" title=" " alt="" coords="729,1245,869,1286"/>
+<area shape="poly" title=" " alt="" coords="569,803,611,849,632,878,650,910,665,954,670,993,666,1064,664,1098,666,1132,676,1168,698,1207,711,1222,728,1235,725,1239,708,1226,693,1210,671,1170,661,1133,658,1098,661,1064,665,994,659,955,645,912,628,881,607,853,565,807"/>
+<area shape="rect" href="namespacepesieve.html#a37106144bce7fd014a5bd3dc1631af0d" title=" " alt="" coords="716,1334,882,1360"/>
+<area shape="poly" title=" " alt="" coords="569,803,612,849,633,878,650,910,667,967,672,1019,669,1066,662,1112,656,1156,657,1200,670,1246,697,1296,714,1313,734,1325,731,1330,710,1317,693,1299,665,1248,652,1201,651,1155,656,1111,663,1066,667,1019,662,968,645,912,628,881,607,852,565,807"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a379a216aa27e43ead89c38c6f7326ace" title=" " alt="" coords="735,5,863,46"/>
+<area shape="poly" title=" " alt="" coords="621,768,645,749,660,724,670,691,676,652,679,609,677,511,669,405,661,300,659,201,661,157,667,118,678,84,693,57,719,37,722,41,697,61,683,87,673,119,666,158,664,201,666,299,674,405,682,511,684,609,682,653,675,692,665,726,649,753,625,772"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a9d000c40c9a58e7c4bb6ac670f40085f" title=" " alt="" coords="735,71,863,111"/>
+<area shape="poly" title=" " alt="" coords="621,768,645,749,659,726,668,697,677,624,676,536,670,441,664,346,662,258,670,183,680,153,693,128,719,107,722,111,697,131,685,155,676,184,668,258,669,346,675,441,681,536,682,624,673,698,664,728,649,753,625,772"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a39400f75a56c653e647fd7cb19724d27" title=" " alt="" coords="735,185,863,226"/>
+<area shape="poly" title=" " alt="" coords="622,768,645,749,668,717,682,684,690,652,692,621,685,558,669,496,653,433,645,369,648,337,656,304,671,271,693,237,719,217,722,222,697,241,675,274,661,306,653,338,650,369,658,432,674,494,690,557,698,621,695,653,687,686,672,719,649,753,625,772"/>
+<area shape="rect" href="classpesieve_1_1_pe_buffer.html#a2d59396064feb956755694ddb6b4df07" title=" " alt="" coords="735,251,863,291"/>
+<area shape="poly" title=" " alt="" coords="622,768,645,749,665,721,678,693,685,665,688,638,682,583,669,528,655,473,650,418,652,389,660,361,673,332,693,302,719,283,722,287,697,306,678,335,665,363,658,390,655,418,661,473,674,527,687,582,693,638,690,666,683,695,670,724,649,753,625,772"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a00565456b461f2e766979b3b3775996c" title=" " alt="" coords="718,667,880,707"/>
+<area shape="poly" title=" " alt="" coords="616,761,646,749,670,733,694,718,711,711,713,716,697,723,673,738,649,753,618,766"/>
+<area shape="rect" href="classpesieve_1_1_module_dump_report.html#af6c954c3af9be929c2b177015e6f056d" title=" " alt="" coords="706,381,892,422"/>
+<area shape="poly" title=" " alt="" coords="621,767,645,749,660,729,670,710,678,671,676,632,669,594,661,554,659,515,668,474,678,454,693,433,696,430,700,434,697,437,683,457,673,476,665,515,667,554,674,593,681,632,683,671,675,712,664,732,649,753,625,771"/>
+<area shape="rect" href="classpesieve_1_1_pe_artefacts.html#aedef6fe9ea941702c4bc9226431aa60c" title=" " alt="" coords="728,447,870,487"/>
+<area shape="poly" title=" " alt="" coords="622,767,645,749,665,718,673,688,673,657,669,626,664,595,664,563,672,531,693,499,713,483,716,487,697,502,677,533,669,564,670,594,674,625,678,657,679,688,670,720,649,753,625,771"/>
+<area shape="rect" href="classpesieve_1_1_imp_reconstructor.html#a3bcb37b3992db43c15854a5352e51835" title=" " alt="" coords="711,512,887,553"/>
+<area shape="poly" title=" " alt="" coords="622,766,645,749,661,727,669,704,669,658,669,612,677,588,693,564,697,560,701,564,697,567,681,590,674,612,674,658,674,705,666,729,649,753,625,770"/>
+<area shape="poly" title=" " alt="" coords="569,803,612,849,633,878,650,910,671,977,677,1038,674,1093,667,1145,660,1197,660,1250,671,1308,698,1371,720,1400,748,1424,745,1428,716,1404,693,1374,666,1309,655,1251,655,1197,662,1145,669,1093,672,1038,666,979,645,912,628,881,608,852,565,807"/>
+<area shape="poly" title=" " alt="" coords="755,601,752,591,760,582,775,577,799,575,824,577,840,583,838,588,823,582,799,580,776,582,763,587,758,593,760,600"/>
+<area shape="poly" title=" " alt="" coords="863,315,902,301,976,268,978,273,904,305,864,320"/>
+<area shape="poly" title=" " alt="" coords="760,1083,752,1074,757,1064,773,1058,799,1056,828,1058,842,1065,840,1070,826,1063,799,1061,774,1063,760,1068,758,1073,764,1080"/>
+<area shape="poly" title=" " alt="" coords="755,1156,752,1146,760,1137,775,1131,799,1129,824,1132,840,1138,838,1143,823,1137,799,1135,776,1137,763,1141,758,1147,760,1155"/>
+<area shape="poly" title=" " alt="" coords="755,1245,752,1235,760,1226,775,1221,799,1219,824,1221,840,1227,838,1232,823,1226,799,1224,776,1226,763,1231,758,1237,760,1244"/>
+<area shape="poly" title=" " alt="" coords="760,1335,752,1326,757,1316,773,1310,799,1308,828,1310,842,1317,840,1322,826,1315,799,1313,774,1315,760,1320,758,1325,764,1332"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a80b1f13b3c6c00ab4dc325addf09d8d5" title=" " alt="" coords="951,1021,1119,1062"/>
+<area shape="poly" title=" " alt="" coords="882,703,904,718,934,751,959,788,979,827,996,867,1019,944,1032,1005,1026,1006,1014,945,991,869,975,829,954,790,930,754,901,722,879,708"/>
+<area shape="poly" title=" " alt="" coords="318,1181,371,1143,436,1105,451,1098,454,1103,438,1109,374,1148,321,1186"/>
+<area shape="poly" title=" " alt="" coords="305,1182,356,1112,393,1073,435,1039,446,1033,449,1038,439,1044,397,1077,360,1116,309,1185"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#ac2ff334eed9cf844d5a3ae8bceeb1b77" title=" " alt="" coords="448,1184,636,1225"/>
+<area shape="poly" title=" " alt="" coords="374,1202,433,1202,433,1207,374,1207"/>
+<area shape="poly" title=" " alt="" coords="373,1181,447,1161,448,1166,374,1186"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a7b65203ee7892dbd738070c592be3932" title=" " alt="" coords="462,1249,623,1290"/>
+<area shape="poly" title=" " alt="" coords="374,1223,448,1242,447,1247,373,1228"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a0b2432a66696b4f9a82a3dafa50b56d6" title=" " alt="" coords="448,1315,636,1355"/>
+<area shape="poly" title=" " alt="" coords="321,1223,374,1261,438,1299,454,1306,451,1311,436,1304,371,1266,318,1227"/>
+<area shape="poly" title=" " alt="" coords="625,1153,649,1170,667,1197,674,1224,674,1250,670,1277,668,1302,669,1326,677,1349,697,1370,723,1389,749,1401,773,1408,798,1410,822,1408,847,1400,901,1370,935,1341,962,1306,983,1267,1000,1225,1021,1144,1029,1077,1034,1078,1026,1145,1005,1227,988,1269,966,1309,938,1345,904,1375,849,1405,823,1413,798,1416,772,1414,747,1406,721,1393,694,1374,673,1352,664,1327,662,1302,665,1276,668,1250,668,1224,662,1199,645,1174,622,1157"/>
+<area shape="poly" title=" " alt="" coords="625,1285,649,1301,662,1315,669,1330,674,1359,679,1387,686,1401,697,1414,709,1424,706,1428,693,1418,681,1404,674,1389,669,1360,664,1332,657,1318,646,1305,622,1290"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a79abe45c817b882898d257ae476f8339" title=" " alt="" coords="470,1495,614,1535"/>
+<area shape="poly" title=" " alt="" coords="377,1512,454,1512,454,1518,377,1518"/>
+<area shape="rect" href="path__converter_8cpp.html#a0f553783bc5f07b958af49d79daffd5b" title=" " alt="" coords="488,1584,596,1609"/>
+<area shape="poly" title=" " alt="" coords="349,1526,390,1538,494,1575,492,1580,388,1543,347,1531"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#aef45bac1fce06bb27d1c8bdb41d0d84c" title=" " alt="" coords="474,1657,611,1698"/>
+<area shape="poly" title=" " alt="" coords="369,1526,391,1538,409,1558,417,1579,424,1599,439,1620,478,1648,474,1652,435,1624,419,1601,412,1581,404,1561,387,1542,367,1531"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a030a7f8a58a027763c9207b0ff815d26" title=" " alt="" coords="458,1746,627,1772"/>
+<area shape="poly" title=" " alt="" coords="374,1526,391,1538,407,1560,416,1581,418,1623,419,1665,425,1686,439,1708,457,1725,479,1737,477,1742,454,1729,435,1711,420,1689,413,1666,412,1623,410,1582,403,1562,387,1542,371,1531"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a2d19e21063f990f24ceea5c64d452cfc" title=" " alt="" coords="482,1429,602,1470"/>
+<area shape="poly" title=" " alt="" coords="344,1499,466,1467,468,1472,345,1504"/>
+<area shape="poly" title=" " alt="" coords="501,1585,493,1575,498,1565,515,1559,542,1557,573,1560,588,1567,586,1572,572,1565,542,1562,516,1564,501,1569,498,1574,505,1581"/>
+<area shape="poly" title=" " alt="" coords="495,1657,493,1647,501,1638,517,1633,542,1631,569,1633,585,1639,583,1644,568,1638,542,1636,518,1638,504,1643,498,1649,501,1656"/>
+<area shape="poly" title=" " alt="" coords="501,1748,493,1738,498,1728,515,1722,542,1720,573,1722,588,1729,586,1734,572,1727,542,1725,516,1727,501,1732,498,1737,505,1744"/>
+<area shape="rect" href="class_dbg_help_wrapper.html#a67b1bcb355a9a1c385b05936509edaec" title=" " alt="" coords="453,1796,631,1837"/>
+<area shape="poly" title=" " alt="" coords="356,1856,437,1838,438,1843,358,1862"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="727,1969,871,1994"/>
+<area shape="poly" title=" " alt="" coords="357,1868,419,1867,492,1870,571,1879,648,1896,714,1925,769,1958,766,1962,712,1929,647,1902,570,1885,492,1876,419,1872,357,1873"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038" title=" " alt="" coords="483,1961,601,2002"/>
+<area shape="poly" title=" " alt="" coords="330,1892,381,1920,438,1947,469,1959,467,1964,436,1952,378,1925,328,1897"/>
+<area shape="rect" href="class_dbg_help_wrapper.html#a059607abe1b22deab2651ccd6c5c656d" title=" " alt="" coords="437,1912,647,1937"/>
+<area shape="poly" title=" " alt="" coords="358,1884,461,1905,460,1910,357,1889"/>
+<area shape="poly" title=" " alt="" coords="760,1970,752,1960,757,1950,773,1944,799,1942,828,1945,842,1952,840,1956,826,1950,799,1947,774,1950,760,1954,758,1960,764,1967"/>
+<area shape="poly" title=" " alt="" coords="602,1979,711,1979,711,1984,602,1984"/>
+<area shape="poly" title=" " alt="" coords="363,2055,647,2011,723,1996,724,2001,648,2016,364,2060"/>
+<area shape="poly" title=" " alt="" coords="252,2047,250,2037,257,2028,271,2022,293,2020,316,2022,330,2029,328,2033,315,2028,293,2025,272,2027,260,2032,255,2038,257,2045"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ae5e38a60110e604b3a5c1563ceb63aa3" title=" " alt="" coords="462,2141,623,2182"/>
+<area shape="poly" title=" " alt="" coords="340,2085,438,2126,459,2133,457,2138,436,2131,338,2090"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a7eca64fd4903e8fe4eebefd19e4a6614" title=" " alt="" coords="482,2076,602,2117"/>
+<area shape="poly" title=" " alt="" coords="364,2073,467,2085,466,2090,363,2078"/>
 </map>
 </div>
 
@@ -2568,6 +2570,50 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="af59b26bb97f87410ca8e7601023aea3d" name="af59b26bb97f87410ca8e7601023aea3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59b26bb97f87410ca8e7601023aea3d">&#9670;&#160;</a></span>report_save_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pesieve::report_save_error </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a></td>          <td class="paramname"><span class="paramname"><em>pid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classpesieve_1_1_results_dumper.html">ResultsDumper</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>dumper</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00118">118</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="namespacepesieve_af59b26bb97f87410ca8e7601023aea3d_cgraph.png" border="0" usemap="#anamespacepesieve_af59b26bb97f87410ca8e7601023aea3d_cgraph" loading="lazy" alt=""/></div>
+<map name="anamespacepesieve_af59b26bb97f87410ca8e7601023aea3d_cgraph" id="anamespacepesieve_af59b26bb97f87410ca8e7601023aea3d_cgraph">
+<area shape="rect" title=" " alt="" coords="5,79,146,120"/>
+<area shape="poly" title=" " alt="" coords="38,79,36,69,42,60,55,55,76,53,97,55,110,61,108,66,96,60,75,58,57,60,45,64,41,70,43,78"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="202,29,346,55"/>
+<area shape="poly" title=" " alt="" coords="145,77,212,57,214,62,147,82"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ae5e38a60110e604b3a5c1563ceb63aa3" title=" " alt="" coords="194,79,355,120"/>
+<area shape="poly" title=" " alt="" coords="146,97,178,97,178,102,146,102"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a7eca64fd4903e8fe4eebefd19e4a6614" title=" " alt="" coords="214,144,334,185"/>
+<area shape="poly" title=" " alt="" coords="140,118,200,138,199,143,139,123"/>
+<area shape="poly" title=" " alt="" coords="243,30,237,21,241,11,253,5,274,3,297,5,309,12,306,16,295,10,274,8,255,10,245,15,242,20,248,27"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a82da7cc24acb689091ab6d677877d389" title=" " alt="" coords="403,144,516,185"/>
+<area shape="poly" title=" " alt="" coords="335,162,388,162,388,168,335,168"/>
+<area shape="poly" title=" " alt="" coords="430,144,429,135,434,126,444,120,460,118,477,120,486,127,484,131,475,125,460,123,446,125,437,130,434,136,435,143"/>
+<area shape="rect" href="namespacepesieve.html#ac299ba917fb6598dc9de71516cf71c84" title="The string with the basic information about the scanner." alt="" coords="564,152,658,178"/>
+<area shape="poly" title=" " alt="" coords="517,162,549,162,549,168,517,168"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a90510c3aed6db4cb8169647fe0be23a2" name="a90510c3aed6db4cb8169647fe0be23a2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a90510c3aed6db4cb8169647fe0be23a2">&#9670;&#160;</a></span>report_to_json()</h2>
 
@@ -2709,155 +2755,155 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A pointer to the generated report (of type <a class="el" href="classpesieve_1_1_report_ex.html" title="The final report about the actions performed on the process: scanning and dumping.">ReportEx</a>) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00182">182</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pe__sieve_8cpp_source.html#l00204">204</a> of file <a class="el" href="pe__sieve_8cpp_source.html">pe_sieve.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="namespacepesieve_ad71d3d82e248bd37f2becabe0ca00f55_cgraph.png" border="0" usemap="#anamespacepesieve_ad71d3d82e248bd37f2becabe0ca00f55_cgraph" loading="lazy" alt=""/></div>
 <map name="anamespacepesieve_ad71d3d82e248bd37f2becabe0ca00f55_cgraph" id="anamespacepesieve_ad71d3d82e248bd37f2becabe0ca00f55_cgraph">
-<area shape="rect" title="The main action performed by PE&#45;sieve: scanning the process and dumping the detected material." alt="" coords="5,917,173,942"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#af8b2acc24bd5faa544a24638f6c5e6f3" title=" " alt="" coords="438,152,599,193"/>
-<area shape="poly" title=" " alt="" coords="87,916,90,829,95,762,105,685,121,603,145,518,177,436,218,359,240,330,266,303,324,258,385,222,441,196,444,201,387,227,327,262,270,307,244,333,223,362,181,438,150,520,127,604,111,686,101,762,95,829,93,916"/>
-<area shape="rect" href="classpesieve_1_1_error_report.html#a06b95632bb0f9d10bc61aa900e453c11" title=" " alt="" coords="229,1143,366,1183"/>
-<area shape="poly" title=" " alt="" coords="99,942,143,1024,179,1076,222,1122,235,1132,232,1136,219,1126,175,1079,139,1027,94,944"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a0f351bac9820a18270ad66673c363509" title=" " alt="" coords="434,536,602,561"/>
-<area shape="poly" title=" " alt="" coords="103,915,489,570,492,574,107,919"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#af2abd1f120baa9a7afad41c1bd809906" title=" " alt="" coords="438,801,599,842"/>
-<area shape="poly" title=" " alt="" coords="109,914,158,885,220,858,271,844,323,834,422,823,423,828,324,839,272,849,222,863,160,890,111,919"/>
-<area shape="rect" href="namespacepesieve.html#abbc56d07d9ca9ce478537f02e33e9c49" title=" " alt="" coords="226,397,369,422"/>
-<area shape="poly" title=" " alt="" coords="93,915,283,436,288,438,98,917"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038" title=" " alt="" coords="699,909,818,950"/>
-<area shape="poly" title=" " alt="" coords="173,927,684,927,684,932,173,932"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a02aab093c8043ed43505329b568eb4fe" title=" " alt="" coords="452,1707,585,1747"/>
-<area shape="poly" title=" " alt="" coords="100,942,147,1007,182,1045,222,1078,243,1089,264,1095,303,1097,340,1103,358,1112,376,1129,394,1163,404,1209,410,1263,412,1321,415,1437,418,1486,425,1524,441,1571,460,1617,499,1692,495,1695,456,1619,436,1573,419,1525,413,1486,409,1437,407,1322,405,1263,399,1210,389,1165,372,1133,355,1117,338,1108,302,1102,263,1100,242,1094,219,1083,178,1049,143,1010,96,945"/>
-<area shape="rect" href="namespacepesieve.html#ab1f1c03c718b6eb265187467d8d37cce" title=" " alt="" coords="221,1042,374,1068"/>
-<area shape="poly" title=" " alt="" coords="114,941,263,1032,260,1036,111,945"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a7eca64fd4903e8fe4eebefd19e4a6614" title=" " alt="" coords="458,983,578,1023"/>
-<area shape="poly" title=" " alt="" coords="169,940,443,988,442,993,168,946"/>
-<area shape="rect" href="classpesieve_1_1_report_ex.html#a9e842b1e96f07f59f2939361f57c3e4f" title=" " alt="" coords="232,1208,362,1249"/>
-<area shape="poly" title=" " alt="" coords="96,942,109,988,134,1055,171,1128,195,1162,223,1193,227,1197,223,1201,219,1197,191,1166,167,1131,129,1057,104,990,91,943"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#aefb7a8283826f88d60ba428fa155c0d4" title="The main function of ProcessScanner, deploying the scan. Throws exceptions in case of a failure." alt="" coords="674,839,843,879"/>
-<area shape="poly" title=" " alt="" coords="173,915,220,908,457,883,659,864,659,870,457,888,221,914,173,920"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a7b36b5cf6979968d1c3d590b6875d89c" title=" " alt="" coords="664,267,853,307"/>
-<area shape="poly" title=" " alt="" coords="553,191,604,221,663,251,680,258,678,263,661,256,602,226,551,195"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#ac2ff334eed9cf844d5a3ae8bceeb1b77" title=" " alt="" coords="664,5,853,46"/>
-<area shape="poly" title=" " alt="" coords="539,149,592,103,661,57,674,50,677,55,664,61,596,108,543,153"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#a0530341a87284f2c065bc14ecbdef41d" title=" " alt="" coords="678,201,839,242"/>
-<area shape="poly" title=" " alt="" coords="600,186,663,199,662,205,599,192"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#aae590d2a796c3e4e66785223a3cfdb48" title=" " alt="" coords="678,136,839,177"/>
-<area shape="poly" title=" " alt="" coords="599,164,662,160,662,165,599,170"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a0b2432a66696b4f9a82a3dafa50b56d6" title=" " alt="" coords="664,71,853,111"/>
-<area shape="poly" title=" " alt="" coords="580,149,681,114,683,119,582,154"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a79abe45c817b882898d257ae476f8339" title=" " alt="" coords="925,389,1069,430"/>
-<area shape="poly" title=" " alt="" coords="529,533,582,482,620,454,661,433,724,414,790,404,853,400,909,400,909,405,853,405,790,409,725,419,663,437,622,459,585,486,533,537"/>
-<area shape="rect" href="path__converter_8cpp.html#a0f553783bc5f07b958af49d79daffd5b" title=" " alt="" coords="704,536,813,561"/>
-<area shape="poly" title=" " alt="" coords="603,546,689,546,689,551,603,551"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#aef45bac1fce06bb27d1c8bdb41d0d84c" title=" " alt="" coords="690,609,827,650"/>
-<area shape="poly" title=" " alt="" coords="560,559,683,601,681,606,558,564"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a030a7f8a58a027763c9207b0ff815d26" title=" " alt="" coords="674,698,843,724"/>
-<area shape="poly" title=" " alt="" coords="536,560,591,606,664,659,716,689,713,693,661,664,587,610,532,564"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a2d19e21063f990f24ceea5c64d452cfc" title=" " alt="" coords="698,447,819,487"/>
-<area shape="poly" title=" " alt="" coords="557,532,661,496,683,489,685,494,663,502,559,537"/>
-<area shape="poly" title=" " alt="" coords="719,537,711,527,716,517,732,511,759,509,788,512,803,519,800,524,787,517,758,514,733,516,720,521,717,526,723,533"/>
-<area shape="poly" title=" " alt="" coords="714,609,711,599,719,590,735,585,759,583,784,585,799,591,797,596,783,590,758,588,736,590,722,595,717,601,719,608"/>
-<area shape="poly" title=" " alt="" coords="719,700,711,690,716,680,732,674,759,672,788,674,803,681,800,686,787,679,758,677,733,679,720,684,717,689,723,696"/>
-<area shape="poly" title=" " alt="" coords="303,395,357,298,391,245,420,209,435,198,438,203,424,213,395,248,361,301,308,398"/>
-<area shape="poly" title=" " alt="" coords="303,395,346,327,380,287,421,253,471,228,514,218,559,214,614,202,683,180,684,185,615,207,559,219,515,224,472,233,423,257,383,291,350,330,308,398"/>
-<area shape="poly" title=" " alt="" coords="321,421,485,525,482,529,318,425"/>
-<area shape="poly" title=" " alt="" coords="302,423,307,487,324,584,339,638,360,691,388,742,424,787,428,790,424,794,420,790,384,745,356,694,334,640,319,585,301,487,296,423"/>
-<area shape="poly" title=" " alt="" coords="263,398,256,388,260,378,274,372,297,370,323,373,336,380,333,384,321,378,297,375,275,377,264,382,261,388,267,395"/>
-<area shape="rect" href="classpesieve_1_1_process_dump_report.html#acd254aea75b8454bda044b23dcc55d6e" title=" " alt="" coords="422,267,614,307"/>
-<area shape="poly" title=" " alt="" coords="312,394,359,357,421,318,434,311,437,316,423,323,362,362,316,398"/>
-<area shape="rect" href="classpesieve_1_1_results_dumper.html#ad9a373207ae94158c9ae3dc5e44eaa6d" title=" " alt="" coords="438,332,599,373"/>
-<area shape="poly" title=" " alt="" coords="349,394,422,375,423,380,350,399"/>
-<area shape="rect" href="classpesieve_1_1_process_dump_report.html#ad0827416439dc6cc1a105a938244e236" title=" " alt="" coords="662,332,855,373"/>
-<area shape="poly" title=" " alt="" coords="369,404,484,396,614,382,658,374,659,379,615,387,485,402,369,410"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7" title=" " alt="" coords="454,736,582,777"/>
-<area shape="poly" title=" " alt="" coords="309,421,498,722,494,725,305,424"/>
-<area shape="poly" title=" " alt="" coords="595,329,666,309,667,315,596,334"/>
-<area shape="poly" title=" " alt="" coords="592,329,613,317,628,302,636,286,645,269,661,253,669,247,672,252,664,257,649,272,641,288,632,305,616,321,595,334"/>
-<area shape="poly" title=" " alt="" coords="599,350,647,350,647,355,599,355"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="1146,1413,1290,1438"/>
-<area shape="poly" title=" " alt="" coords="583,771,647,782,719,784,756,780,791,771,824,756,853,734,871,714,883,693,890,671,892,649,887,603,875,556,863,509,858,463,861,440,868,418,881,396,901,376,925,357,949,344,973,336,997,333,1021,336,1045,344,1069,357,1093,376,1101,392,1110,424,1128,528,1165,839,1198,1173,1217,1397,1212,1398,1192,1174,1160,839,1122,529,1104,425,1096,394,1089,379,1066,362,1043,349,1020,341,997,339,974,341,951,349,928,362,904,380,886,400,873,420,866,441,863,463,868,508,880,555,892,602,898,649,895,672,888,695,875,717,856,738,826,760,793,776,757,785,719,789,646,787,582,776"/>
-<area shape="poly" title=" " alt="" coords="583,768,616,788,635,814,641,839,647,864,664,889,687,905,684,910,660,893,642,866,636,841,630,816,613,792,581,773"/>
-<area shape="poly" title=" " alt="" coords="1181,1414,1174,1404,1178,1394,1194,1388,1218,1386,1245,1389,1259,1396,1257,1400,1244,1394,1218,1391,1195,1394,1182,1398,1179,1404,1186,1411"/>
-<area shape="poly" title=" " alt="" coords="819,937,840,947,857,961,872,983,882,1004,891,1047,888,1088,880,1129,872,1169,870,1209,879,1249,889,1269,905,1289,926,1308,946,1319,967,1323,989,1325,1037,1325,1063,1329,1092,1339,1146,1369,1190,1401,1187,1405,1143,1374,1090,1344,1062,1334,1036,1330,989,1330,966,1329,944,1324,923,1313,901,1293,885,1272,874,1251,864,1210,867,1168,874,1128,883,1087,885,1047,877,1006,867,986,853,965,837,951,817,942"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a56df5353038c000c74a9c1875a989460" title=" " alt="" coords="940,1377,1054,1418"/>
-<area shape="poly" title=" " alt="" coords="819,937,840,946,857,961,874,986,886,1009,897,1056,896,1100,888,1145,879,1189,876,1235,882,1283,891,1308,905,1334,920,1352,938,1367,935,1371,916,1355,900,1336,886,1310,877,1284,870,1235,874,1189,883,1144,890,1100,891,1056,881,1011,869,988,853,965,837,951,817,942"/>
-<area shape="poly" title=" " alt="" coords="1054,1402,1131,1412,1130,1417,1054,1407"/>
-<area shape="poly" title=" " alt="" coords="955,1377,953,1367,960,1358,975,1353,997,1351,1021,1353,1035,1359,1033,1364,1019,1358,997,1356,976,1358,963,1363,958,1369,960,1376"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#aefec5a38617d857c79158986bf31e35d" title=" " alt="" coords="908,1567,1086,1607"/>
-<area shape="poly" title=" " alt="" coords="530,1705,551,1674,581,1639,618,1605,661,1579,719,1562,779,1555,838,1556,893,1562,892,1567,838,1561,779,1561,720,1567,663,1584,621,1609,585,1643,555,1678,534,1708"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#aaa37231fc8a56358e0bc48341ac002f5" title=" " alt="" coords="903,1901,1090,1942"/>
-<area shape="poly" title=" " alt="" coords="532,1747,552,1781,581,1823,618,1863,664,1895,718,1916,776,1928,833,1933,888,1932,888,1937,833,1938,775,1933,716,1921,661,1900,615,1867,577,1826,547,1784,527,1749"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a46521976f18192481eaa49d00afbfa09" title=" " alt="" coords="688,1845,829,1886"/>
-<area shape="poly" title=" " alt="" coords="556,1745,710,1835,707,1840,554,1750"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#afba959689955746f1dace179d157d7a0" title=" " alt="" coords="927,1757,1067,1798"/>
-<area shape="poly" title=" " alt="" coords="586,1741,663,1756,793,1769,911,1774,911,1779,793,1774,662,1762,585,1747"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a5cbe7813276c076317aed409972b8710" title=" " alt="" coords="691,1617,826,1658"/>
-<area shape="poly" title=" " alt="" coords="571,1704,661,1669,682,1661,684,1666,663,1673,573,1709"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a621f2ea14f24c20ec76f4a34f079236c" title=" " alt="" coords="690,1707,827,1747"/>
-<area shape="poly" title=" " alt="" coords="585,1724,674,1724,674,1730,585,1730"/>
-<area shape="poly" title=" " alt="" coords="1029,1564,1089,1522,1187,1446,1190,1451,1093,1526,1032,1568"/>
-<area shape="poly" title=" " alt="" coords="955,1567,953,1557,960,1548,975,1542,997,1540,1021,1542,1035,1549,1033,1554,1019,1548,997,1545,976,1547,963,1552,958,1558,960,1565"/>
-<area shape="poly" title=" " alt="" coords="955,1901,953,1891,960,1882,975,1877,997,1875,1021,1877,1035,1883,1033,1888,1019,1882,997,1880,976,1882,963,1887,958,1893,960,1900"/>
-<area shape="poly" title=" " alt="" coords="829,1860,900,1854,977,1844,1045,1828,1071,1819,1089,1808,1126,1769,1154,1723,1176,1674,1192,1623,1209,1526,1214,1454,1219,1454,1214,1527,1197,1624,1181,1676,1159,1726,1130,1772,1093,1812,1073,1824,1047,1834,978,1849,901,1859,829,1865"/>
-<area shape="poly" title=" " alt="" coords="830,1880,893,1895,892,1900,829,1885"/>
-<area shape="poly" title=" " alt="" coords="714,1845,711,1835,719,1826,735,1821,759,1819,784,1821,799,1827,797,1832,783,1826,758,1824,736,1826,722,1831,717,1837,719,1844"/>
-<area shape="poly" title=" " alt="" coords="1037,1755,1064,1736,1089,1712,1134,1645,1168,1573,1192,1505,1208,1453,1213,1455,1197,1507,1173,1575,1138,1648,1093,1715,1068,1740,1040,1759"/>
-<area shape="poly" title=" " alt="" coords="955,1757,953,1747,960,1738,975,1733,997,1731,1021,1733,1035,1739,1033,1744,1019,1738,997,1736,976,1738,963,1743,958,1749,960,1756"/>
-<area shape="poly" title=" " alt="" coords="826,1648,886,1654,954,1654,1024,1643,1058,1632,1090,1617,1112,1601,1132,1582,1165,1537,1190,1491,1206,1452,1210,1454,1195,1494,1170,1540,1136,1585,1116,1605,1092,1621,1060,1637,1026,1648,954,1659,885,1659,825,1653"/>
-<area shape="poly" title=" " alt="" coords="826,1621,892,1606,894,1612,827,1626"/>
-<area shape="poly" title=" " alt="" coords="714,1617,711,1607,719,1598,735,1593,759,1591,784,1593,799,1599,797,1604,783,1598,758,1596,736,1598,722,1603,717,1609,719,1616"/>
-<area shape="poly" title=" " alt="" coords="827,1718,975,1697,1044,1681,1070,1671,1089,1661,1114,1639,1136,1614,1170,1556,1194,1500,1208,1453,1213,1455,1199,1501,1175,1559,1140,1617,1118,1643,1093,1665,1073,1676,1045,1686,976,1703,828,1723"/>
-<area shape="poly" title=" " alt="" coords="714,1707,711,1697,719,1688,735,1682,759,1680,784,1682,799,1689,797,1694,783,1688,758,1685,736,1687,722,1692,717,1698,719,1705"/>
-<area shape="poly" title=" " alt="" coords="348,1066,376,1085,389,1101,397,1117,403,1148,408,1179,424,1212,478,1281,527,1329,585,1366,663,1406,724,1433,776,1452,824,1465,871,1471,917,1473,968,1470,1091,1456,1162,1441,1163,1446,1091,1462,968,1476,917,1478,870,1477,823,1470,775,1457,722,1438,661,1411,582,1371,524,1333,474,1285,420,1215,403,1180,398,1149,392,1119,384,1104,372,1089,345,1071"/>
-<area shape="poly" title=" " alt="" coords="263,1043,256,1034,260,1024,274,1018,297,1016,323,1018,336,1025,333,1030,321,1023,297,1021,275,1023,264,1028,261,1033,267,1040"/>
-<area shape="rect" href="namespacepesieve.html#a4c7e67a288c6e0581c8848b5649b0223" title=" " alt="" coords="440,1072,596,1113"/>
-<area shape="poly" title=" " alt="" coords="375,1065,425,1074,424,1079,374,1071"/>
-<area shape="rect" href="namespacepesieve.html#ab939d4edad1446e418ec8fb4d33cb137" title=" " alt="" coords="450,1161,586,1202"/>
-<area shape="poly" title=" " alt="" coords="337,1066,375,1085,400,1103,424,1122,469,1151,466,1155,420,1126,397,1107,373,1089,334,1071"/>
-<area shape="poly" title=" " alt="" coords="354,1039,442,1018,443,1023,355,1044"/>
-<area shape="poly" title=" " alt="" coords="592,1111,616,1123,666,1163,703,1204,731,1246,755,1287,780,1326,809,1364,849,1397,904,1427,934,1438,966,1445,1031,1450,1093,1447,1148,1439,1149,1445,1094,1453,1030,1456,965,1450,932,1443,902,1432,846,1402,805,1367,775,1329,751,1289,727,1248,699,1207,663,1167,613,1128,589,1115"/>
-<area shape="poly" title=" " alt="" coords="476,1072,474,1062,481,1053,496,1047,518,1045,542,1048,556,1054,554,1059,541,1053,518,1051,497,1053,484,1057,480,1063,482,1071"/>
-<area shape="poly" title=" " alt="" coords="476,1161,474,1151,481,1142,496,1137,518,1135,542,1137,556,1143,554,1148,541,1142,518,1140,497,1142,484,1147,480,1153,482,1160"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a82da7cc24acb689091ab6d677877d389" title=" " alt="" coords="702,999,815,1039"/>
-<area shape="poly" title=" " alt="" coords="579,1004,686,1012,686,1017,579,1010"/>
-<area shape="poly" title=" " alt="" coords="714,999,711,989,719,980,735,974,759,972,784,974,799,981,797,986,783,980,758,977,736,979,722,984,717,990,719,997"/>
-<area shape="poly" title=" " alt="" coords="795,836,826,811,852,779,871,733,877,690,875,649,869,610,864,571,864,531,875,490,901,447,910,437,914,441,905,450,880,492,870,532,869,571,874,609,880,649,883,690,876,734,857,782,830,815,798,840"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#abe1a2529af80749e255f6edbf879c3b7" title=" " alt="" coords="913,839,1081,879"/>
-<area shape="poly" title=" " alt="" coords="843,856,897,856,897,862,843,862"/>
-<area shape="rect" href="classpesieve_1_1_pattern_matcher.html#aa9f9be8560dec7e92b87ec382eced7e5" title=" " alt="" coords="916,904,1078,945"/>
-<area shape="poly" title=" " alt="" coords="836,877,906,897,905,902,834,882"/>
-<area shape="rect" href="namespacepesieve.html#a524ac6f67849e07e19ece652e2d5dd4a" title=" " alt="" coords="919,993,1075,1018"/>
-<area shape="poly" title=" " alt="" coords="825,878,856,896,872,911,881,925,890,939,904,954,951,984,948,988,901,958,886,943,877,928,868,914,853,900,823,882"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a4e03a2c1c527e0f0b4063f8ac12ff22d" title=" " alt="" coords="928,1043,1066,1083"/>
-<area shape="poly" title=" " alt="" coords="832,878,857,896,870,913,877,931,881,964,885,997,892,1013,905,1029,916,1038,913,1042,901,1033,887,1016,880,999,876,965,872,932,865,916,853,900,829,882"/>
-<area shape="rect" href="namespacepesieve_1_1util.html#a015be6a0937814caf43586043817d922" title=" " alt="" coords="1139,476,1297,517"/>
-<area shape="poly" title=" " alt="" coords="779,836,817,792,836,764,852,735,864,699,867,666,861,603,859,574,863,545,876,517,901,490,928,472,958,461,990,454,1022,451,1087,456,1145,469,1144,474,1086,461,1022,457,990,459,960,466,931,477,904,494,880,520,868,547,865,574,866,603,872,666,869,700,857,737,841,767,821,795,783,840"/>
-<area shape="rect" href="classpesieve_1_1_pattern_matcher.html#a3eea8c3106af7207969fab70f2176844" title=" " alt="" coords="916,643,1078,683"/>
-<area shape="poly" title=" " alt="" coords="789,836,821,810,853,779,867,756,874,735,883,715,901,694,907,690,910,694,904,698,887,718,879,737,872,758,857,782,825,814,792,840"/>
-<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a2dd00994d97a975dbfbe3b5e6c743552" title=" " alt="" coords="903,708,1091,749"/>
-<area shape="poly" title=" " alt="" coords="784,836,837,798,901,759,916,753,918,757,904,764,840,802,788,840"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#a90626aea47ee92aebaf55cc7cf9f3b06" title=" " alt="" coords="913,773,1081,814"/>
-<area shape="poly" title=" " alt="" coords="834,836,905,816,906,821,836,841"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#a22777c54e387cc1718984fb3296a8b8e" title=" " alt="" coords="913,1239,1081,1279"/>
-<area shape="poly" title=" " alt="" coords="836,878,857,896,871,918,882,940,890,982,888,1023,880,1063,873,1103,871,1142,880,1183,890,1203,905,1224,907,1227,903,1230,901,1227,885,1206,875,1184,866,1143,868,1102,875,1062,883,1022,885,982,876,941,867,921,853,899,832,882"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#a5aaf559023b221cc16cb094b580c6824" title=" " alt="" coords="913,1108,1081,1149"/>
-<area shape="poly" title=" " alt="" coords="834,878,857,896,874,922,881,947,882,972,881,997,879,1021,881,1045,888,1069,905,1093,908,1096,904,1100,901,1097,883,1071,875,1046,874,1021,875,997,877,972,876,948,869,924,853,899,831,882"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#a2ef0c51dd3e22c63fda5473f5b329d42" title=" " alt="" coords="913,504,1081,545"/>
-<area shape="poly" title=" " alt="" coords="794,836,825,811,852,779,867,748,872,719,870,664,869,638,871,611,881,583,901,555,902,553,906,557,905,558,886,585,877,612,874,638,876,664,878,720,872,750,857,782,829,815,797,840"/>
-<area shape="rect" href="classpesieve_1_1_process_scanner.html#a2058c6be1e628a7a46a1a5dd989c49ad" title=" " alt="" coords="913,1173,1081,1214"/>
-<area shape="poly" title=" " alt="" coords="835,878,857,896,878,931,886,965,885,998,881,1030,876,1062,876,1094,884,1126,905,1159,907,1162,903,1165,901,1162,879,1128,871,1094,871,1062,875,1029,880,997,880,965,873,933,853,899,832,882"/>
-<area shape="rect" href="namespacepesieve.html#a15a9583f5de3d091bffbee68e712d8d6" title=" " alt="" coords="906,593,1088,618"/>
-<area shape="poly" title=" " alt="" coords="792,836,824,811,852,779,863,758,869,739,872,702,877,666,885,647,901,629,905,625,909,629,905,633,890,650,882,667,877,702,874,740,868,760,857,782,828,815,795,840"/>
-<area shape="poly" title=" " alt="" coords="960,994,953,984,957,974,972,968,997,966,1024,969,1038,976,1035,980,1022,974,997,971,973,974,961,978,958,984,964,991"/>
-<area shape="poly" title=" " alt="" coords="1068,1078,1093,1094,1123,1130,1148,1169,1169,1212,1185,1254,1206,1335,1217,1397,1211,1398,1201,1336,1180,1256,1164,1214,1144,1172,1119,1133,1089,1098,1065,1082"/>
-<area shape="poly" title=" " alt="" coords="1075,1147,1093,1160,1119,1187,1141,1217,1176,1283,1200,1347,1214,1397,1208,1398,1195,1348,1171,1285,1136,1220,1114,1190,1089,1164,1072,1151"/>
-<area shape="poly" title=" " alt="" coords="1081,543,1093,555,1113,585,1130,624,1159,724,1181,845,1197,976,1214,1228,1219,1397,1214,1398,1209,1228,1192,976,1176,846,1154,725,1125,626,1108,587,1089,558,1077,547"/>
-<area shape="poly" title=" " alt="" coords="1081,511,1123,506,1124,511,1082,516"/>
-<area shape="poly" title=" " alt="" coords="1073,1212,1093,1225,1133,1266,1166,1313,1192,1359,1209,1397,1204,1399,1187,1361,1162,1316,1129,1269,1089,1229,1070,1217"/>
-<area shape="poly" title=" " alt="" coords="960,594,953,584,957,574,972,568,997,566,1024,569,1038,576,1035,580,1022,574,997,571,973,574,961,578,958,584,964,591"/>
+<area shape="rect" title="The main action performed by PE&#45;sieve: scanning the process and dumping the detected material." alt="" coords="5,1208,173,1233"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#af8b2acc24bd5faa544a24638f6c5e6f3" title=" " alt="" coords="428,167,589,207"/>
+<area shape="poly" title=" " alt="" coords="89,1207,102,1066,128,836,147,712,168,596,192,497,218,425,258,358,298,312,346,274,411,229,438,212,440,217,413,233,350,278,302,316,262,361,223,427,197,498,173,597,152,713,134,837,107,1067,94,1207"/>
+<area shape="rect" href="classpesieve_1_1_error_report.html#a06b95632bb0f9d10bc61aa900e453c11" title=" " alt="" coords="224,2152,361,2193"/>
+<area shape="poly" title=" " alt="" coords="93,1233,100,1394,119,1662,136,1806,158,1941,187,2054,204,2098,223,2132,229,2140,225,2143,218,2135,199,2100,182,2055,153,1942,130,1807,114,1663,94,1394,88,1233"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a0f351bac9820a18270ad66673c363509" title=" " alt="" coords="424,856,592,881"/>
+<area shape="poly" title=" " alt="" coords="97,1206,138,1147,209,1061,253,1015,301,969,354,928,411,893,429,884,431,889,413,897,357,932,305,973,256,1019,213,1065,143,1150,101,1209"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#af2abd1f120baa9a7afad41c1bd809906" title=" " alt="" coords="428,907,589,947"/>
+<area shape="poly" title=" " alt="" coords="108,1205,410,991,464,954,467,958,414,996,111,1209"/>
+<area shape="rect" href="namespacepesieve.html#abbc56d07d9ca9ce478537f02e33e9c49" title=" " alt="" coords="221,462,364,488"/>
+<area shape="poly" title=" " alt="" coords="88,1207,95,1111,115,952,132,858,154,761,182,663,218,570,241,531,266,498,271,501,245,534,223,572,187,665,159,762,137,860,120,953,100,1112,94,1207"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038" title=" " alt="" coords="689,563,808,603"/>
+<area shape="poly" title=" " alt="" coords="90,1206,114,1104,137,1026,170,939,212,848,266,759,297,718,332,679,369,644,411,613,442,596,475,583,545,568,614,565,674,569,674,574,613,570,545,574,476,588,444,600,413,617,373,648,335,683,301,721,270,762,217,850,175,941,142,1028,119,1105,95,1208"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a7eca64fd4903e8fe4eebefd19e4a6614" title=" " alt="" coords="688,2363,809,2403"/>
+<area shape="poly" title=" " alt="" coords="94,1233,102,1322,123,1470,140,1556,162,1646,190,1736,223,1822,307,1997,347,2066,390,2126,439,2181,497,2234,568,2289,654,2347,675,2359,673,2364,651,2352,565,2293,494,2238,435,2185,386,2129,342,2069,302,2000,218,1824,185,1738,157,1647,135,1557,118,1471,97,1323,89,1234"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a02aab093c8043ed43505329b568eb4fe" title=" " alt="" coords="226,1200,359,1241"/>
+<area shape="poly" title=" " alt="" coords="173,1218,210,1218,210,1223,173,1223"/>
+<area shape="rect" href="namespacepesieve.html#ab1f1c03c718b6eb265187467d8d37cce" title=" " alt="" coords="432,2052,585,2077"/>
+<area shape="poly" title=" " alt="" coords="97,1233,145,1361,182,1452,223,1545,298,1693,376,1835,493,2037,488,2039,371,1838,293,1695,218,1547,177,1454,140,1363,92,1235"/>
+<area shape="rect" href="classpesieve_1_1_report_ex.html#a9e842b1e96f07f59f2939361f57c3e4f" title=" " alt="" coords="227,2217,358,2258"/>
+<area shape="poly" title=" " alt="" coords="93,1234,97,1407,103,1544,113,1697,130,1852,152,1998,167,2062,183,2119,202,2166,223,2203,224,2205,220,2208,218,2206,197,2169,178,2121,162,2063,147,1999,124,1853,108,1697,98,1544,92,1407,88,1234"/>
+<area shape="rect" href="classpesieve_1_1_process_scanner.html#aefb7a8283826f88d60ba428fa155c0d4" title="The main function of ProcessScanner, deploying the scan. Throws exceptions in case of a failure." alt="" coords="424,1693,592,1734"/>
+<area shape="poly" title=" " alt="" coords="104,1232,482,1680,478,1683,99,1235"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a7b36b5cf6979968d1c3d590b6875d89c" title=" " alt="" coords="654,267,843,307"/>
+<area shape="poly" title=" " alt="" coords="553,206,653,251,672,259,670,264,651,256,550,210"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#ac2ff334eed9cf844d5a3ae8bceeb1b77" title=" " alt="" coords="654,71,843,111"/>
+<area shape="poly" title=" " alt="" coords="554,164,651,122,671,115,672,120,653,127,556,169"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a0530341a87284f2c065bc14ecbdef41d" title=" " alt="" coords="668,332,829,373"/>
+<area shape="poly" title=" " alt="" coords="536,206,606,268,629,294,654,317,664,323,661,327,651,321,625,298,602,272,533,210"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#aae590d2a796c3e4e66785223a3cfdb48" title=" " alt="" coords="668,201,829,242"/>
+<area shape="poly" title=" " alt="" coords="590,196,653,205,652,210,589,201"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#a7b65203ee7892dbd738070c592be3932" title=" " alt="" coords="668,136,829,177"/>
+<area shape="poly" title=" " alt="" coords="589,174,652,166,653,171,590,179"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a0b2432a66696b4f9a82a3dafa50b56d6" title=" " alt="" coords="654,5,843,46"/>
+<area shape="poly" title=" " alt="" coords="526,164,579,111,614,82,651,57,662,50,665,55,654,61,617,87,583,115,530,168"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ab70a65a71b26bfc716cd82264216a210" title=" " alt="" coords="893,296,1054,337"/>
+<area shape="poly" title=" " alt="" coords="822,175,846,187,876,209,904,234,948,282,945,286,900,238,873,213,843,192,819,179"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a79abe45c817b882898d257ae476f8339" title=" " alt="" coords="676,1068,821,1109"/>
+<area shape="poly" title=" " alt="" coords="587,880,606,893,622,913,630,934,632,974,633,1014,640,1034,654,1053,665,1062,661,1066,650,1057,635,1036,628,1015,626,974,624,935,617,916,602,897,584,884"/>
+<area shape="rect" href="path__converter_8cpp.html#a0f553783bc5f07b958af49d79daffd5b" title=" " alt="" coords="694,929,803,954"/>
+<area shape="poly" title=" " alt="" coords="560,879,605,892,694,921,693,926,604,898,558,884"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#aef45bac1fce06bb27d1c8bdb41d0d84c" title=" " alt="" coords="680,701,817,742"/>
+<area shape="poly" title=" " alt="" coords="521,853,575,805,612,777,651,753,664,746,667,751,654,757,615,782,579,809,525,857"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a030a7f8a58a027763c9207b0ff815d26" title=" " alt="" coords="664,856,833,881"/>
+<area shape="poly" title=" " alt="" coords="593,866,648,866,648,871,593,871"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a2d19e21063f990f24ceea5c64d452cfc" title=" " alt="" coords="688,767,809,807"/>
+<area shape="poly" title=" " alt="" coords="547,852,651,816,673,809,675,814,653,822,549,857"/>
+<area shape="poly" title=" " alt="" coords="711,930,704,920,708,910,723,904,749,902,776,905,790,912,788,916,775,910,748,907,725,910,712,914,709,920,715,927"/>
+<area shape="poly" title=" " alt="" coords="706,701,704,691,711,682,726,677,749,675,773,677,787,683,785,688,771,682,748,680,727,682,714,687,709,693,711,700"/>
+<area shape="poly" title=" " alt="" coords="711,857,704,847,708,837,723,831,749,829,776,832,790,838,788,843,775,837,748,834,725,836,712,841,709,846,715,853"/>
+<area shape="poly" title=" " alt="" coords="297,461,354,331,387,262,410,224,423,214,426,218,414,227,392,264,359,333,302,463"/>
+<area shape="poly" title=" " alt="" coords="294,461,307,422,329,368,363,313,385,288,411,267,453,250,514,238,652,223,653,229,515,243,454,255,413,272,389,292,368,316,334,371,312,424,300,462"/>
+<area shape="poly" title=" " alt="" coords="365,476,482,478,622,477,752,468,805,459,844,447,876,428,905,402,949,348,953,352,909,406,879,432,846,452,806,465,753,473,622,483,482,484,365,481"/>
+<area shape="poly" title=" " alt="" coords="303,487,414,702,494,841,489,843,410,704,298,490"/>
+<area shape="poly" title=" " alt="" coords="296,488,298,558,312,666,326,726,347,786,376,842,414,892,417,895,414,899,410,895,372,845,342,788,321,727,307,667,293,559,291,488"/>
+<area shape="poly" title=" " alt="" coords="258,463,252,454,256,444,270,438,292,436,317,438,330,445,328,450,316,443,292,441,271,443,259,448,257,453,263,460"/>
+<area shape="rect" href="classpesieve_1_1_process_dump_report.html#acd254aea75b8454bda044b23dcc55d6e" title=" " alt="" coords="412,281,604,322"/>
+<area shape="poly" title=" " alt="" coords="299,460,342,400,373,364,410,333,420,327,423,332,414,337,377,368,346,403,304,463"/>
+<area shape="rect" href="classpesieve_1_1_results_dumper.html#ad9a373207ae94158c9ae3dc5e44eaa6d" title=" " alt="" coords="428,347,589,387"/>
+<area shape="poly" title=" " alt="" coords="313,459,411,403,437,391,439,396,413,408,316,464"/>
+<area shape="rect" href="classpesieve_1_1_process_dump_report.html#ad0827416439dc6cc1a105a938244e236" title=" " alt="" coords="652,397,845,438"/>
+<area shape="poly" title=" " alt="" coords="364,461,412,454,636,427,637,432,412,459,365,466"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7" title=" " alt="" coords="444,512,572,553"/>
+<area shape="poly" title=" " alt="" coords="344,486,430,509,429,514,343,491"/>
+<area shape="rect" href="namespacepesieve.html#af59b26bb97f87410ca8e7601023aea3d" title=" " alt="" coords="438,651,578,691"/>
+<area shape="poly" title=" " alt="" coords="310,487,475,638,471,642,307,490"/>
+<area shape="poly" title=" " alt="" coords="570,344,670,310,671,315,572,349"/>
+<area shape="poly" title=" " alt="" coords="589,359,652,356,652,361,589,365"/>
+<area shape="poly" title=" " alt="" coords="590,381,638,392,637,397,589,387"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="901,1285,1046,1310"/>
+<area shape="poly" title=" " alt="" coords="571,512,635,502,709,499,746,504,782,513,816,527,846,549,866,572,884,604,913,686,935,788,951,900,962,1013,969,1118,974,1269,969,1269,964,1118,957,1013,946,901,930,789,908,688,879,606,862,575,843,553,813,532,780,518,745,509,708,505,636,507,572,518"/>
+<area shape="poly" title=" " alt="" coords="573,543,675,565,674,570,571,548"/>
+<area shape="poly" title=" " alt="" coords="936,1286,929,1276,933,1266,948,1260,973,1258,1001,1261,1015,1268,1012,1272,999,1266,973,1263,950,1266,937,1270,934,1276,940,1283"/>
+<area shape="poly" title=" " alt="" coords="809,594,829,605,847,620,862,643,876,673,901,749,922,841,938,940,962,1134,973,1269,968,1269,956,1134,933,941,916,842,896,750,871,675,857,646,843,623,826,609,807,599"/>
+<area shape="poly" title=" " alt="" coords="565,648,629,631,703,623,741,624,779,630,814,643,846,664,864,682,880,708,906,776,928,861,944,954,965,1138,973,1269,968,1269,960,1138,939,955,923,862,901,778,875,711,860,686,843,668,812,648,778,635,741,629,703,628,630,636,567,653"/>
+<area shape="poly" title=" " alt="" coords="467,651,465,641,472,632,486,626,508,624,532,626,545,633,543,637,530,632,508,629,488,631,475,636,471,642,473,649"/>
+<area shape="poly" title=" " alt="" coords="528,690,569,756,591,798,607,842,614,885,618,948,619,1128,611,1606,608,1856,612,2080,618,2174,626,2252,639,2311,654,2348,676,2366,672,2370,650,2351,633,2313,621,2253,612,2175,607,2080,603,1856,605,1606,614,1128,612,949,608,885,602,844,586,800,565,758,523,693"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a82da7cc24acb689091ab6d677877d389" title=" " alt="" coords="917,2363,1030,2403"/>
+<area shape="poly" title=" " alt="" coords="809,2380,901,2380,901,2386,809,2386"/>
+<area shape="poly" title=" " alt="" coords="931,2363,929,2353,936,2344,951,2338,973,2336,998,2338,1012,2345,1010,2350,996,2344,973,2341,952,2343,939,2348,934,2354,936,2361"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#aefec5a38617d857c79158986bf31e35d" title=" " alt="" coords="660,1359,837,1399"/>
+<area shape="poly" title=" " alt="" coords="304,1240,319,1274,342,1314,373,1353,392,1370,413,1383,442,1396,473,1404,537,1411,600,1409,657,1400,658,1406,600,1414,537,1417,472,1409,441,1401,411,1388,389,1374,369,1357,337,1317,314,1276,299,1242"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#aaa37231fc8a56358e0bc48341ac002f5" title=" " alt="" coords="655,1003,842,1043"/>
+<area shape="poly" title=" " alt="" coords="301,1198,351,1103,382,1056,411,1027,466,1005,525,994,584,993,640,997,639,1003,584,998,526,1000,467,1010,413,1032,386,1060,356,1106,306,1201"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a46521976f18192481eaa49d00afbfa09" title=" " alt="" coords="438,1065,578,1106"/>
+<area shape="poly" title=" " alt="" coords="311,1198,355,1157,411,1117,422,1110,425,1115,413,1121,358,1161,315,1201"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#afba959689955746f1dace179d157d7a0" title=" " alt="" coords="438,1155,578,1195"/>
+<area shape="poly" title=" " alt="" coords="359,1204,423,1190,424,1195,360,1209"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a5cbe7813276c076317aed409972b8710" title=" " alt="" coords="441,1333,575,1374"/>
+<area shape="poly" title=" " alt="" coords="327,1239,413,1294,461,1323,458,1327,411,1299,324,1243"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a621f2ea14f24c20ec76f4a34f079236c" title=" " alt="" coords="440,1244,577,1285"/>
+<area shape="poly" title=" " alt="" coords="360,1231,425,1245,424,1250,359,1237"/>
+<area shape="poly" title=" " alt="" coords="806,1356,920,1314,922,1319,808,1361"/>
+<area shape="poly" title=" " alt="" coords="706,1359,704,1349,711,1340,726,1334,749,1332,773,1334,787,1341,785,1346,771,1340,748,1337,727,1339,714,1344,709,1350,711,1357"/>
+<area shape="poly" title=" " alt="" coords="706,1003,704,993,711,984,726,978,749,976,773,978,787,985,785,990,771,984,748,981,727,983,714,988,709,994,711,1001"/>
+<area shape="poly" title=" " alt="" coords="571,1104,605,1116,728,1158,780,1179,846,1210,899,1241,944,1273,941,1277,896,1246,843,1215,778,1183,726,1163,603,1122,569,1109"/>
+<area shape="poly" title=" " alt="" coords="578,1065,652,1045,654,1050,580,1070"/>
+<area shape="poly" title=" " alt="" coords="467,1065,465,1055,472,1046,486,1041,508,1039,532,1041,545,1047,543,1052,530,1046,508,1044,488,1046,475,1051,471,1057,473,1064"/>
+<area shape="poly" title=" " alt="" coords="579,1187,704,1215,845,1252,921,1277,920,1282,844,1258,702,1221,578,1192"/>
+<area shape="poly" title=" " alt="" coords="467,1155,465,1145,472,1136,486,1130,508,1128,532,1130,545,1137,543,1141,530,1136,508,1133,488,1135,475,1140,471,1146,473,1153"/>
+<area shape="poly" title=" " alt="" coords="575,1335,652,1320,774,1307,885,1299,886,1304,774,1312,653,1326,576,1340"/>
+<area shape="poly" title=" " alt="" coords="576,1358,645,1365,644,1371,575,1363"/>
+<area shape="poly" title=" " alt="" coords="467,1333,465,1323,472,1314,486,1309,508,1307,532,1309,545,1315,543,1320,530,1314,508,1312,488,1314,475,1319,471,1325,473,1332"/>
+<area shape="poly" title=" " alt="" coords="577,1263,702,1267,845,1276,886,1281,886,1286,844,1282,701,1272,577,1268"/>
+<area shape="poly" title=" " alt="" coords="467,1244,465,1234,472,1225,486,1219,508,1217,532,1220,545,1226,543,1231,530,1225,508,1223,488,1225,475,1229,471,1235,473,1243"/>
+<area shape="poly" title=" " alt="" coords="561,2075,634,2092,718,2105,794,2109,823,2104,843,2094,864,2071,882,2038,898,1997,913,1950,935,1841,951,1721,961,1600,966,1487,969,1326,975,1326,972,1487,966,1600,956,1722,940,1842,918,1952,904,1999,887,2040,868,2074,846,2098,825,2109,795,2114,718,2111,633,2097,560,2080"/>
+<area shape="poly" title=" " alt="" coords="580,2076,606,2094,627,2127,636,2160,636,2192,631,2223,627,2254,627,2285,634,2316,654,2348,676,2365,673,2369,650,2351,629,2318,621,2286,621,2254,626,2222,630,2191,630,2160,622,2130,602,2098,577,2080"/>
+<area shape="poly" title=" " alt="" coords="472,2053,465,2043,469,2033,484,2027,508,2025,535,2028,548,2034,546,2039,533,2033,508,2030,485,2032,473,2037,470,2042,476,2049"/>
+<area shape="rect" href="namespacepesieve.html#a4c7e67a288c6e0581c8848b5649b0223" title=" " alt="" coords="670,2044,827,2085"/>
+<area shape="poly" title=" " alt="" coords="585,2062,655,2062,655,2067,585,2067"/>
+<area shape="rect" href="namespacepesieve.html#ab939d4edad1446e418ec8fb4d33cb137" title=" " alt="" coords="681,2297,816,2338"/>
+<area shape="poly" title=" " alt="" coords="577,2075,606,2094,622,2115,630,2134,634,2173,636,2212,642,2232,654,2253,671,2272,691,2287,688,2291,668,2275,650,2257,637,2234,631,2213,628,2174,625,2136,617,2117,603,2098,575,2080"/>
+<area shape="poly" title=" " alt="" coords="800,2041,823,2026,842,2005,870,1949,894,1868,914,1772,931,1667,955,1466,967,1326,973,1326,960,1466,936,1668,919,1773,899,1870,875,1951,847,2009,827,2030,803,2046"/>
+<area shape="poly" title=" " alt="" coords="706,2044,704,2034,711,2025,726,2019,749,2017,773,2020,787,2026,785,2031,771,2025,748,2023,727,2025,714,2029,709,2035,711,2043"/>
+<area shape="poly" title=" " alt="" coords="706,2297,704,2287,711,2278,726,2273,749,2271,773,2273,787,2279,785,2284,771,2278,748,2276,727,2278,714,2283,709,2289,711,2296"/>
+<area shape="poly" title=" " alt="" coords="514,1692,650,1322,730,1122,735,1124,655,1324,519,1694"/>
+<area shape="rect" href="classpesieve_1_1_process_scanner.html#abe1a2529af80749e255f6edbf879c3b7" title=" " alt="" coords="664,1955,833,1995"/>
+<area shape="poly" title=" " alt="" coords="520,1734,538,1776,566,1832,605,1890,628,1916,654,1940,661,1945,658,1949,651,1944,625,1920,601,1893,562,1835,533,1779,515,1736"/>
+<area shape="rect" href="classpesieve_1_1_pattern_matcher.html#aa9f9be8560dec7e92b87ec382eced7e5" title=" " alt="" coords="668,1424,829,1465"/>
+<area shape="poly" title=" " alt="" coords="514,1692,532,1647,560,1589,600,1527,624,1499,651,1474,655,1471,659,1475,654,1478,628,1503,604,1531,565,1591,536,1649,519,1694"/>
+<area shape="rect" href="namespacepesieve.html#a524ac6f67849e07e19ece652e2d5dd4a" title=" " alt="" coords="670,1513,827,1538"/>
+<area shape="poly" title=" " alt="" coords="520,1692,571,1621,608,1582,651,1549,663,1542,665,1547,654,1553,611,1586,575,1625,524,1695"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a4e03a2c1c527e0f0b4063f8ac12ff22d" title=" " alt="" coords="679,1693,818,1734"/>
+<area shape="poly" title=" " alt="" coords="593,1711,664,1711,664,1716,593,1716"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a015be6a0937814caf43586043817d922" title=" " alt="" coords="894,2188,1052,2229"/>
+<area shape="poly" title=" " alt="" coords="519,1734,558,1852,607,2014,613,2046,615,2074,614,2125,615,2147,621,2168,633,2189,654,2209,681,2226,710,2237,742,2244,774,2247,838,2242,896,2231,897,2236,839,2248,774,2252,741,2249,709,2242,678,2231,651,2213,629,2192,616,2170,610,2148,608,2125,609,2074,608,2046,602,2016,553,1854,514,1735"/>
+<area shape="rect" href="classpesieve_1_1_pattern_matcher.html#a3eea8c3106af7207969fab70f2176844" title=" " alt="" coords="668,1759,829,1799"/>
+<area shape="poly" title=" " alt="" coords="586,1732,657,1751,656,1757,585,1737"/>
+<area shape="rect" href="classpesieve_1_1_process_scan_report.html#a2dd00994d97a975dbfbe3b5e6c743552" title=" " alt="" coords="654,1824,843,1865"/>
+<area shape="poly" title=" " alt="" coords="537,1732,590,1770,654,1809,668,1815,665,1820,651,1813,587,1775,534,1737"/>
+<area shape="rect" href="classpesieve_1_1_process_scanner.html#a90626aea47ee92aebaf55cc7cf9f3b06" title=" " alt="" coords="664,1889,833,1930"/>
+<area shape="poly" title=" " alt="" coords="524,1733,576,1802,612,1840,654,1874,663,1880,660,1884,651,1879,609,1844,572,1805,520,1736"/>
+<area shape="rect" href="classpesieve_1_1_process_scanner.html#a22777c54e387cc1718984fb3296a8b8e" title=" " alt="" coords="664,1628,833,1669"/>
+<area shape="poly" title=" " alt="" coords="585,1690,656,1671,657,1676,586,1695"/>
+<area shape="rect" href="classpesieve_1_1_process_scanner.html#a5aaf559023b221cc16cb094b580c6824" title=" " alt="" coords="664,1563,833,1603"/>
+<area shape="poly" title=" " alt="" coords="534,1691,587,1653,651,1614,665,1607,668,1612,654,1619,590,1657,537,1695"/>
+<area shape="rect" href="classpesieve_1_1_process_scanner.html#a2ef0c51dd3e22c63fda5473f5b329d42" title=" " alt="" coords="664,2159,833,2199"/>
+<area shape="poly" title=" " alt="" coords="516,1734,531,1799,558,1891,599,1996,625,2047,654,2095,679,2123,706,2147,702,2151,675,2127,650,2098,620,2049,594,1998,553,1893,526,1800,511,1735"/>
+<area shape="poly" title=" " alt="" coords="711,1514,704,1504,708,1494,723,1488,749,1486,776,1489,790,1496,788,1500,775,1494,748,1491,725,1494,712,1498,709,1504,715,1511"/>
+<area shape="poly" title=" " alt="" coords="817,1696,843,1678,876,1637,904,1591,925,1541,941,1491,961,1396,968,1326,973,1327,966,1397,946,1492,930,1543,908,1593,881,1640,846,1682,820,1701"/>
+<area shape="poly" title=" " alt="" coords="827,1560,843,1549,868,1524,890,1495,924,1433,948,1373,963,1325,968,1326,954,1375,929,1436,894,1498,872,1527,846,1553,830,1564"/>
+<area shape="poly" title=" " alt="" coords="822,2156,843,2139,861,2110,877,2072,905,1976,926,1860,943,1733,962,1491,969,1326,974,1326,967,1491,948,1734,932,1860,910,1977,882,2074,865,2112,847,2142,826,2160"/>
+<area shape="poly" title=" " alt="" coords="834,2187,879,2193,878,2199,833,2193"/>
 </map>
 </div>
 
