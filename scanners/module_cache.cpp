@@ -20,7 +20,9 @@ BYTE* pesieve::ModulesCache::loadCached(LPSTR szModName, size_t& module_size)
 		size_t currCntr = usageBeforeCounter[szModName]++;
 		const size_t cachedModulesCntr = cachedModules.size();
 		const bool is_cache_available = isCacheAvailable(raw_size);
-		if (currCntr >= MinUsageCntr && is_cache_available) {
+		// Another scan may have filled this entry while we read the file.
+		if (currCntr >= MinUsageCntr && is_cache_available
+			&& cachedModules.find(szModName) == cachedModules.end()) {
 			bool is_cached = false;
 			CachedModule* mod_cache = new(std::nothrow) CachedModule(raw_buf, raw_size);
 			if (mod_cache) {
