@@ -72,5 +72,6 @@ var searchData=
   ['currarea_69',['currArea',['../classpesieve_1_1_area_multi_stats.html#a48c41baba037ab57bcdc92c1428dee5f',1,'pesieve::AreaMultiStats']]],
   ['custom_5fbuffer_2eh_70',['custom_buffer.h',['../custom__buffer_8h.html',1,'']]],
   ['custom_5fmatched_71',['custom_matched',['../classpesieve_1_1_working_set_scan_report.html#a69078211811766e7b0301c8c99417af4',1,'pesieve::WorkingSetScanReport']]],
-  ['custom_5fmutex_2eh_72',['custom_mutex.h',['../custom__mutex_8h.html',1,'']]]
+  ['custom_5fmutex_2eh_72',['custom_mutex.h',['../custom__mutex_8h.html',1,'']]],
+  ['custommatcher_73',['customMatcher',['../classpesieve_1_1_process_scan_report.html#a29e425572a2141358cc490bbda5c010a',1,'pesieve::ProcessScanReport']]]
 ];
