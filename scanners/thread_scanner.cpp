@@ -506,18 +506,22 @@ std::string pesieve::ThreadScanner::resolveLowLevelFuncName(IN const ULONGLONG a
 				// it is not a low-level export
 				continue;
 			}
-			expName = exp.nameToString();
-			_displacement = disp;
+			const std::string currName = exp.nameToString();
 			// give preference to the functions naming syscalls:
-			if (SyscallTable::isSyscallFunc(expName)) {
+			if (SyscallTable::isSyscallFunc(currName)) {
 				if (displacement) {
-					(*displacement) = _displacement;
+					(*displacement) = disp;
 				}
-				return expName;
+				return currName;
+			}
+			// otherwise, remember the nearest one:
+			if (expName.empty()) {
+				expName = currName;
+				_displacement = disp;
 			}
 		}
 	}
-	// otherwise, return any found
+	// otherwise, return the nearest found
 	if (displacement) {
 		(*displacement) = _displacement;
 	}
