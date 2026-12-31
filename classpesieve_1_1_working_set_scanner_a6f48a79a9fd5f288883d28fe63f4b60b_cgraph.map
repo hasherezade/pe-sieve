@@ -1,32 +1,38 @@
 <map id="pesieve::WorkingSetScanner::checkAreaContent" name="pesieve::WorkingSetScanner::checkAreaContent">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,235,193,275"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,267,193,307"/>
 <area shape="rect" id="Node000002" href="$classpesieve_1_1_area_stats_calculator.html#a5f85d093b7ddc31bb358a19917f6b4c2" title=" " alt="" coords="241,5,429,46"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,233,127,195,156,148,194,100,239,57,247,52,250,56,242,61,198,103,161,151,132,198,112,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,265,123,222,151,166,190,108,213,81,239,57,245,52,249,56,242,61,217,85,194,111,156,169,128,224,110,267"/>
 <area shape="rect" id="Node000003" href="$namespacepesieve_1_1stats.html#a5bcaa2755988f61e3122f880a121addf" title=" " alt="" coords="260,71,410,111"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,232,168,178,202,148,239,122,250,116,253,121,242,127,205,153,171,182,120,236"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,265,161,196,198,156,239,122,248,116,251,121,242,126,201,160,165,199,115,268"/>
 <area shape="rect" id="Node000004" href="$classpesieve_1_1_pattern_matcher.html#aae3d9ba7483a3676ee3e93796c190620" title=" " alt="" coords="254,136,416,177"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="141,232,240,187,258,180,260,185,242,192,143,237"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="124,264,176,226,239,187,254,181,256,185,242,192,179,230,128,268"/>
 <area shape="rect" id="Node000005" href="$classpesieve_1_1_pattern_matcher.html#a5e48864847527d7d3b289fa3ddcf4aa6" title=" " alt="" coords="254,267,416,307"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="194,265,239,271,239,277,193,270"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="193,284,239,284,239,290,193,290"/>
 <area shape="rect" id="Node000007" href="$structpesieve_1_1_rule_matchers_set.html#a6c5274e732315ee5b0f7dd92ff6390e4" title=" " alt="" coords="249,201,421,242"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="193,239,233,233,234,239,194,244"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="174,264,243,244,245,249,175,269"/>
 <area shape="rect" id="Node000011" href="$namespacepesieve.html#aee245dc4878b8329cc82d3e93ce843e1" title=" " alt="" coords="266,356,404,381"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="144,273,294,346,291,351,142,278"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="161,305,282,347,280,352,160,310"/>
 <area shape="rect" id="Node000012" href="$namespacepesieve_1_1util.html#ab5a500e51ff539294a3c71f6b95aa65b" title=" " alt="" coords="248,470,422,496"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="111,275,130,314,158,363,196,413,242,456,251,461,248,465,239,460,192,417,154,366,125,316,106,277"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="114,306,134,340,163,380,200,421,242,455,252,461,250,466,239,460,196,425,159,383,130,342,109,309"/>
 <area shape="rect" id="Node000014" href="$classpesieve_1_1_pattern_matcher.html#afa900e521f8021190efd3cd7840c051f" title=" " alt="" coords="254,405,416,446"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="118,274,170,332,204,364,242,391,250,396,247,400,239,396,201,368,166,336,114,278"/>
-<area shape="rect" id="Node000006" href="$classpesieve_1_1_pattern_matcher.html#a7f0e2b9355ae41078d9d63b76d06857e" title=" " alt="" coords="477,324,638,365"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="416,305,463,317,461,322,415,310"/>
-<area shape="rect" id="Node000008" href="$namespacepesieve.html#ac299ba917fb6598dc9de71516cf71c84" title="The string with the basic information about the scanner." alt="" coords="511,181,604,206"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="421,208,496,199,497,204,422,213"/>
-<area shape="rect" id="Node000009" href="$classpesieve_1_1_rule_matcher.html#a14f2cd3fb316465b0f5f9d770312aaeb" title=" " alt="" coords="485,231,630,271"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="422,230,470,237,469,242,421,236"/>
-<area shape="rect" id="Node000010" href="$classpesieve_1_1_rule_matcher.html#a4aacd8084bb3208f47ff4a06f49c8802" title=" " alt="" coords="686,231,832,271"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="631,248,671,248,671,254,631,254"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="125,306,177,348,242,391,252,396,250,401,239,396,173,353,121,310"/>
+<area shape="rect" id="Node000015" href="$namespacepesieve.html#a2c327aea28006620f4b89200bcf5e3ff" title=" " alt="" coords="261,544,408,569"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="111,307,131,347,159,400,197,456,242,506,285,534,282,539,239,510,193,459,155,403,126,350,107,309"/>
+<area shape="rect" id="Node000006" href="$classpesieve_1_1_pattern_matcher.html#a7f0e2b9355ae41078d9d63b76d06857e" title=" " alt="" coords="477,320,638,361"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="416,304,463,315,461,320,415,309"/>
+<area shape="rect" id="Node000008" href="$namespacepesieve.html#ac299ba917fb6598dc9de71516cf71c84" title="The string with the basic information about the scanner." alt="" coords="511,238,604,264"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="422,230,497,240,496,246,421,236"/>
+<area shape="rect" id="Node000009" href="$classpesieve_1_1_rule_matcher.html#a14f2cd3fb316465b0f5f9d770312aaeb" title=" " alt="" coords="485,173,630,214"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="421,208,469,202,470,207,422,213"/>
+<area shape="rect" id="Node000010" href="$classpesieve_1_1_rule_matcher.html#a4aacd8084bb3208f47ff4a06f49c8802" title=" " alt="" coords="686,173,832,214"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="631,191,671,191,671,196,631,196"/>
 <area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="298,357,291,347,295,337,310,331,335,329,362,332,376,338,374,343,361,337,335,334,311,336,299,341,296,346,302,353"/>
 <area shape="rect" id="Node000013" href="$namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="486,470,630,496"/>
 <area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="423,480,470,480,470,486,423,486"/>
 <area shape="poly" id="edge14_Node000013_Node000013" title=" " alt="" coords="524,471,517,462,521,452,535,446,558,444,582,446,595,453,592,458,581,451,558,449,536,451,525,456,523,461,528,468"/>
-<area shape="poly" id="edge16_Node000014_Node000006" title=" " alt="" coords="397,402,428,391,489,368,491,373,430,396,399,407"/>
+<area shape="poly" id="edge16_Node000014_Node000006" title=" " alt="" coords="398,402,428,391,494,365,496,369,430,396,400,407"/>
+<area shape="poly" id="edge20_Node000015_Node000015" title=" " alt="" coords="298,545,291,535,295,525,310,519,335,517,362,520,376,526,374,531,361,525,335,522,311,524,299,529,296,534,302,541"/>
+<area shape="rect" id="Node000016" href="$namespacepesieve.html#a524ac6f67849e07e19ece652e2d5dd4a" title=" " alt="" coords="480,544,636,569"/>
+<area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="409,554,464,554,464,559,409,559"/>
+<area shape="poly" id="edge19_Node000016_Node000016" title=" " alt="" coords="524,545,517,535,521,525,535,519,558,517,582,520,595,526,592,531,581,525,558,522,536,524,525,529,523,534,528,542"/>
 </map>

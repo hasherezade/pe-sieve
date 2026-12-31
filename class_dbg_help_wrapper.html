@@ -112,12 +112,58 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:adec76bc9ffb0afc56e12b604e2ec6e24" id="r_adec76bc9ffb0afc56e12b604e2ec6e24"><td class="memItemLeft">static <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#adec76bc9ffb0afc56e12b604e2ec6e24">RunStackWalk64</a> (_In_ DWORD MachineType, _In_ HANDLE hProcess, _In_ HANDLE hThread, _Inout_ LPSTACKFRAME64 StackFrame, _Inout_ PVOID ContextRecord, _In_opt_ PREAD_PROCESS_MEMORY_ROUTINE64 ReadMemoryRoutine, _In_opt_ PFUNCTION_TABLE_ACCESS_ROUTINE64 FunctionTableAccessRoutine, _In_opt_ PGET_MODULE_BASE_ROUTINE64 GetModuleBaseRoutine, _In_opt_ PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress)</td></tr>
 <tr class="memitem:a084a801d412dc49cf179f0700d40f008" id="r_a084a801d412dc49cf179f0700d40f008"><td class="memItemLeft">static <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a084a801d412dc49cf179f0700d40f008">FromAddress</a> (HANDLE hProcess, DWORD64 address, PSYMBOL_INFO symbol, DWORD64 *displacement)</td></tr>
 <tr class="memitem:a55b56ee94992881b988b4b2d9523b4f8" id="r_a55b56ee94992881b988b4b2d9523b4f8"><td class="memItemLeft">static <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a55b56ee94992881b988b4b2d9523b4f8">GetModuleInfo</a> (HANDLE hProcess, DWORD64 address, IMAGEHLP_MODULE64 *moduleInfo)</td></tr>
+<tr class="memitem:a67b1bcb355a9a1c385b05936509edaec" id="r_a67b1bcb355a9a1c385b05936509edaec"><td class="memItemLeft">static <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a67b1bcb355a9a1c385b05936509edaec">CanWriteFullDump</a> ()</td></tr>
+<tr class="memitem:a059607abe1b22deab2651ccd6c5c656d" id="r_a059607abe1b22deab2651ccd6c5c656d"><td class="memItemLeft">static <a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a>&#160;</td><td class="memItemRight"><a class="el" href="#a059607abe1b22deab2651ccd6c5c656d">WriteFullDump</a> (HANDLE process, DWORD pid, HANDLE file)</td></tr>
 <tr class="memitem:a9cf128954bf3ce70fd36fda886481630" id="r_a9cf128954bf3ce70fd36fda886481630"><td class="memItemLeft">static DWORD&#160;</td><td class="memItemRight"><a class="el" href="#a9cf128954bf3ce70fd36fda886481630">GetLastErrorForProcess</a> (HANDLE hProcess)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="dbg__help__wrapper_8h_source.html#l00014">14</a> of file <a class="el" href="dbg__help__wrapper_8h_source.html">dbg_help_wrapper.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a67b1bcb355a9a1c385b05936509edaec" name="a67b1bcb355a9a1c385b05936509edaec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67b1bcb355a9a1c385b05936509edaec">&#9670;&#160;</a></span>CanWriteFullDump()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a> DbgHelpWrapper::CanWriteFullDump </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="process__minidump_8cpp_source.html#l00051">51</a> of file <a class="el" href="process__minidump_8cpp_source.html">process_minidump.cpp</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_dbg_help_wrapper_a67b1bcb355a9a1c385b05936509edaec_cgraph.png" border="0" usemap="#aclass_dbg_help_wrapper_a67b1bcb355a9a1c385b05936509edaec_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_dbg_help_wrapper_a67b1bcb355a9a1c385b05936509edaec_cgraph" id="aclass_dbg_help_wrapper_a67b1bcb355a9a1c385b05936509edaec_cgraph">
+<area shape="rect" title=" " alt="" coords="5,59,184,100"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a457aa5b713197197b574a0ab8c64555b" title=" " alt="" coords="232,59,382,100"/>
+<area shape="poly" title=" " alt="" coords="184,77,216,77,216,82,184,82"/>
+<area shape="poly" title=" " alt="" coords="270,59,268,49,274,40,287,35,307,33,328,35,341,41,338,46,327,40,307,38,288,40,277,44,273,50,275,58"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#aa85f1f0a0e6bca89adf99decf129714c" title=" " alt="" coords="436,29,568,55"/>
+<area shape="poly" title=" " alt="" coords="382,62,421,55,422,60,383,68"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="430,103,574,128"/>
+<area shape="poly" title=" " alt="" coords="383,91,415,97,414,102,382,96"/>
+<area shape="poly" title=" " alt="" coords="469,30,463,21,467,11,480,5,502,3,526,5,539,12,536,17,525,10,502,8,482,10,471,15,468,20,474,27"/>
+<area shape="poly" title=" " alt="" coords="469,104,463,94,467,84,480,78,502,76,526,79,539,86,536,90,525,84,502,81,482,83,471,88,468,93,474,101"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a17ca38ddb1b0a8368f822b4649c5a76d" name="a17ca38ddb1b0a8368f822b4649c5a76d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a17ca38ddb1b0a8368f822b4649c5a76d">&#9670;&#160;</a></span>CleanupProcess()</h2>
 
@@ -209,7 +255,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="dbg__help__wrapper_8h_source.html#l00122">122</a> of file <a class="el" href="dbg__help__wrapper_8h_source.html">dbg_help_wrapper.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="dbg__help__wrapper_8h_source.html#l00126">126</a> of file <a class="el" href="dbg__help__wrapper_8h_source.html">dbg_help_wrapper.h</a>.</p>
 
 </div>
 </div>
@@ -378,9 +424,63 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a059607abe1b22deab2651ccd6c5c656d" name="a059607abe1b22deab2651ccd6c5c656d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a059607abe1b22deab2651ccd6c5c656d">&#9670;&#160;</a></span>WriteFullDump()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="pe__sieve__types_8h.html#ad5c9d4ba3dc37783a528b0925dc981a0">bool</a> DbgHelpWrapper::WriteFullDump </td>
+          <td>(</td>
+          <td class="paramtype">HANDLE</td>          <td class="paramname"><span class="paramname"><em>process</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DWORD</td>          <td class="paramname"><span class="paramname"><em>pid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">HANDLE</td>          <td class="paramname"><span class="paramname"><em>file</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="process__minidump_8cpp_source.html#l00057">57</a> of file <a class="el" href="process__minidump_8cpp_source.html">process_minidump.cpp</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_dbg_help_wrapper_a059607abe1b22deab2651ccd6c5c656d_cgraph.png" border="0" usemap="#aclass_dbg_help_wrapper_a059607abe1b22deab2651ccd6c5c656d_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_dbg_help_wrapper_a059607abe1b22deab2651ccd6c5c656d_cgraph" id="aclass_dbg_help_wrapper_a059607abe1b22deab2651ccd6c5c656d_cgraph">
+<area shape="rect" title=" " alt="" coords="5,67,216,92"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#a457aa5b713197197b574a0ab8c64555b" title=" " alt="" coords="264,59,414,100"/>
+<area shape="poly" title=" " alt="" coords="216,77,248,77,248,82,216,82"/>
+<area shape="poly" title=" " alt="" coords="302,59,300,49,306,40,319,35,339,33,360,35,373,41,370,46,359,40,339,38,320,40,309,44,305,50,307,58"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#aa85f1f0a0e6bca89adf99decf129714c" title=" " alt="" coords="468,29,600,55"/>
+<area shape="poly" title=" " alt="" coords="414,62,453,55,454,60,415,68"/>
+<area shape="rect" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae" title=" " alt="" coords="462,103,606,128"/>
+<area shape="poly" title=" " alt="" coords="415,91,447,97,446,102,414,96"/>
+<area shape="poly" title=" " alt="" coords="501,30,495,21,499,11,512,5,534,3,558,5,571,12,568,17,557,10,534,8,514,10,503,15,500,20,506,27"/>
+<area shape="poly" title=" " alt="" coords="501,104,495,94,499,84,512,78,534,76,558,79,571,86,568,90,557,84,534,81,514,83,503,88,500,93,506,101"/>
+</map>
+</div>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>utils/<a class="el" href="dbg__help__wrapper_8h_source.html">dbg_help_wrapper.h</a></li>
 <li>utils/<a class="el" href="dbg__help__wrapper_8cpp_source.html">dbg_help_wrapper.cpp</a></li>
+<li>utils/<a class="el" href="process__minidump_8cpp_source.html">process_minidump.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

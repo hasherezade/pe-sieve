@@ -137,28 +137,19 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespacedemo.html#ab5bd7d7cf45ca9a8223d5c7c5b686dd9">   33</a></span>params.pattern_file = <a class="code hl_class" href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">pesieve.PARAM_STRING</a>(length=0, buffer=<span class="keywordtype">None</span>)</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"># run the function</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="namespacedemo.html#a1515af587d9def2e478f546e69d890ae">   36</a></span>(report, json, out_size) = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">pesieve.PESieve_scan_ex</a>(</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="namespacedemo.html#a1515af587d9def2e478f546e69d890ae">   36</a></span>report, json = <a class="code hl_function" href="namespacepesieve.html#a25fb17e3c6199b9058ac55bcc4ec93ab">pesieve.PESieve_scan_ex_auto</a>(</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    params,</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    pesieve.t_report_type.REPORT_ALL,</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    0</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>)</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keywordflow">if</span> out_size:</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    (report, json, out_size) = <a class="code hl_function" href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">pesieve.PESieve_scan_ex</a>(</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        params,</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        pesieve.t_report_type.REPORT_ALL,</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        out_size</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    )</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"># print the report</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>print(<span class="stringliteral">&quot;PID: %d&quot;</span> % report.pid)</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>print(<span class="stringliteral">&quot;Scanned: %d&quot;</span> % report.scanned)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>print(<span class="stringliteral">&quot;suspicious: %d&quot;</span> % report.suspicious)</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>print(<span class="stringliteral">&quot;JSON: %s&quot;</span> % json)</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>print(<span class="stringliteral">&quot;out_size: %d&quot;</span> % out_size)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    pesieve.t_report_type.REPORT_ALL</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>)</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"># print the report</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>print(<span class="stringliteral">&quot;PID: %d&quot;</span> % report.pid)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>print(<span class="stringliteral">&quot;Scanned: %d&quot;</span> % report.scanned)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>print(<span class="stringliteral">&quot;suspicious: %d&quot;</span> % report.suspicious)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>print(<span class="stringliteral">&quot;JSON: %s&quot;</span> % json)</div>
 <div class="ttc" id="aclasspesieve_1_1_p_a_r_a_m___s_t_r_i_n_g_html"><div class="ttname"><a href="classpesieve_1_1_p_a_r_a_m___s_t_r_i_n_g.html">pesieve.PARAM_STRING</a></div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00104">pesieve.py:104</a></div></div>
 <div class="ttc" id="aclasspesieve_1_1t__params_html"><div class="ttname"><a href="classpesieve_1_1t__params.html">pesieve.t_params</a></div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00110">pesieve.py:110</a></div></div>
-<div class="ttc" id="anamespacepesieve_html_a873e440b1e95f39a0f32e7c871677951"><div class="ttname"><a href="namespacepesieve.html#a873e440b1e95f39a0f32e7c871677951">pesieve.PESieve_scan_ex</a></div><div class="ttdeci">tuple[t_report, str, int] PESieve_scan_ex(t_params params, t_report_type rtype, int buf_size)</div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00211">pesieve.py:211</a></div></div>
+<div class="ttc" id="anamespacepesieve_html_a25fb17e3c6199b9058ac55bcc4ec93ab"><div class="ttname"><a href="namespacepesieve.html#a25fb17e3c6199b9058ac55bcc4ec93ab">pesieve.PESieve_scan_ex_auto</a></div><div class="ttdeci">PESieve_scan_ex_auto(t_params params, t_report_type rtype, *, int buf_size=4 *1024 *1024)</div><div class="ttdef"><b>Definition</b> <a href="pesieve_8py_source.html#l00250">pesieve.py:250</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

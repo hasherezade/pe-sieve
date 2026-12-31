@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="contents">
 <a href="process__minidump_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="process__minidump_8h.html">process_minidump.h</a>&quot;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="process__privilege_8h.html">process_privilege.h</a>&quot;</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;dbghelp.h&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="dbg__help__wrapper_8h.html">dbg_help_wrapper.h</a>&quot;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacepesieve.html">pesieve</a> {</div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    <span class="keyword">namespace </span><a class="code hl_namespace" href="namespacepesieve_1_1util.html">util</a> {</div>
@@ -155,37 +155,57 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
 <div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7">   51</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7">pesieve::util::make_minidump</a>(<a class="code hl_function" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> pid, <span class="keyword">const</span> std::string &amp;out_file)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="class_dbg_help_wrapper.html#a67b1bcb355a9a1c385b05936509edaec">   51</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_dbg_help_wrapper.html#a67b1bcb355a9a1c385b05936509edaec">DbgHelpWrapper::CanWriteFullDump</a>()</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespacepesieve_1_1util.html#a457aa5b713197197b574a0ab8c64555b">load_MiniDumpWriteDump</a>()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    HANDLE procHndl  = OpenProcess(PROCESS_ALL_ACCESS, 0, pid);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">if</span> (procHndl == NULL) {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <a class="code hl_function" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> last_err = GetLastError();</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">if</span> (last_err == ERROR_ACCESS_DENIED) {</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038">set_debug_privilege</a>()) {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                procHndl = OpenProcess(PROCESS_ALL_ACCESS, 0, pid);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            }</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        }</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (procHndl == NULL) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    HANDLE outFile = CreateFileA(out_file.c_str(), GENERIC_ALL, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> (outFile == INVALID_HANDLE_VALUE) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        CloseHandle(procHndl);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_function" href="namespacepesieve_1_1util.html#aa85f1f0a0e6bca89adf99decf129714c">BOOL</a> isDumped = _MiniDumpWriteDump(procHndl, pid, outFile, MiniDumpWithFullMemory, NULL, NULL, NULL);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    CloseHandle(outFile);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    CloseHandle(procHndl);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">return</span> (isDumped) ? true : <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    std::lock_guard&lt;std::mutex&gt; guard(m_Mutex);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacepesieve_1_1util.html#a457aa5b713197197b574a0ab8c64555b">pesieve::util::load_MiniDumpWriteDump</a>();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="class_dbg_help_wrapper.html#a059607abe1b22deab2651ccd6c5c656d">   57</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_dbg_help_wrapper.html#a059607abe1b22deab2651ccd6c5c656d">DbgHelpWrapper::WriteFullDump</a>(HANDLE process, DWORD pid, HANDLE file)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    std::lock_guard&lt;std::mutex&gt; guard(m_Mutex);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespacepesieve_1_1util.html#a457aa5b713197197b574a0ab8c64555b">pesieve::util::load_MiniDumpWriteDump</a>()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">return</span> pesieve::util::_MiniDumpWriteDump(process, pid, file, MiniDumpWithFullMemory, NULL, NULL, NULL) != FALSE;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7">   64</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7">pesieve::util::make_minidump</a>(<a class="code hl_function" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> pid, <span class="keyword">const</span> std::string &amp;out_file)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="comment">// Check support before CREATE_ALWAYS can truncate an existing file.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="class_dbg_help_wrapper.html#a67b1bcb355a9a1c385b05936509edaec">DbgHelpWrapper::CanWriteFullDump</a>()) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    HANDLE procHndl  = OpenProcess(PROCESS_ALL_ACCESS, 0, pid);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">if</span> (procHndl == NULL) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <a class="code hl_function" href="namespacepesieve_1_1util.html#ac533b9c8a18228f62223a0042c40f5ae">DWORD</a> last_err = GetLastError();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">if</span> (last_err == ERROR_ACCESS_DENIED) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038">set_debug_privilege</a>()) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                procHndl = OpenProcess(PROCESS_ALL_ACCESS, 0, pid);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            }</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">if</span> (procHndl == NULL) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    HANDLE outFile = CreateFileA(out_file.c_str(), GENERIC_ALL, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (outFile == INVALID_HANDLE_VALUE) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        CloseHandle(procHndl);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> isDumped = <a class="code hl_function" href="class_dbg_help_wrapper.html#a059607abe1b22deab2651ccd6c5c656d">DbgHelpWrapper::WriteFullDump</a>(procHndl, pid, outFile);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    CloseHandle(outFile);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    CloseHandle(procHndl);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">return</span> isDumped;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>}</div>
+</div>
+<div class="ttc" id="aclass_dbg_help_wrapper_html_a059607abe1b22deab2651ccd6c5c656d"><div class="ttname"><a href="class_dbg_help_wrapper.html#a059607abe1b22deab2651ccd6c5c656d">DbgHelpWrapper::WriteFullDump</a></div><div class="ttdeci">static bool WriteFullDump(HANDLE process, DWORD pid, HANDLE file)</div><div class="ttdef"><b>Definition</b> <a href="#l00057">process_minidump.cpp:57</a></div></div>
+<div class="ttc" id="aclass_dbg_help_wrapper_html_a67b1bcb355a9a1c385b05936509edaec"><div class="ttname"><a href="class_dbg_help_wrapper.html#a67b1bcb355a9a1c385b05936509edaec">DbgHelpWrapper::CanWriteFullDump</a></div><div class="ttdeci">static bool CanWriteFullDump()</div><div class="ttdef"><b>Definition</b> <a href="#l00051">process_minidump.cpp:51</a></div></div>
+<div class="ttc" id="adbg__help__wrapper_8h_html"><div class="ttname"><a href="dbg__help__wrapper_8h.html">dbg_help_wrapper.h</a></div></div>
 <div class="ttc" id="anamespacepesieve_1_1util_html"><div class="ttname"><a href="namespacepesieve_1_1util.html">pesieve::util</a></div><div class="ttdef"><b>Definition</b> <a href="artefact__scanner_8cpp_source.html#l00012">artefact_scanner.cpp:12</a></div></div>
-<div class="ttc" id="anamespacepesieve_1_1util_html_a044815a9c18988fac3b62e13196145a7"><div class="ttname"><a href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7">pesieve::util::make_minidump</a></div><div class="ttdeci">bool make_minidump(DWORD pid, const std::string &amp;out_file)</div><div class="ttdef"><b>Definition</b> <a href="#l00051">process_minidump.cpp:51</a></div></div>
+<div class="ttc" id="anamespacepesieve_1_1util_html_a044815a9c18988fac3b62e13196145a7"><div class="ttname"><a href="namespacepesieve_1_1util.html#a044815a9c18988fac3b62e13196145a7">pesieve::util::make_minidump</a></div><div class="ttdeci">bool make_minidump(DWORD pid, const std::string &amp;out_file)</div><div class="ttdef"><b>Definition</b> <a href="#l00064">process_minidump.cpp:64</a></div></div>
 <div class="ttc" id="anamespacepesieve_1_1util_html_a129420a85af343c8251c9002770f7038"><div class="ttname"><a href="namespacepesieve_1_1util.html#a129420a85af343c8251c9002770f7038">pesieve::util::set_debug_privilege</a></div><div class="ttdeci">bool set_debug_privilege()</div><div class="ttdef"><b>Definition</b> <a href="process__privilege_8cpp_source.html#l00107">process_privilege.cpp:107</a></div></div>
 <div class="ttc" id="anamespacepesieve_1_1util_html_a139ea0310394c05aebb1940805bb1285"><div class="ttname"><a href="namespacepesieve_1_1util.html#a139ea0310394c05aebb1940805bb1285">pesieve::util::DumpType</a></div><div class="ttdeci">DWORD HANDLE MINIDUMP_TYPE DumpType</div><div class="ttdef"><b>Definition</b> <a href="#l00012">process_minidump.cpp:12</a></div></div>
 <div class="ttc" id="anamespacepesieve_1_1util_html_a2f48b0c1e52ab5c08ca7312301fc8543"><div class="ttname"><a href="namespacepesieve_1_1util.html#a2f48b0c1e52ab5c08ca7312301fc8543">pesieve::util::ExceptionParam</a></div><div class="ttdeci">DWORD HANDLE MINIDUMP_TYPE PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam</div><div class="ttdef"><b>Definition</b> <a href="#l00013">process_minidump.cpp:13</a></div></div>

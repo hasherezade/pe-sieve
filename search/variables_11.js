@@ -32,5 +32,6 @@ var searchData=
   ['returned_5fpid_29',['returned_pid',['../structpesieve_1_1util_1_1t__refl__args.html#a7e95cffd1d650f477bb1d64377f4f6d7',1,'pesieve::util::t_refl_args']]],
   ['rip_30',['rip',['../structpesieve_1_1__ctx__details.html#a6dc0bc061045467c3d71b6644adf68b4',1,'pesieve::_ctx_details']]],
   ['rsp_31',['rsp',['../structpesieve_1_1__ctx__details.html#ab19759b888e6034d29dcaf6cedeed9bd',1,'pesieve::_ctx_details']]],
-  ['rva_32',['rva',['../classpesieve_1_1_pe_section.html#abb3723c684e695788cedc1654463b409',1,'pesieve::PeSection']]]
+  ['rtype_32',['rtype',['../classtest__pesieve_1_1_binding_tests.html#a1e9336fa7ca688de313aa84e67a14d8e',1,'test_pesieve::BindingTests']]],
+  ['rva_33',['rva',['../classpesieve_1_1_pe_section.html#abb3723c684e695788cedc1654463b409',1,'pesieve::PeSection']]]
 ];

@@ -18,7 +18,6 @@ var searchData=
   ['out_5ffull_15',['OUT_FULL',['../classpesieve_1_1t__output__filter.html#acdc45bdc3b380088bd30b0dd7e8e35bd',1,'pesieve::t_output_filter']]],
   ['out_5fno_5fdir_16',['OUT_NO_DIR',['../classpesieve_1_1t__output__filter.html#a50e538381feb5b398f8466ee4ee267db',1,'pesieve::t_output_filter']]],
   ['out_5fno_5fdumps_17',['OUT_NO_DUMPS',['../classpesieve_1_1t__output__filter.html#a761b477c34fe837c5d9802caea5289ef',1,'pesieve::t_output_filter']]],
-  ['out_5fsize_18',['out_size',['../namespacedemo.html#a9c5e538fa08b092750b6bb68621f0989',1,'demo']]],
-  ['output_5fdir_19',['output_dir',['../structparams.html#a0aad09aa554613d2e1eaff125fc2c127',1,'params::output_dir'],['../namespacedemo.html#a50ae23e9dbf5cceb4384b38c91d9a819',1,'demo.output_dir']]],
-  ['outputdir_20',['outputDir',['../classpesieve_1_1_process_dump_report.html#ac102e252b59994bd526bdc1618d3ce3e',1,'pesieve::ProcessDumpReport']]]
+  ['output_5fdir_18',['output_dir',['../structparams.html#a0aad09aa554613d2e1eaff125fc2c127',1,'params::output_dir'],['../namespacedemo.html#a50ae23e9dbf5cceb4384b38c91d9a819',1,'demo.output_dir']]],
+  ['outputdir_19',['outputDir',['../classpesieve_1_1_process_dump_report.html#ac102e252b59994bd526bdc1618d3ce3e',1,'pesieve::ProcessDumpReport']]]
 ];
