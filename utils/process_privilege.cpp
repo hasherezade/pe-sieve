@@ -106,14 +106,16 @@ namespace pesieve {
 
 bool pesieve::util::set_debug_privilege()
 {
-	HANDLE hToken;
-	if (!OpenThreadToken(GetCurrentThread(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, FALSE, &hToken)) {
-		if (GetLastError() == ERROR_NO_TOKEN) {
-			if (!ImpersonateSelf(SecurityImpersonation)) return false;
-			if(!OpenThreadToken(GetCurrentThread(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, FALSE, &hToken)){
-				std::cerr << "Error: cannot open the token" << std::endl;
-				return false;
-			}
+	HANDLE hToken = nullptr;
+	const DWORD access = TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY;
+	if (!OpenThreadToken(GetCurrentThread(), access, FALSE, &hToken)) {
+		if (GetLastError() != ERROR_NO_TOKEN || !ImpersonateSelf(SecurityImpersonation)) {
+			return false;
+		}
+		if (!OpenThreadToken(GetCurrentThread(), access, FALSE, &hToken)) {
+			std::cerr << "Error: cannot open the token" << std::endl;
+			RevertToSelf();
+			return false;
 		}
 	}
 	bool is_ok = false;
