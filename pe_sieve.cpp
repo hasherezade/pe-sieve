@@ -72,14 +72,15 @@ namespace pesieve {
 
 		HANDLE hProcess = OpenProcess(access, FALSE, processID);
 
-		// if failed, try to open with the lower reflection access
-		if (!hProcess && access != basic_access && access != pesieve::util::reflection_access1) {
-			hProcess = OpenProcess(pesieve::util::reflection_access1, FALSE, processID);
+		// Every successful open may become the live scan handle if cloning fails.
+		const DWORD reduced_access = basic_access | pesieve::util::reflection_access1;
+		if (!hProcess && reflection && access != reduced_access) {
+			hProcess = OpenProcess(reduced_access, FALSE, processID);
 		}
 
 		// if failed, try to open with basic rights
 		if (!hProcess && access != basic_access) {
-			hProcess = OpenProcess( basic_access, FALSE, processID);
+			hProcess = OpenProcess(basic_access, FALSE, processID);
 		}
 
 		// check process compatibility
@@ -112,7 +113,7 @@ namespace pesieve {
 			SetLastError(ERROR_INVALID_PARAMETER);
 			throw std::runtime_error("Could not open the process: Invalid Parameter");
 		}
-		return hProcess;
+		throw std::runtime_error("Could not open the process. Error: " + std::to_string(last_err));
 	}
 
 	pesieve::ProcessDumpReport* make_dump(IN HANDLE hProcess, IN bool isRefl, IN const pesieve::t_params &args, IN ProcessScanReport &process_report)
@@ -254,7 +255,7 @@ pesieve::ReportEx* pesieve::scan_and_dump(IN const pesieve::t_params args)
 		delete refl;
 		refl = nullptr;
 	}
-	CloseHandle(orig_proc);
+	if (orig_proc) CloseHandle(orig_proc);
 	return report;
 }
 
