@@ -211,6 +211,8 @@ pesieve::ReportEx* pesieve::scan_and_dump(IN const pesieve::t_params args)
 	HANDLE orig_proc = nullptr; // original process handle
 	ProcessRefl *refl = nullptr; // process reflection
 
+	// Do not leave the caller's thread impersonating: i.e. it is not allowed for the threads of a thread pool
+	util::ImpersonationGuard impersonationGuard;
 	if (!set_debug_privilege()) {
 		if (!args.quiet) std::cerr << "[-] Could not set debug privilege" << std::endl;
 	}

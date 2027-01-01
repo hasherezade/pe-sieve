@@ -128,6 +128,25 @@ bool pesieve::util::set_debug_privilege()
 	return is_ok;
 }
 
+pesieve::util::ImpersonationGuard::ImpersonationGuard()
+	: wasImpersonating(true)
+{
+	HANDLE hToken = nullptr;
+	if (OpenThreadToken(GetCurrentThread(), TOKEN_QUERY, TRUE, &hToken)) {
+		CloseHandle(hToken);
+	}
+	else if (GetLastError() == ERROR_NO_TOKEN) {
+		wasImpersonating = false;
+	}
+}
+
+pesieve::util::ImpersonationGuard::~ImpersonationGuard()
+{
+	if (!wasImpersonating) {
+		RevertToSelf();
+	}
+}
+
 pesieve::util::process_integrity_t translate_integrity_level(TOKEN_MANDATORY_LABEL *pTIL)
 {
 	DWORD dwIntegrityLevel = *GetSidSubAuthority(pTIL->Label.Sid,
