@@ -287,6 +287,7 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 	if (!artefactReport || is_corrupt_pe) {
 		fillModuleCopy(mod, module_buf);
 	}
+
 	//if no extension selected yet, do it now:
 	if (payload_ext.length() == 0) {
 		payload_ext = module_buf.isValidPe() ? "dll" : "shc";
@@ -296,14 +297,23 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 	ModuleDumpReport *modDumpReport = new ModuleDumpReport(module_buf.getModuleBase(), module_buf.getBufferSize());
 	dumpReport.appendReport(modDumpReport);
 
-	modDumpReport->dumpFileName = makeModuleDumpPath(module_buf.getModuleBase(), module_name, payload_ext);
+
 	modDumpReport->is_corrupt_pe = is_corrupt_pe;
 	modDumpReport->is_shellcode = !module_buf.isValidPe() && module_buf.isCode();
-	
+	modDumpReport->dumpFileName = makeModuleDumpPath(module_buf.getModuleBase(), 0, module_name, payload_ext);
+
 	peconv::ImpsNotCovered notCovered;
 
+	bool shouldDump = false;
+	bool dumpExists = false;
 	if (module_buf.isFilled()) {
+		shouldDump = true;
+		modDumpReport->dumpFileName = makeModuleDumpPath(module_buf.getModuleBase(), module_buf.calcChecksum(), module_name, payload_ext);
+		dumpExists = module_buf.dumpExists(modDumpReport->dumpFileName);
+		modDumpReport->isDumped = dumpExists;
+	}
 
+	if (shouldDump && !modDumpReport->isDumped) {
 		// Try to fix imports:
 		ImpReconstructor impRec(module_buf);
 		ImpReconstructor::t_imprec_res imprec_res = impRec.rebuildImportTable(exportsMap, imprec_mode);
@@ -347,19 +357,24 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 		}
 	}
 
-	if (!modDumpReport->isDumped || dump_shellcode)
-	{
+	if (!modDumpReport->isDumped || dump_shellcode) {
+		shouldDump = true;
 		if (dump_shellcode) {
 			payload_ext = "shc";
 		}
-
 		fillModuleCopy(mod, module_buf);
+		const DWORD payload_checks = module_buf.calcChecksum();
+		modDumpReport->dumpFileName = makeModuleDumpPath(module_buf.getModuleBase(), module_buf.calcChecksum(), module_name, payload_ext);
+		dumpExists = module_buf.dumpExists(modDumpReport->dumpFileName);
+		modDumpReport->isDumped = dumpExists;
+	}
 
+	if (shouldDump && !modDumpReport->isDumped) {
 		modDumpReport = new ModuleDumpReport(module_buf.getModuleBase(), module_buf.getBufferSize());
 		dumpReport.appendReport(modDumpReport);
 
 		modDumpReport->is_shellcode = dump_shellcode;
-		modDumpReport->dumpFileName = makeModuleDumpPath(module_buf.getModuleBase(), module_name, payload_ext);
+		modDumpReport->is_shellcode = dump_shellcode;
 		SetLastError(ERROR_SUCCESS);
 		modDumpReport->isDumped = module_buf.dumpToFile(modDumpReport->dumpFileName);
 		if (!modDumpReport->isDumped && module_buf.isFilled()) {
@@ -373,7 +388,12 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 		if (!this->quiet) {
 			std::string mode_info = modDumpReport->mode_info;
 			if (mode_info.length() > 0) mode_info = " as " + mode_info;
-			std::cout << "[*] Dumped module to: " + modDumpReport->dumpFileName + mode_info << "\n";
+			if (!dumpExists) {
+				std::cout << "[*] Dumped module to: " + modDumpReport->dumpFileName + mode_info << "\n";
+			}
+			else {
+				std::cout << "[!] Module already dumped: " + modDumpReport->dumpFileName + mode_info << "\n";
+			}
 		}
 	}
 	else {
@@ -402,7 +422,6 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 			modDumpReport->isReportDumped = true;
 		}
 	}
-
 
 	IATScanReport* iatHooksReport = dynamic_cast<IATScanReport*>(mod);
 	if (iatHooksReport) {
@@ -438,11 +457,14 @@ void pesieve::ResultsDumper::makeAndJoinDirectories(std::stringstream& stream)
 	}
 }
 
-std::string pesieve::ResultsDumper::makeModuleDumpPath(ULONGLONG modBaseAddr, const std::string &fname, const std::string &default_extension)
+std::string pesieve::ResultsDumper::makeModuleDumpPath(ULONGLONG modBaseAddr, DWORD checksum, const std::string &fname, const std::string &default_extension)
 {
 	std::stringstream stream;
 	makeAndJoinDirectories(stream);
 	stream << std::hex << modBaseAddr;
+	if (checksum) {
+		stream << "_" << checksum;
+	}
 	if (fname.length() > 0) {
 		stream << ".";
 		stream << fname;

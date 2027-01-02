@@ -2,6 +2,7 @@
 
 #include <peconv.h>
 #include "../utils/byte_buffer.h"
+#include "../sig_finder/sig_finder/CRC32.h"
 
 namespace pesieve {
 
@@ -31,6 +32,12 @@ namespace pesieve {
 				return true;
 			}
 			return false;
+		}
+
+		DWORD calcChecksum()
+		{
+			if (!this->vBuf || !this->vBufSize) return 0;
+			return sig_finder::util::calcCRC32(this->vBuf, this->vBufSize);
 		}
 
 		bool isCode();
@@ -63,7 +70,9 @@ namespace pesieve {
 			OUT OPTIONAL peconv::ImpsNotCovered *notCovered = nullptr
 		);
 
-		bool dumpToFile(IN std::string dumpFileName);
+		bool dumpExists(IN const std::string &dumpFileName);
+
+		bool dumpToFile(IN std::string dumpFileName, bool overwrite = false);
 
 		ULONGLONG getModuleBase() const
 		{

@@ -22,7 +22,7 @@ namespace pesieve {
 					ULONG_PTR va = (ULONG_PTR)peconv::get_exported_func(pe_buf, funcName.c_str());
 					if (!va) continue;
 
-					DWORD rva = DWORD(va - (ULONG_PTR)pe_buf);
+					const DWORD rva = DWORD(va - (ULONG_PTR)pe_buf);
 					sys_functions[rva] = funcName;
 				}
 			}

@@ -170,9 +170,30 @@ bool pesieve::PeBuffer::dumpPeToFile(
 	return peconv::dump_pe(dumpFileName.c_str(), this->vBuf, this->vBufSize, this->relocBase, dumpMode);
 }
 
-bool pesieve::PeBuffer::dumpToFile(IN std::string dumpFileName)
+bool pesieve::PeBuffer::dumpExists(IN const std::string &dumpFileName)
+{
+	if (!vBufSize || !vBuf) return false;
+
+	WIN32_FILE_ATTRIBUTE_DATA attr = { 0 };
+	if (!GetFileAttributesEx(dumpFileName.c_str(), GetFileExInfoStandard, &attr)) {
+		return false;
+	}
+	const ULONGLONG current_size =
+		(static_cast<ULONGLONG>(attr.nFileSizeHigh) << 32) |
+		attr.nFileSizeLow;
+
+	if (vBufSize == current_size) {
+		return true; // File of the same size already exists.
+	}
+	return false;
+}
+
+bool pesieve::PeBuffer::dumpToFile(IN std::string dumpFileName, bool overwrite)
 {
 	if (!vBuf) return false;
+	if (!overwrite && dumpExists(dumpFileName.c_str())) {
+		return true; // file already exists
+	}
 	return peconv::dump_to_file(dumpFileName.c_str(), vBuf, vBufSize);
 }
 
