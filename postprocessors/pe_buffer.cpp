@@ -182,8 +182,8 @@ bool pesieve::PeBuffer::dumpExists(IN const std::string &dumpFileName)
 		(static_cast<ULONGLONG>(attr.nFileSizeHigh) << 32) |
 		attr.nFileSizeLow;
 
-	if (vBufSize == current_size) {
-		return true; // File of the same size already exists.
+	if (current_size != 0) {
+		return true; // Non-empty file exists
 	}
 	return false;
 }

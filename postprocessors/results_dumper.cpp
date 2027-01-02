@@ -374,7 +374,7 @@ bool pesieve::ResultsDumper::dumpModule(IN HANDLE processHandle,
 		dumpReport.appendReport(modDumpReport);
 
 		modDumpReport->is_shellcode = dump_shellcode;
-		modDumpReport->is_shellcode = dump_shellcode;
+
 		SetLastError(ERROR_SUCCESS);
 		modDumpReport->isDumped = module_buf.dumpToFile(modDumpReport->dumpFileName);
 		if (!modDumpReport->isDumped && module_buf.isFilled()) {
